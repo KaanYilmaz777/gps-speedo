@@ -262,12 +262,12 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 #logold p{margin:0 0 6px;font-size:15px;line-height:1.4;color:var(--dim)}#logold:not(:empty){margin-bottom:16px}
 .drv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.drv b{display:block;font-size:16px}.drv span{font-size:15px;line-height:1.35;color:#d3c7b7}
 .drv button{height:44px;padding:0 13px;border-radius:11px;background:var(--panel2);font-weight:600;font-size:15px}#logwipe{margin-top:14px}
-.hud{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
-.hudflip{display:grid;justify-items:center;transform:scaleY(-1)}.hud.side .hudflip{transform:scaleX(-1)}
-#hudn{font:800 min(68vw,74vh)/.95 var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.hud.three #hudn{font-size:min(46vw,74vh)}
-#hudu{font:800 min(13vw,12vh)/1.1 var(--text)}
+.hud{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
+.hudflip{position:relative;transform:scaleY(-1)}.hud.side .hudflip{transform:scaleX(-1)}
+#hudsvg{--x:max(7vmin,var(--sl),var(--sr));--y:max(7vmin,var(--st),var(--sb));position:absolute;left:var(--x);top:var(--y);width:calc(100% - 2*var(--x));height:calc(100% - 2*var(--y));font:italic 800 50px var(--text);fill:#fff;text-anchor:middle}
+.hudsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hud.over{box-shadow:inset 0 0 0 5vmin #fff}
-.hudbar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(16px + var(--sb));background:#1d1915;border-top:2px solid #fff;display:grid;grid-template-columns:1fr 1fr;gap:10px;cursor:default}
+.hudbar{padding:14px max(16px,var(--sr)) calc(16px + var(--sb)) max(16px,var(--sl));background:#1d1915;border-top:2px solid #fff;display:grid;grid-template-columns:1fr 1fr;gap:10px;cursor:default}
 .hudbar button{height:58px;border-radius:14px;border:2px solid #fff;font-weight:700;font-size:19px}.hudbar #hudx{background:#fff;color:#14110e}
 .hudbar p{grid-column:1/-1;margin:0;font-size:16px;line-height:1.4}
 @media (prefers-reduced-motion:no-preference){.hud.over{animation:frame .5s infinite alternate steps(2,jump-none)}@keyframes frame{to{box-shadow:inset 0 0 0 1.500vmin #fff}}}
@@ -341,7 +341,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 </div>
 
 <div class="hud" id="hud" hidden>
-  <div class="hudflip"><b id="hudn">--</b><span id="hudu">km/h</span></div>
+  <div class="hudflip"><svg id="hudsvg" viewBox="0 0 400 530" aria-hidden="true"></svg><div class="hudsay"><b id="hudn">--</b> <span id="hudu">km/h</span></div></div>
   <div class="hudbar" id="hudbar"><p id="hudnote">Lay the phone flat on the dash, top edge towards the windscreen. Works best at night. Turn your screen brightness right up yourself, the app can't. Set it up before you drive off, and use a proper mount or a grippy mat so the phone can't slide. On P plates your phone has to be in a proper mount. Tap the screen any time to get these buttons back.</p><button id="hudf">Flip</button><button id="hudx">Exit</button></div>
 </div>
 
@@ -2757,8 +2757,44 @@ function reported(r){
 /* ---------- windscreen mode ---------- */
 /* Only the speed, mirrored, for a phone lying flat on the dash. Seen in the glass, the far edge of the phone is at the bottom, so with its top towards the windscreen
    it has to be upside down mirrored (scaleY). Flip is for the phone lying the other way round (scaleX). Not remembered over a reload: that always comes back to the normal screen */
-let hudBarAt=0;
+let hudBarAt=0,hudWas='';
 const hudUp=()=>!$('hud').hidden;
+/* own digits, thick strokes in a 96 x 200 box, so every phone shows the same ones. The gaps in 5, 6 and 9 are wide on purpose: glass gives a double image */
+const HUDD=['M41 15H55Q81 15 81 41V159Q81 185 55 185H41Q15 185 15 159V41Q15 15 41 15Z','M18 54L57 17V210','M15 62V41Q15 15 41 15H55Q81 15 81 41V66Q81 80 73 94L23 185H96','M15 58V41Q15 15 41 15H55Q81 15 81 41V72Q81 98 55 98H34M55 98Q81 98 81 124V159Q81 185 55 185H41Q15 185 15 159V142',
+  'M54 -14L18 132H96M70 84V210','M90 15H20V92H55Q81 92 81 118V159Q81 185 55 185H41Q15 185 15 159V144','M81 46V41Q81 15 55 15H41Q15 15 15 41V159Q15 185 41 185H55Q81 185 81 159V124Q81 98 55 98H15','M0 15H78L34 214',
+  'M41 15H55Q81 15 81 41V72Q81 98 55 98H41Q15 98 15 72V41Q15 15 41 15ZM41 98H55Q81 98 81 124V159Q81 185 55 185H41Q15 185 15 159V124Q15 98 41 98Z','M15 154V159Q15 185 41 185H55Q81 185 81 159V41Q81 15 55 15H41Q15 15 15 41V76Q15 102 41 102H81'];
+const HUDLEAN=Math.tan(rad(10)),HUDTOP={kmh:160,mph:100,kn:120},HUDSTEP={kmh:10,mph:5,kn:10};
+/* the two layouts, as read in the glass. r, half = the sweep; top, tall, s = where the digits sit, how high and how wide */
+const HUDL={tall:{w:400,h:530,cx:200,cy:272,r:232,half:54,top:158,tall:250,s:1.06,row:472,um:196,us:54,st:[32,448,50],rg:[342,472,46],mid:52},
+  wide:{w:760,h:366,cx:380,cy:474,r:436,half:46,top:128,tall:224,s:1.16,row:324,um:84,us:50,st:[48,230,50],rg:[672,290,54],mid:0}};
+/* digits leaning forward, their middle at x. The last two never move: a leading 1 goes in front of them */
+function hudDigits(t,x,y,H,s,room){
+  const c=[...t],one=c.length===3&&c[0]==='1',n=one?2:c.length,W=k=>(96+108*(k-1))*s,k=Math.min(1,room/W(n)),q=s*k,h=H*k,sy=h/200;
+  let x0=x-W(n)*k/2+HUDLEAN*h/2,o='';y+=(H-h)/2;
+  const put=(d,a)=>o+=`<path d="${d==='-'?'M12 100H84':HUDD[+d]}" clip-path="url(#hudc)" transform="translate(${a.toFixed(1)} ${y.toFixed(1)}) skewX(-10) scale(${q.toFixed(3)} ${sy.toFixed(3)})"/>`;
+  if(one)put('1',x0-88*q);c.slice(one?1:0).forEach((d,i)=>put(d,x0+108*i*q));
+  return o;
+}
+/* the whole picture: v = speed or null, l = limit or 0 */
+function hudPic(v,l,unit,wide){
+  const L=HUDL[wide?'wide':'tall'],top=HUDTOP[unit],step=HUDSTEP[unit],n=top/step,at=x=>-L.half+2*L.half*Math.min(1,x/top),lean=3.4*232/L.r;
+  const p=(r,a)=>{const t=rad(a);return(L.cx+r*Math.sin(t)).toFixed(1)+' '+(L.cy-r*Math.cos(t)).toFixed(1)},gap=2*L.half/n*.13;
+  /* one slanted block of the sweep, deep = how far it reaches in */
+  const block=(a,b,deep,c)=>`<path fill="${c}" d="M${p(L.r,a+lean)}L${p(L.r,b+lean)}L${p(L.r-deep,b+lean*(1-deep/44))}L${p(L.r-deep,a+lean*(1-deep/44))}Z"/>`;
+  const dx=l?0:L.mid;let o='<clipPath id="hudc"><path d="M-20 0H120V200H-20Z"/></clipPath>';
+  for(let i=0;i<n;i++){
+    const a=at(i*step)+gap,b=at((i+1)*step)-gap,deep=(26+18*i/(n-1))*(wide?.85:1),past=l&&i*step>=l,e=v===null?0:Math.max(0,Math.min(1,(v-i*step)/step));
+    o+=block(a,b,9,'#7a4f1d');if(e>0)o+=block(a,a+(b-a)*Math.max(past?.45:.25,e),past?deep+8:deep,past?'#fff':'#ff9d2e');
+  }
+  if(l&&l<=top){const a=at(l)+lean,w=deg(17/L.r);o+=`<path id="hudm" fill="#fff" d="M${p(L.r+5,a)}L${p(L.r+34,a+w)}L${p(L.r+34,a-w)}Z"/>`}
+  const t=v===null?'--':String(v);
+  o+=`<g fill="none" stroke="#fff" stroke-width="30">${hudDigits(t,L.cx,L.top,L.tall,L.s,wide?350:300)}</g>`;
+  o+=`<text x="${L.um+dx}" y="${L.row+16}" font-size="${L.us}">${UNITS[unit].name}</text>`;
+  const[sx,sy,sh]=L.st;['#5cb8ff','#2f62e0','#ff3b30'].forEach((c,i)=>{const x=sx+dx+i*24,k=sh*.36;o+=`<path fill="${c}" d="M${x} ${sy+sh}l${k} ${-sh}h15l${-k} ${sh}Z"/>`});
+  /* the limit in its ring: outline below it, filled in when you're over */
+  if(l){const[x,y,r]=L.rg,big=l>99,h=r*(big?.86:1.04),hot=v!==null&&v>l;o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${hot?'#fff':'none'}" stroke="#fff" stroke-width="${r*.18}"/><g fill="none" stroke="${hot?'#000':'#fff'}" stroke-width="32">${hudDigits(String(l),x+(big?r*.24:0),y-h/2,h,h/200*(big?1:1.05),r*1.64)}</g>`}
+  return o;
+}
 function hudOn(){
   if(!running)return;
   $('settings').hidden=true;$('hud').hidden=false;$('hudnote').hidden=!!cfg.hudSeen;hudBarAt=cfg.hudSeen?Date.now():Infinity;cfg.hudSeen=1;saveCfg();
@@ -2772,14 +2808,17 @@ function hudOff(){
 /* v = the speed on the dial, null when there is no fresh GPS */
 function hudTick(v){
   if(!hudUp())return;if(!running)return hudOff();
-  const t=v===null?'--':String(v);$('hudn').textContent=t;$('hudu').textContent=U().name;
-  $('hud').classList.toggle('three',t.length>2);$('hud').classList.toggle('over',over);$('hud').classList.toggle('side',!!cfg.hudFlip);
+  const l=cfg.limit[cfg.unit]||0,wide=window.innerWidth>window.innerHeight,now=[v,l,cfg.unit,wide].join();
+  /* drawn again only when something on it changed, nothing moves in between */
+  if(now!==hudWas){hudWas=now;const L=HUDL[wide?'wide':'tall'];$('hudsvg').setAttribute('viewBox','0 0 '+L.w+' '+L.h);$('hudsvg').innerHTML=hudPic(v,l,cfg.unit,wide);$('hudn').textContent=v===null?'--':v;$('hudu').textContent=U().name}
+  $('hud').classList.toggle('over',over);$('hud').classList.toggle('side',!!cfg.hudFlip);
   if(Date.now()-hudBarAt>6000)hudBarAt=0;$('hudbar').hidden=!hudBarAt;
 }
 $('hud').onclick=()=>{hudBarAt=hudBarAt?0:Date.now();if(!hudBarAt)$('hudnote').hidden=true;refresh()};
 $('hudx').onclick=e=>{e.stopPropagation();hudOff()};
 $('hudf').onclick=e=>{e.stopPropagation();cfg.hudFlip=!cfg.hudFlip;saveCfg();if(hudBarAt!==Infinity)hudBarAt=Date.now();refresh()};
 $('hudset').onclick=hudOn;
+window.addEventListener('resize',()=>{if(hudUp())refresh()});
 
 /* ---------- trip log ---------- */
 /* gs.log = finished drives, numbers only, no places. gs.drive = the one under way. Neither ever leaves this phone. Demo drives don't count */
