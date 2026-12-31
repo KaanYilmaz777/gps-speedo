@@ -95,9 +95,13 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .way{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px 4px 5px 10px;max-width:100%}
 #wayi{width:30px;height:30px;flex:none}
 .way b{display:block;font:700 23px/1 var(--dial);font-variant-numeric:tabular-nums;white-space:nowrap}
-.way div span{font-size:13px;color:var(--dim)}
 #waze{flex:none;display:grid;place-items:center;text-align:center;height:44px;padding:0 11px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;line-height:1.15;text-decoration:none}
 #wayx{flex:none;width:44px;height:44px;font-size:26px;line-height:1;color:var(--dim)}
+.waytext{min-width:0;text-align:left}
+.way .waytext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.25;color:var(--dim)}
+#whereto{display:flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 13px;border-radius:24px;background:var(--panel);border:1px solid var(--line);font-size:17px;font-weight:600}
+#whereto svg{width:24px;height:24px}
+.startpin{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #22073a;pointer-events:none}
 .credit{position:absolute;right:0;bottom:0;font-size:11px;line-height:1.3;padding:2px 6px;background:rgba(11,10,9,.78);color:#e6dccd;white-space:nowrap}
 .credit a{color:inherit;text-decoration:none}
 .bubble{position:absolute;left:10px;top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px 8px;font-family:var(--dial);display:none;align-items:baseline;gap:6px;pointer-events:none}
@@ -155,6 +159,22 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .legend canvas{width:34px;height:34px;flex:none;background:#3a3c3f;border-radius:9px;padding:3px}
 .note a{color:var(--ink)}
 .wide{width:100%;height:50px;border-radius:12px;background:var(--panel2);font-weight:600;font-size:16px}
+#route{align-items:start}
+#route>section{border-radius:0 0 20px 20px;padding:calc(12px + var(--st)) 18px 18px;max-height:100%}
+.field{display:grid;grid-template-columns:3.3em minmax(0,1fr);align-items:center;font-size:16px;font-weight:600;margin:0 0 10px}
+.field input{font:500 18px/1.2 var(--text);width:100%;height:54px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);-webkit-appearance:none;appearance:none}
+.field input::placeholder{color:var(--dim);opacity:1}
+.field input:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.rmsg{margin:14px 0 0;font-size:16px;line-height:1.4}
+.rhead{margin:16px 0 6px;font-size:15px;color:var(--dim)}
+#rlist{margin-top:14px}
+.place{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;align-items:center;width:100%;min-height:58px;padding:8px 14px;border-radius:12px;background:var(--panel2);text-align:left;margin-bottom:7px}
+.place::before{content:"";grid-row:1/3;width:20px;height:20px;border-radius:50%;border:2.5px solid var(--dim)}
+.place b{font-size:17px;line-height:1.25}
+.place span{font-size:14px;line-height:1.3;color:var(--dim)}
+.place[aria-pressed=true]{background:var(--ink);color:#14110e}.place[aria-pressed=true] span{color:#4d443a}
+.place[aria-pressed=true]::before{border:6.5px solid #14110e}
+.rgo{display:block;position:sticky;bottom:0;margin:14px auto 0;width:100%;height:58px;font-size:19px}
 .note{font-size:14px;line-height:1.45;color:var(--dim);margin:14px 0 0}
 
 .start{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;align-content:center;justify-items:center;text-align:center;padding:30px 26px calc(30px + var(--sb));gap:14px}
@@ -204,8 +224,9 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       </div>
       <div class="foot">
         <button id="recentre" hidden>Back to me</button>
-        <p class="tip" id="tip" hidden>Hold your finger on the map to set a waypoint</p>
-        <div class="way" id="way" hidden><span id="wayi"></span><div><b id="wayd"></b><span id="ways"></span></div><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button></div>
+        <p class="tip" id="tip" hidden>Or hold your finger on the map to set a waypoint</p>
+        <button id="whereto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Where to?</button>
+        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button></div>
       </div>
       <div class="credit"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     </div>
@@ -248,7 +269,20 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <button class="wide" id="reset">Reset trip</button>
   <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip stays on this phone.</p>
   <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it. Positions © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). <a href="cameras.json" target="_blank">The list</a> is free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
-  <p class="note">The map needs data. When you set a waypoint, your position and the waypoint go to a public route server to work out the way. Routes by <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>, hosted by FOSSGIS. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
+  <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed) and the waypoint go to a public route server to work out the way. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>, hosted by FOSSGIS. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
+</section></div>
+
+<div class="sheet" id="route" hidden><section role="dialog" aria-label="Route">
+  <h2>Route <button data-close>Close</button></h2>
+  <form id="rform" autocomplete="off">
+    <label class="field"><span>From</span><input id="rfrom" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="My location"></label>
+    <label class="field"><span>To</span><input id="rto" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"></label>
+    <button class="wide" id="rfind" type="submit">Search</button>
+  </form>
+  <p class="rmsg" id="rmsg" role="status" hidden></p>
+  <div id="rlist"></div>
+  <button class="go rgo" id="rgo" hidden>Show route</button>
+  <p class="note"><span id="rtip">Set this before you drive off.</span> Search by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, places © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
 </section></div>
 
 <div class="sheet" id="legend" hidden><section role="dialog" aria-label="Map icons">
@@ -421,18 +455,28 @@ function snap(L,C,p,lo,hi,from){
 }
 class Nav{
   constructor(){this.id=0;this.lastReq=-1e12;this.clear()}
-  clear(){this.id++;this.wp=null;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false;this.gap=0}
-  set(wp){this.clear();this.wp=wp;this.state='need'}
+  clear(){this.id++;this.wp=null;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false;this.gap=0;this.from=null;this.moving=0}
+  /* from: a typed starting place. Until you drive, the whole route from there is shown as a plan and your own position doesn't change it */
+  set(wp,from){this.clear();this.wp=wp;this.from=from||null;this.state='need'}
   start(now){this.state='busy';this.lastReq=now;this.tries++;return ++this.id}
   got(id,line,dur,loose){
     if(id!==this.id||!line||line.length<2)return false;
     this.line=line;this.cum=[0];
     for(let i=1;i<line.length;i++)this.cum.push(this.cum[i-1]+metres({lat:line[i-1][1],lon:line[i-1][0]},{lat:line[i][1],lon:line[i][0]}));
-    const z=line[line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.wp);this.total=this.cum[line.length-1];this.dur=dur;this.loose=!!loose;this.at=null;this.state='ok';this.tries=0;this.offSince=0;return true;
+    const z=line[line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.wp);
+    if(this.wp.area&&this.gap<=2500){this.wp=Object.assign({},this.wp,{lat:z[1],lon:z[0]});this.gap=0}   // a suburb's middle can be a paddock: put the pin on the road
+    this.total=this.cum[line.length-1];this.dur=dur;this.loose=!!loose;this.at=null;this.state='ok';this.tries=0;this.offSince=0;return true;
   }
   fail(id){if(id===this.id)this.state=this.line?'ok':'fail'}
-  track(p,acc,now){
+  track(p,acc,now,v,stay){
     if(!this.wp)return null;
+    if(this.from){
+      this.moving=p&&v>=3?this.moving||now:0;
+      const s=this.moving&&!stay&&this.line?snap(this.line,this.cum,p,-1,1e12):null,on=s&&s.off<=Math.max(60,acc*1.5);
+      if(!s||!on&&now-this.moving<10000)return {left:this.line?this.total:metres(this.from,this.wp),gap:this.line&&this.gap>150?this.gap:0,plan:true,
+        mode:this.line?'route':this.state==='fail'?'straight':'wait',min:this.line?Math.max(1,Math.round(this.dur/60)):null,arrived:false};
+      this.from=null;if(!on){this.line=null;this.at=null;this.state='need'}   // driving somewhere else: work it out again from where you are
+    }
     this.straight=metres(p,this.wp);
     if(this.line){
       const wide=Math.max(this.loose?600:60,acc*1.5),a=this.at?this.at.along:0;
@@ -457,10 +501,46 @@ class Nav{
   }
   rest(p){
     if(!this.wp)return[];
+    if(this.from)return this.line||(this.state==='fail'?[[this.from.lon,this.from.lat],[this.wp.lon,this.wp.lat]]:[]);
     if(this.line&&this.at)return[this.at.at,...this.line.slice(this.at.i)];
     return this.state==='fail'&&p?[[p.lon,p.lat],[this.wp.lon,this.wp.lat]]:[];
   }
 }
+/* ---------- place search: Photon by komoot, OpenStreetMap data ---------- */
+const VIC='140.9,-39.3,150.1,-33.9',AUS='112.5,-44,154,-10';
+const STATES={Victoria:'','New South Wales':'NSW','South Australia':'SA','Australian Capital Territory':'ACT',Tasmania:'TAS',Queensland:'QLD','Western Australia':'WA','Northern Territory':'NT'};
+const TOWN={city:'City',town:'Town',suburb:'Suburb',quarter:'Suburb',village:'Small town',hamlet:'Small town',locality:'Locality'};
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+/* "geelong to torquay" typed into one box */
+function splitRoute(s){const m=s.trim().match(/^(?:from\s+)?(.+?)\s+to\s+(.+)$/i);return m?[m[1].trim(),m[2].trim()]:null}
+/* two questions per search: suburbs and towns by themselves, or a creek of the same name pushes them off the list, then everything else.
+   near is rounded to about 10 km, so the search never gets your exact position */
+function searchUrls(q,near,box){
+  const u='https://photon.komoot.io/api/?q='+encodeURIComponent(q.trim())+`&lang=en&limit=8&lat=${near.lat.toFixed(1)}&lon=${near.lon.toFixed(1)}&bbox=${box}`;
+  return[u+'&layer=city&layer=district&layer=locality',u+'&osm_tag=!waterway&osm_tag=!highway:bus_stop'];
+}
+function placeOf(f){
+  const p=f.properties||{},g=f.geometry&&f.geometry.coordinates;
+  if(!g||!isFinite(g[0])||!isFinite(g[1])||p.osm_key==='waterway'||/^(bus_stop|footway|cycleway|path|steps|platform|track)$/.test(p.osm_value))return null;
+  const addr=p.street?(p.housenumber?p.housenumber+' ':'')+p.street:'',name=p.name||addr;if(!name)return null;
+  const town=p.osm_key==='place'&&TOWN[p.osm_value]||'',area=!!town||/^(city|district|locality)$/.test(p.type)&&/^(place|landuse|boundary)$/.test(p.osm_key);
+  const kind=p.osm_value==='aerodrome'?'Airport':p.osm_key==='railway'&&/^(station|halt)$/.test(p.osm_value)?'Train station':'';
+  const st=STATES[p.state]===undefined?p.state||'':STATES[p.state],code=[st,p.postcode].filter(Boolean).join(' ');
+  const where=town?p.city:p.district||p.locality||p.city,at=[where&&where!==name?where:'',code].filter(Boolean).join(' ');
+  return {name,sub:[town||kind||(p.name&&addr!==name?addr:''),at].filter(Boolean).join(', '),lat:g[1],lon:g[0],area,town:!!town,poi:p.type==='house'&&!!p.name};
+}
+/* the suburb or town with that exact name first, then ones that start with it, then shops and places, then streets */
+function places(q,towns,all,max){
+  const want=norm(q),bare=want.replace(/( (vic|victoria|australia|\d{4}))+$/,''),seen=new Set(),out=[];
+  const add=(fs,base)=>(fs||[]).forEach(f=>{
+    const p=placeOf(f);if(!p)return;const key=norm(p.name)+'|'+p.sub;if(seen.has(key))return;seen.add(key);
+    const n=norm(p.name),same=n===want||n===bare;
+    out.push({p,s:p.town&&same?0:same?1:p.town&&n.startsWith(bare)?2:p.poi&&n.startsWith(bare)?3:base});
+  });
+  add(all,4);add(towns,5);
+  return out.map((o,i)=>[o,i]).sort((a,b)=>a[0].s-b[0].s||a[1]-b[1]).slice(0,max).map(o=>o[0].p);
+}
+const minText=n=>n<60?n+' min':Math.floor(n/60)+' h '+n%60+' min';
 /* ---------- fixed cameras ---------- */
 /* a site is [lat, lon, kind, directions traffic drives past it]. Warn only when it is ahead, close to the line you're driving,
    and on a road that runs your way. A service road right beside it can't be told apart. */
@@ -574,7 +654,7 @@ function beep(notes=[1046,1046]){
 /* ---------- map ---------- */
 const nav=new Nav(),G=$('gl'),touches=new Set();
 let map=null,ready=false,noMap='',follow=true,smooth=null,face=0,camZ=15.5,rot=0,pit=0,camKey='',w=0,h=0,you=null,pin=null;
-let okAt=0,badAt=0,retryAt=0,busyUntil=0,gestDirty=true,trailN=-1,demoRoute=false,arrivedAt=0,arrivedGap=0;
+let okAt=0,badAt=0,retryAt=0,busyUntil=0,gestDirty=true,trailN=-1,demoRoute=false,arrivedAt=0,arrivedGap=0,startPin=null,fitNext=false;
 const full=()=>cfg.view==='map';
 const el=(tag,cl,html)=>{const e=document.createElement(tag);e.className=cl;e.innerHTML=html||'';return e};
 /* dark outline first, then the light shape on top, so blips read on any road */
@@ -674,7 +754,16 @@ function drawRoute(){
     if(!pin)pin=new maplibregl.Marker({element:el('div','pin',PIN)});
     pin.setLngLat([nav.wp.lon,nav.wp.lat]).addTo(map);
   }else if(pin){pin.remove();pin=null}
+  if(nav.from){if(!startPin)startPin=new maplibregl.Marker({element:el('div','startpin')});startPin.setLngLat([nav.from.lon,nav.from.lat]).addTo(map)}
+  else if(startPin){startPin.remove();startPin=null}
+  if(fitNext&&nav.line&&full()){fitNext=false;fitRoute()}
   overlays();
+}
+/* whole route on screen, flat and north up. Back to me goes back to following you */
+function fitRoute(){
+  let a=180,b=90,c=-180,d=-90;for(const q of[...nav.line,[nav.wp.lon,nav.wp.lat]]){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}
+  setFollow(false);map.setPadding({top:0,bottom:0,left:0,right:0});
+  map.fitBounds([[a,b],[c,d]],{padding:{top:Math.min(90,h*.2),bottom:Math.min(130,h*.32),left:Math.min(40,w*.1),right:Math.min(76,w*.2)},maxZoom:16,bearing:0,pitch:0,duration:500});
 }
 function theme(){
   $('map').className='map '+cfg.theme;if(!ready)return;
@@ -717,11 +806,11 @@ window.addEventListener('online',()=>{retryAt=0});
 
 /* ---------- waypoint ---------- */
 let hold=null,down=[0,0],dropped=false,dropAt=0;
-function setWay(wp){
-  demoRoute=false;arrivedAt=0;nav.set(wp);cfg.used=true;saveCfg();if(!demo)store.set('way',{lat:wp.lat,lon:wp.lon,t:Date.now()});
+function setWay(wp,from){
+  demoRoute=false;arrivedAt=0;fitNext=false;nav.set(wp,from);cfg.used=true;saveCfg();if(!demo)store.set('way',Object.assign({},wp,{t:Date.now()}));
   navTick();drawRoute();
 }
-function clearWay(){demoRoute=false;nav.clear();store.set('way',null);navTick();drawRoute()}
+function clearWay(){demoRoute=fitNext=false;nav.clear();if(!demo)store.set('way',null);navTick();drawRoute()}
 function drop(x,y){
   if(!ready||Date.now()-dropAt<1500)return;
   dropAt=Date.now();dropped=true;const r=G.getBoundingClientRect(),q=map.unproject([x-r.left,y-r.top]);
@@ -729,7 +818,7 @@ function drop(x,y){
   setWay({lat:q.lat,lon:q.lng});
 }
 async function askRoute(){
-  const a=trip.last,b=nav.wp,id=nav.start(Date.now()),far=metres(a,b)>150000,stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),15000);
+  const a=nav.from||trip.last,b=nav.wp,id=nav.start(Date.now()),far=metres(a,b)>150000,stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),15000);
   try{
     const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon.toFixed(5)},${a.lat.toFixed(5)};${b.lon.toFixed(5)},${b.lat.toFixed(5)}?overview=${far?'simplified':'full'}&geometries=geojson`,{signal:stopper.signal});
     const j=await r.json();if(j.code!=='Ok')throw new Error(j.code);
@@ -738,13 +827,16 @@ async function askRoute(){
   clearTimeout(late);navTick();drawRoute();
 }
 function navTick(){
-  const now=Date.now(),p=trip.last,r=p&&nav.wp?nav.track(p,p.acc,now):null;
-  if(r&&r.arrived&&!demoRoute){nav.clear();store.set('way',null);arrivedAt=now;arrivedGap=r.gap;drawRoute()}
+  const now=Date.now(),p=trip.last,was=nav.from,r=nav.wp&&(p||was)?nav.track(p,p&&p.acc,now,trip.speed,!!demo):null;
+  if(was&&!nav.from){fitNext=false;setFollow(true)}
+  if(r&&r.arrived&&!demoRoute){nav.clear();if(!demo)store.set('way',null);arrivedAt=now;arrivedGap=r.gap;drawRoute()}
   else if(r&&running&&nav.need(now))askRoute();
   const there=now-arrivedAt<6000;
   $('way').hidden=!nav.wp&&!there;$('wayx').hidden=!nav.wp;
   $('wayd').textContent=there&&!nav.wp?(arrivedGap?'Nearest road':'You\'re there'):r?fmtDist(r.left,cfg.unit):'Waypoint set';
-  $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':r.mode==='route'?r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':'about '+(r.min<60?r.min+' min':Math.floor(r.min/60)+' h '+r.min%60+' min'):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
+  const to=nav.wp&&nav.wp.name?(nav.from?nav.from.name+' to ':'')+nav.wp.name+', ':'';
+  $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':r.mode==='route'?r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':to+'about '+minText(r.min):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
+  $('whereto').hidden=!running||!!nav.wp||there;
   const wz=nav.wp&&!demoRoute;$('waze').hidden=!wz;if(wz)$('waze').href=wazeUrl(nav.wp);
   $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);
 }
@@ -756,6 +848,60 @@ window.addEventListener('pointermove',e=>{if(touches.has(e.pointerId)&&Math.hypo
 for(const n of['pointerup','pointercancel'])window.addEventListener(n,e=>{if(!touches.delete(e.pointerId))return;clearTimeout(hold);if(gestDirty)gestures()});
 G.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(hold);drop(e.clientX,e.clientY)});
 $('wayx').onclick=clearWay;
+
+/* ---------- route by name ---------- */
+const found={},picked={},asked=new Map();let searching=false;
+async function search(q){
+  const k=norm(q);if(asked.has(k))return asked.get(k);
+  const near=trip.last&&!demo?trip.last:{lat:-37.7,lon:144.9},stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),12000);
+  const ask=async u=>{const r=await fetch(u,{signal:stopper.signal});if(!r.ok)throw new Error(r.status);return(await r.json()).features};
+  try{
+    let l=[];for(const box of[VIC,AUS]){const[t,a]=await Promise.all(searchUrls(q,near,box).map(ask));l=places(q,t,a,6);if(l.length)break}   // nothing in Victoria: look Australia-wide
+    asked.set(k,l);return l;
+  }finally{clearTimeout(late)}
+}
+function say(t){$('rmsg').textContent=t;$('rmsg').hidden=!t}
+function listPlaces(){
+  const both=!!found.from&&!!found.to,box=$('rlist');box.replaceChildren();
+  for(const f of['from','to']){
+    if(!found[f])continue;
+    if(both){const t=el('p','rhead');t.textContent=f==='from'?'Start':'Destination';box.append(t)}
+    found[f].slice(0,both?3:6).forEach(p=>{
+      const b=el('button','place'),n=el('b',''),s=el('span','');n.textContent=p.name;s.textContent=p.sub;b.append(n,s);
+      b.type='button';b.setAttribute('aria-pressed',picked[f]===p);b.onclick=()=>{picked[f]=p;listPlaces()};box.append(b);
+    });
+  }
+  $('rgo').hidden=!picked.to||!!found.from&&!picked.from;
+}
+function forget(f){delete found[f];delete picked[f];$('rlist').replaceChildren();$('rgo').hidden=true;say('')}
+function openRoute(){
+  $('rfrom').value=nav.from?nav.from.name:'';$('rto').value=nav.wp&&nav.wp.name||'';forget('from');forget('to');
+  $('rfrom').setAttribute('placeholder',demo?'Demo car\'s spot':'My location');
+  $('rtip').textContent=!demo&&trip.speed>3?'You\'re moving, so leave the typing to a passenger.':'Set this before you drive off.';
+  $('route').hidden=false;
+}
+$('whereto').onclick=$('waytext').onclick=openRoute;
+$('rfrom').oninput=()=>forget('from');$('rto').oninput=()=>forget('to');
+$('rform').onsubmit=async e=>{
+  e.preventDefault();if(searching)return;
+  const both=!$('rfrom').value.trim()&&splitRoute($('rto').value);if(both){$('rfrom').value=both[0];$('rto').value=both[1]}
+  const q={from:$('rfrom').value.trim(),to:$('rto').value.trim()};forget('from');forget('to');
+  if(!q.to){say('Type where you want to go.');return}
+  $('rfrom').blur();$('rto').blur();window.scrollTo(0,0);
+  searching=true;$('rfind').textContent='Searching…';
+  try{
+    for(const f of['from','to']){if(!q[f])continue;const l=await search(q[f]);if($('r'+f).value.trim()!==q[f])continue;   // changed while it was looking
+      if(!l.length){forget('from');forget('to');say('Nothing found for "'+q[f]+'". Check the spelling or add the suburb.');break}
+      found[f]=l;picked[f]=l[0]}
+    listPlaces();
+  }catch(x){forget('from');forget('to');say('The search isn\'t answering. Check your connection, or hold your finger on the map to set a waypoint instead.')}
+  searching=false;$('rfind').textContent='Search';
+};
+$('rgo').onclick=()=>{
+  const pack=p=>({lat:p.lat,lon:p.lon,name:p.name,area:p.area}),to=pack(picked.to),from=found.from?pack(picked.from):null;
+  $('route').hidden=true;setWay(to,from);
+  if(from||!(trip.speed>3)){fitNext=true;view('map')}   // standing still or just planning: show the whole way
+};
 
 function zoomBy(d){
   if(!full()){cfg.mini=Math.max(-3,Math.min(2,cfg.mini+d*.6));saveCfg();return}
@@ -793,7 +939,7 @@ function begin(){
 }
 $('go').onclick=()=>{
   if(!window.isSecureContext||!navigator.geolocation)return fail('GPS only works from the app\'s https link. Open it from the link, not from a saved file.');
-  const m=store.get('way',null);if(m&&Date.now()-m.t<216e5)nav.set({lat:m.lat,lon:m.lon});
+  const m=store.get('way',null);if(m&&Date.now()-m.t<216e5)nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area});
   begin();gpsOn();
 };
 $('demo').onclick=()=>{
