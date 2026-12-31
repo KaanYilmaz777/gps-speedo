@@ -2013,10 +2013,12 @@ async function lookUp(){
   }catch(x){forgetAll();good=false;say('The search isn\'t answering. Check your connection, or hold your finger on the map to set a waypoint instead.')}
   searching=false;$('rfind').textContent='Search';return good;
 }
-$('rform').onsubmit=async e=>{e.preventDefault();if(!searching)await lookUp()};
+let bestNext=false;   // tapped Best order while it was still searching: that comes next
+$('rform').onsubmit=async e=>{e.preventDefault();if(searching)return;const good=await lookUp(),go=bestNext;bestNext=false;if(good&&go)await best()};
 /* only when tapped: which order of the stops is quickest, or takes the least fuel. Start and destination stay */
-$('rbest').onclick=async()=>{
-  if(searching||!await lookUp())return;
+const best=$('rbest').onclick=async()=>{
+  if(searching){bestNext=true;return}
+  if(!await lookUp())return;
   const ks=stopKeys(),a=picked.from||trip.last;if(ks.length<2)return;
   if(!a){say('Waiting for GPS. Type a start, or try again in a moment.');return}
   searching=true;$('rbest').textContent='Working it out…';
