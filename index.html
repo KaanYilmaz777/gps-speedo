@@ -115,6 +115,11 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .waytext{min-width:0;text-align:left}
 .way .waytext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.25;color:var(--dim)}
 .way .waytext #wayt{display:block;color:var(--ink);font-weight:600;margin-top:2px}.way .waytext #wayt[hidden]{display:none}
+.way .waytext #wayf{display:block;color:var(--ink);margin-top:2px}.way .waytext #wayf[hidden]{display:none}
+.stoppin{width:34px;height:42px;pointer-events:none;z-index:1}.stoppin svg{width:100%;height:100%;display:block;overflow:visible}
+.stoppin text,#wayi text,.wpedge text{font:700 18px/1 var(--text);text-anchor:middle;dominant-baseline:central;fill:#22073a}
+#wayi svg,.wpedge svg{width:100%;height:100%;display:block}
+[data-view=map] .way .waytext #ways{-webkit-line-clamp:4}
 #wayc{grid-column:1/-1;text-align:left;font-size:14px;line-height:1.3;font-weight:600;padding:5px 8px 5px 2px;margin-top:3px;border-top:1px solid var(--line)}
 #camhere{width:66px;font-size:13px;font-weight:600;line-height:1.15;text-align:center}.btns>*{grid-column:2}.btns #camhere{grid-column:1;grid-row:1}
 [data-view=both] #wayc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:4px 6px 4px 2px;margin-top:1px}
@@ -173,9 +178,14 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel2);border-radius:12px;padding:4px}
 .seg button{height:42px;border-radius:9px;font-weight:600;font-size:16px;color:var(--dim)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#14110e}
-[data-set=toll] button{height:52px;font-size:17px}
-[data-set=toll] button[aria-pressed=true]::before{content:"\2713\00a0"}
-#rform .seg{margin:0 0 10px}
+[data-set=toll] button,[data-set=aim] button{height:52px;font-size:17px}
+[data-set=toll] button[aria-pressed=true]::before,[data-set=aim] button[aria-pressed=true]::before{content:"\2713\00a0"}
+#rform .seg,.row [data-set=aim]{margin:0 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.pair .field{grid-template-columns:minmax(0,1fr);gap:4px;margin:0}.pair .field span{font-size:14px;font-weight:500;color:var(--dim)}
+.pair.two{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+.field.stop{grid-template-columns:3.3em minmax(0,1fr) 40px 40px}.field button{width:40px;height:54px;font-size:22px;color:var(--dim)}.field button.gone{visibility:hidden}
+#rtow{grid-template-columns:3.3em minmax(0,1fr) auto}.skip{margin-top:14px}
+.more{display:block;padding:8px 14px 12px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .chips button{height:62px;border-radius:14px;background:var(--panel2);font:700 25px var(--dial)}
 .chips button[aria-pressed=true]{background:var(--ink);color:#14110e}
@@ -288,7 +298,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
         <button id="recentre" hidden>Back to me</button>
         <p class="tip" id="tip" hidden>Or hold your finger on the map to set a waypoint</p>
         <button id="whereto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Where to?</button>
-        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span><span id="wayt" hidden></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button><button id="wayc" hidden></button></div>
+        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span><span id="wayt" hidden></span><span id="wayf" hidden></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button><button id="wayc" hidden></button></div>
       </div>
       <div class="credit"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     </div>
@@ -347,24 +357,36 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Units</p><div class="seg" data-set="unit"><button data-o="kmh">km/h</button><button data-o="mph">mph</button><button data-o="kn">knots</button></div></div>
   <div class="row"><p>Beeps (over the limit, camera ahead)</p><div class="seg" data-set="beep"><button data-o="on">On</button><button data-o="off">Off</button></div></div>
   <div class="row"><p>Camera warnings</p><div class="seg" data-set="cams"><button data-o="on">On</button><button data-o="off">Off</button></div></div>
-  <div class="row"><p>Routes</p><div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div></div>
+  <div class="row"><p>Routes</p><div class="seg" data-set="aim"><button type="button" data-o="fast">Fastest</button><button type="button" data-o="fuel">Least fuel</button></div><div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div></div>
+  <div class="row"><p>Your car, for the fuel estimate</p><div class="pair"><label class="field"><input id="burn" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="8"><span>L per 100 km</span></label><label class="field"><input id="price" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="Optional"><span>$ per litre</span></label></div><p class="note" id="burnnote"></p></div>
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
   <div class="row"><p>Friends</p><button class="wide" id="fset">Group, timed link, Ghost Mode</button><p class="note" id="fnote">A group shows you to its members whenever this app is open, until you turn on Ghost Mode or leave. A timed link stops by itself. Nothing is sent while your phone is locked, another app is in front or this one is closed. No history is kept.</p></div>
   <button class="wide" id="reset">Reset trip</button>
   <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip stays on this phone.</p>
   <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.vic.gov.au/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). While a route is on, the app checks it against these lists and your group's reports every minute, and looks here for a newer list. That's not a live feed: a camera nobody has listed or reported won't show. Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
-  <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed) and the waypoint go to a public route server to work out the way, and again if you leave the route. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla</a>, hosted by FOSSGIS in Germany. If it doesn't answer, they go to <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> instead, which can't check for tolls. Which roads have tolls comes from OpenStreetMap, so watch the signs too. No tolls is passed on when you open Waze; otherwise Waze uses its own toll setting. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
+  <p class="note">Fastest skips detours of several km that save only a minute or two. Least fuel compares a handful of other ways, leg by leg, and switches when one clearly uses less. The fuel figure is an estimate, not a measurement: distance, the speed expected on each stretch (with slowing down for turns and junctions) and hills. It doesn't know about traffic, red lights, wind, air con, a load or how you drive, so the real figure can easily be a third higher in town. How speed changes it is based on <a href="https://tedb.ornl.gov/fotw/982/" target="_blank" rel="noopener">74 cars measured by Oak Ridge National Laboratory</a> and on what car fuel labels say about town and open road.</p>
+  <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed), any stops and the waypoint go to a public route server to work out the way, and again if you leave the route. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla</a>, hosted by FOSSGIS in Germany. If it doesn't answer, they go to <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> instead, which can't check for tolls. Which roads have tolls comes from OpenStreetMap, so watch the signs too. No tolls is passed on when you open Waze; otherwise Waze uses its own toll setting. Waze takes one place at a time, so with stops it opens the next one. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
 </section></div>
 
 <div class="sheet" id="route" hidden><section role="dialog" aria-label="Route">
   <h2>Route <button data-close>Close</button></h2>
   <form id="rform" autocomplete="off">
     <label class="field"><span>From</span><input id="rfrom" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="My location"></label>
-    <label class="field"><span>To</span><input id="rto" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"></label>
+    <div id="rstops" hidden>
+      <div class="field stop" id="rw1" hidden><span id="rl1">Stop 1</span><input id="rs1" type="text" aria-labelledby="rl1" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ru1" aria-label="Move stop 1 up" class="gone">↑</button><button type="button" id="rx1" aria-label="Remove stop 1">×</button></div>
+      <div class="field stop" id="rw2" hidden><span id="rl2">Stop 2</span><input id="rs2" type="text" aria-labelledby="rl2" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ru2" aria-label="Move stop 2 up">↑</button><button type="button" id="rx2" aria-label="Remove stop 2">×</button></div>
+      <div class="field stop" id="rw3" hidden><span id="rl3">Stop 3</span><input id="rs3" type="text" aria-labelledby="rl3" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ru3" aria-label="Move stop 3 up">↑</button><button type="button" id="rx3" aria-label="Remove stop 3">×</button></div>
+      <div class="field stop" id="rw4" hidden><span id="rl4">Stop 4</span><input id="rs4" type="text" aria-labelledby="rl4" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ru4" aria-label="Move stop 4 up">↑</button><button type="button" id="rx4" aria-label="Remove stop 4">×</button></div>
+    </div>
+    <label class="field" id="rtow"><span>To</span><input id="rto" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ruto" aria-label="Move the destination up" hidden>↑</button></label>
+    <div class="pair two"><button class="wide" type="button" id="radd">+ Add stop</button><button class="wide" type="button" id="rbest" hidden>Best order</button></div>
+    <div class="seg" data-set="aim"><button type="button" data-o="fast">Fastest</button><button type="button" data-o="fuel">Least fuel</button></div>
     <div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div>
     <button class="wide" id="rfind" type="submit">Search</button>
   </form>
   <p class="rmsg" id="rnow" role="status" hidden></p>
+  <p class="rmsg" id="rfuel" role="status" hidden></p>
+  <button class="wide skip" type="button" id="rskip" hidden>Skip this stop</button>
   <p class="rmsg" id="rcam" hidden></p>
   <p class="rmsg" id="rmsg" role="status" hidden></p>
   <div id="rlist"></div>
@@ -638,81 +660,111 @@ function shorten(L){
   for(let i=1;i<L.length;i++){const s=snap(L.slice(i-1,i+1),[0,C[i]-C[i-1]],e,-1,1e12);if(s.off<=80)return C[i-1]+s.along>200?[...L.slice(0,i),s.at]:L}
   return L;
 }
+const lineLen=l=>l.reduce((a,c,i)=>i?a+metres({lat:l[i-1][1],lon:l[i-1][0]},{lat:c[1],lon:c[0]}):0,0);
+/* a trip: from where you are (or a typed start) past the stops, in the order you gave, to the waypoint. The route is one line made of legs, one leg per stop
+   plus the last one. Only the leg you're on is matched to your position, so a road that goes in to a stop and back out doesn't confuse it.
+   A stop that has been reached is dropped, so working the route out again never sends you back to it */
 class Nav{
-  constructor(){this.id=0;this.lastReq=-1e12;this.clear()}
-  clear(){this.id++;this.wp=this.goal=this.alt=null;this.toll=undefined;this.checks=0;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false;this.gap=0;this.from=null;this.moving=0}
+  constructor(){this.id=0;this.lastReq=-1e12;this.here=null;this.clear()}
+  clear(){this.id++;this.wp=this.goal=null;this.stops=[];this.toll=undefined;this.checks=0;this.tries=0;this.straight=0;this.loose=false;this.gap=0;this.from=null;this.moving=0;this.nearAt=0;this.reqAt=null;this.drop();this.state='none'}
+  /* forget the line and everything that was said about it */
+  drop(){this.line=this.at=this.alt=this.trade=this.both=this.units=null;this.marks=[];this.durs=[];this.leg=0;this.offSince=0;this.closest=1e12}
   /* from: a typed starting place. Until you drive, the whole route from there is shown as a plan and your own position doesn't change it */
-  set(wp,from){this.clear();this.wp=this.goal=wp;this.from=from||null;this.state='need'}
-  start(now){this.state='busy';this.lastReq=now;this.tries++;return ++this.id}
+  set(wp,from,stops){this.clear();this.wp=this.goal=wp;this.from=from||null;this.stops=(stops||[]).map((s,i)=>Object.assign({},s,{n:s.n||i+1}));this.state='need'}
+  get next(){return this.stops[0]||this.wp}
+  /* everything still ahead, exactly as you picked it */
+  get ahead(){return[...this.stops.map(s=>s.goal||s),this.goal]}
+  start(now){this.state='busy';this.lastReq=now;this.reqAt=this.from?null:this.here;this.tries++;return ++this.id}
   /* work it out again, e.g. after switching tolls on or off */
-  redo(){if(this.wp){this.id++;this.line=this.at=null;this.offSince=0;this.toll=undefined;this.tries=this.checks=0;this.state='need'}}
-  /* toll: true or false when the server said so, null when it couldn't be checked, undefined when it isn't a question (demo) */
-  got(id,line,dur,loose,toll){
-    if(id!==this.id||!line||line.length<2)return false;
-    const long=l=>l.reduce((a,c,i)=>i?a+metres({lat:l[i-1][1],lon:l[i-1][0]},{lat:c[1],lon:c[0]}):0,0),was=long(line);
-    if(this.wp.area)line=shorten(line);
-    if(this.from&&this.from.area)line=shorten(line.slice().reverse()).reverse();
-    if(was)dur*=long(line)/was;
-    this.line=line;this.cum=[0];
-    for(let i=1;i<line.length;i++)this.cum.push(this.cum[i-1]+metres({lat:line[i-1][1],lon:line[i-1][0]},{lat:line[i][1],lon:line[i][0]}));
-    const z=line[line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.goal);this.wp=this.goal;this.toll=toll;if(toll!==null)this.checks=0;
-    if(this.wp.area&&this.gap<=2500){this.wp=Object.assign({},this.wp,{lat:z[1],lon:z[0]});this.gap=0}   // a suburb's middle can be a paddock: put the pin on the road
-    this.total=this.cum[line.length-1];this.dur=dur;this.loose=!!loose;this.at=null;this.state='ok';this.tries=0;this.offSince=0;return true;
+  redo(){if(this.wp){this.id++;this.drop();this.toll=undefined;this.tries=this.checks=0;this.reqAt=null;this.state='need'}}
+  skip(){if(this.stops.length){this.stops.shift();this.nearAt=0;this.redo()}}
+  /* toll: true or false when the server said so, null when it couldn't be checked, undefined when it isn't a question (demo). legs: [{line, dur, units}], needed when there are stops */
+  got(id,line,dur,loose,toll,legs){
+    const l=(legs||[{line,dur}]).map(p=>Object.assign({},p)),n=l.length-1;
+    if(id!==this.id||n!==this.stops.length||l.some(p=>!p.line||p.line.length<2))return false;
+    const cut=(p,f)=>{const was=lineLen(p.line);p.line=f(p.line);const k=was?lineLen(p.line)/was:1;p.dur*=k;if(p.units)p.units*=k};
+    if(this.goal.area)cut(l[n],shorten);
+    if(this.from&&this.from.area)cut(l[0],q=>shorten(q.slice().reverse()).reverse());
+    this.drop();this.line=[];this.cum=[];
+    l.forEach((p,i)=>{
+      p.line.forEach((c,k)=>{const z=this.line[this.line.length-1],d=z?metres({lat:z[1],lon:z[0]},{lat:c[1],lon:c[0]}):0;if(!k&&i&&d<1)return;this.line.push(c);this.cum.push(z?this.cum[this.cum.length-1]+d:0)});
+      this.marks.push(this.cum[this.cum.length-1]);
+      if(i<n){   // a suburb's middle can be a paddock: put the pin on the road
+        const g=this.stops[i].goal||this.stops[i],z=p.line[p.line.length-1],gap=metres({lat:z[1],lon:z[0]},g),on=g.area&&gap<=2500;
+        this.stops[i]=Object.assign({},g,{n:this.stops[i].n,goal:g,gap:on?0:gap},on?{lat:z[1],lon:z[0]}:{});
+      }
+    });
+    const z=this.line[this.line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.goal);this.wp=this.goal;this.toll=toll;if(toll!==null)this.checks=0;
+    if(this.wp.area&&this.gap<=2500){this.wp=Object.assign({},this.wp,{lat:z[1],lon:z[0]});this.gap=0}
+    this.total=this.cum[this.line.length-1];this.durs=l.map(p=>p.dur);this.dur=this.durs.reduce((a,b)=>a+b,0);this.units=l.every(p=>p.units>0)?l.map(p=>p.units):null;
+    this.loose=!!loose;this.state='ok';this.tries=0;return true;
   }
-  fail(id){if(id===this.id)this.state=this.line?'ok':'fail'}
+  fail(id){if(id===this.id){this.state=this.line?'ok':'fail';this.reqAt=null}}
+  /* what's left of a per-leg amount (seconds, fuel) from a metres along: up to the next stop, or all of it */
+  share(v,a,one){let t=0;for(let i=this.leg;i<v.length;i++){const lo=i?this.marks[i-1]:0,len=this.marks[i]-lo;t+=v[i]*(len>0?Math.max(0,Math.min(1,(this.marks[i]-a)/len)):0);if(one)break}return t}
+  get along(){return this.from||!this.at?this.leg?this.marks[this.leg-1]:0:this.at.along}
+  fuelLeft(){return this.line&&this.units?this.share(this.units,this.along):null}
+  /* the card: all of it, and up to the next stop */
+  show(p,off,more){
+    const a=this.along,s=this.stops[0],min=v=>Math.max(1,Math.round(v/60)),pts=[p,...this.stops,this.wp];
+    return Object.assign({left:this.line?this.total-a+off:pts.reduce((t,q,i)=>i?t+metres(pts[i-1],q):0,0),mode:this.line?'route':this.state==='fail'?'straight':'wait',min:this.line&&this.total?min(this.share(this.durs,a)):null,
+      stop:s?{n:s.n,name:s.name||'',left:this.line?this.marks[this.leg]-a+off:metres(p,s),min:this.line?min(this.share(this.durs,a,true)):null,gap:this.line&&s.gap>150?s.gap:0}:null,arrived:false,reached:[]},more);
+  }
   track(p,acc,now,v,stay){
-    if(!this.wp)return null;
+    if(!this.wp)return null;this.here=p||this.here;
     if(this.from){
       this.moving=p&&v>=3?this.moving||now:0;
-      const s=this.moving&&!stay&&this.line?snap(this.line,this.cum,p,-1,1e12):null,on=s&&s.off<=Math.max(60,acc*1.5);
-      if(!s||!on&&now-this.moving<10000)return {left:this.line?this.total:metres(this.from,this.wp),gap:this.line&&this.gap>150?this.gap:0,plan:true,
-        mode:this.line?'route':this.state==='fail'?'straight':'wait',min:this.line?Math.max(1,Math.round(this.dur/60)):null,arrived:false};
-      this.from=null;if(!on){this.line=null;this.at=null;this.state='need'}   // driving somewhere else: work it out again from where you are
+      const s=this.moving&&!stay&&this.line?snap(this.line,this.cum,p,-1,this.stops.length?this.marks[0]-.01:1e12):null,on=s&&s.off<=Math.max(60,acc*1.5);
+      if(!s||!on&&now-this.moving<10000)return this.show(this.from,0,{gap:this.line&&this.gap>150?this.gap:0,plan:true});
+      this.from=null;if(!on){this.id++;this.drop();this.state='need'}   // driving somewhere else: work it out again from where you are
     }
-    this.straight=metres(p,this.wp);
-    if(this.line){
-      const wide=Math.max(this.loose?600:60,acc*1.5),a=this.at?this.at.along:0;
-      let s=snap(this.line,this.cum,p,a-200,a+2000,a);
-      if(!s||s.off>wide)s=snap(this.line,this.cum,p,-1,1e12);
-      this.at=s;
-      if(s.off>wide)this.offSince=this.offSince||now;else this.offSince=0;
+    const reached=[];let off=0,left=0;
+    for(;;){
+      const to=this.next,d=this.straight=metres(p,to);let end=d;
+      if(this.line){
+        const wide=Math.max(this.loose?600:60,acc*1.5),base=this.leg?this.marks[this.leg-1]:0,lo=this.leg?base+.01:-1,hi=this.stops.length?this.marks[this.leg]-.01:1e12,a=this.at?this.at.along:base;
+        let s=snap(this.line,this.cum,p,Math.max(lo,a-200),Math.min(hi,a+2000),a);
+        if(!s||s.off>wide)s=snap(this.line,this.cum,p,lo,hi)||s;
+        if(!s){const i=Math.max(1,this.cum.findIndex(c=>c>=this.marks[this.leg]));s={off:0,i,along:this.marks[this.leg],at:this.line[i]}}   // two stops at the same spot
+        this.at=s;
+        if(s.off>wide)this.offSince=this.offSince||now;else this.offSince=0;
+        off=this.offSince?s.off:0;left=this.marks[this.leg]-s.along+off;this.closest=Math.min(this.closest,left);
+        const k=this.stops.length?this.cum.findIndex(c=>c>=this.marks[this.leg]-.01):this.line.length-1,z=this.line[k];end=Math.min(d,metres(p,{lat:z[1],lon:z[0]}));
+      }
+      if(!this.stops.length)break;
+      /* parked round the back of the shops: been within 200 m for 2 minutes and now driving away counts as having been there.
+         Still coming closer along the route, e.g. to turn round further up, doesn't */
+      let gone=false;
+      if(end<=200)this.nearAt=this.nearAt||now;
+      else if(end>250&&this.nearAt){if(now-this.nearAt<120000)this.nearAt=0;else gone=!this.line||!!this.offSince||left>this.closest+200}
+      const here=d<=Math.max(30,Math.min(acc,60))||!!this.line&&left<20;if(!here&&!gone)break;
+      reached.push(Object.assign({},this.stops.shift(),{here}));this.nearAt=this.offSince=0;this.at=null;this.closest=1e12;off=0;
+      this.alt=this.both=null;if(this.trade&&this.trade.s==='busy')this.trade=null;this.id++;   // answers still on their way are for the old list
+      if(this.line)this.leg++;if(this.state==='busy')this.state=this.line?'ok':'need';
     }
-    const left=this.line?this.total-this.at.along+(this.offSince?this.at.off:0):this.straight;
     /* gap: how far the pin is from where the road ends, 0 when it's close enough not to matter */
-    return {left,gap:this.line&&this.gap>150&&this.straight>150?this.gap:0,mode:this.line?'route':this.state==='fail'?'straight':'wait',
-      min:this.line&&this.total?Math.max(1,Math.round(this.dur*(this.total-this.at.along)/this.total/60)):null,
-      arrived:this.straight<=Math.max(30,Math.min(acc,60))||(!!this.line&&left<20)};
+    return this.show(p,off,{gap:this.line&&this.gap>150&&this.straight>150?this.gap:0,reached,arrived:!this.stops.length&&(this.straight<=Math.max(30,Math.min(acc,60))||(!!this.line&&left<20))});
   }
-  /* is it time to ask the route server? once per waypoint, again only when off the line, 20 s apart or more.
+  /* is it time to ask the route server? once per waypoint, again only when off the line, 20 s apart or more, and not from the same spot or while parked at a stop.
      'check' = the toll server didn't answer last time: try it again, up to 3 times, a minute apart */
   need(now){
     if(!this.wp||this.state==='busy')return false;
     const gap=now-this.lastReq;
     if(this.state==='need')return gap>=2000;
     if(this.state==='fail')return this.tries<4&&gap>=60000;
-    if(this.offSince&&now-this.offSince>=5000&&gap>=20000*(1+this.tries))return true;
+    const still=this.stops.length>0&&this.nearAt>0&&now-this.nearAt>=120000||this.reqAt&&this.here&&metres(this.reqAt,this.here)<40;
+    if(!still&&this.offSince&&now-this.offSince>=5000&&gap>=20000*(1+this.tries))return true;
     return this.toll===null&&!!this.line&&this.checks<3&&gap>=60000?'check':false;
   }
   rest(p){
     if(!this.wp)return[];
-    if(this.from)return this.line||(this.state==='fail'?[[this.from.lon,this.from.lat],[this.wp.lon,this.wp.lat]]:[]);
+    const all=a=>[a,...this.stops,this.wp].map(q=>[q.lon,q.lat]);
+    if(this.from)return this.line||(this.state==='fail'?all(this.from):[]);
     if(this.line&&this.at)return[this.at.at,...this.line.slice(this.at.i)];
-    return this.state==='fail'&&p?[[p.lon,p.lat],[this.wp.lon,this.wp.lat]]:[];
+    return this.state==='fail'&&p?all(p):[];
   }
 }
-/* ---------- route servers ---------- */
-/* Valhalla knows about tolls and can steer clear of them. OSRM doesn't, so it is only the backup and its routes are never called toll-free */
-function tollUrl(a,b,pick){
-  const at=p=>({lat:+p.lat.toFixed(5),lon:+p.lon.toFixed(5)}),q={locations:[at(a),at(b)],costing:'auto',directions_type:'none',units:'kilometers',costing_options:{auto:{use_distance:.3}}};   // .3: without it, it takes 5 to 10 km detours that save no time
-  if(pick==='off')q.costing_options.auto.use_tolls=0;
-  return 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(q));
-}
-function tollAnswer(j){
-  const t=j&&j.trip,s=t&&t.summary;if(!s||t.status!==0||typeof s.has_toll!=='boolean'||!t.legs||!t.legs.length)return null;
-  const line=t.legs.flatMap((l,i)=>unpackAt(l.shape,1e6).slice(i?1:0));
-  return line.length>1&&isFinite(s.time)&&isFinite(s.length)?{line,dur:s.time,len:s.length*1000,toll:s.has_toll,loose:false}:null;
-}
-const plainUrl=(a,b,far)=>`https://router.project-osrm.org/route/v1/driving/${a.lon.toFixed(5)},${a.lat.toFixed(5)};${b.lon.toFixed(5)},${b.lat.toFixed(5)}?overview=${far?'simplified':'full'}&geometries=geojson`;
+/* ---------- tolls ---------- */
 /* what the card says about tolls. pick = what you chose, toll = what the route has, cmp = {on, off}: both routes, when known */
 function tollText(pick,toll,cmp,unit){
   if(toll===undefined)return {s:'',l:''};
@@ -732,8 +784,8 @@ const VIC='140.9,-39.3,150.1,-33.9',AUS='112.5,-44,154,-10';
 const STATES={Victoria:'','New South Wales':'NSW','South Australia':'SA','Australian Capital Territory':'ACT',Tasmania:'TAS',Queensland:'QLD','Western Australia':'WA','Northern Territory':'NT'};
 const TOWN={city:'City',town:'Town',suburb:'Suburb',quarter:'Suburb',village:'Small town',hamlet:'Small town',locality:'Locality'};
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
-/* "geelong to torquay" typed into one box */
-function splitRoute(s){const m=s.trim().match(/^(?:from\s+)?(.+?)\s+to\s+(.+)$/i);return m?[m[1].trim(),m[2].trim()]:null}
+/* "geelong to torquay" or "geelong to torquay to lorne" typed into one box */
+function splitTrip(s){const l=s.trim().replace(/^from\s+/i,'').split(/\s+(?:to|then)\s+|\s*[>→]\s*/i);return l.length>1&&l.length<7&&l.every(Boolean)?l:null}
 /* two questions per search: suburbs and towns by themselves, or a creek of the same name pushes them off the list, then everything else.
    near is rounded to about 10 km, so the search never gets your exact position */
 function searchUrls(q,near,box){
@@ -821,6 +873,108 @@ function trailLines(t){
   const o=[];let s=[];
   for(let i=0;i<t.length-1;i++){if(t[i][2]){if(s.length>1)o.push(s);s=[]}s.push([t[i][1],t[i][0]])}
   if(s.length>1)o.push(s);return o;
+}
+
+/* ---------- fuel ---------- */
+/* Everything is worked out in units: litres for a car that uses 1 litre per 100 km. Times your own figure gives litres, so changing it needs no new route.
+   How speed changes it: a car's label says about 1.42 times its combined figure in town (19 km/h on average) and .76 times on the open road (63 km/h on average),
+   and 74 cars measured by Oak Ridge National Laboratory used about 14% more for every 16 km/h above 80. v = average speed over a stretch, so slowing down for turns and junctions is in it */
+const perKm=v=>{v=Math.max(8,Math.min(160,v));return(.2218+22.215/v+4.677e-5*v*v)/100};
+/* up and down in metres. Wobbles under 6 m are noise in the height data */
+function climbs(e){let up=0,down=0,z=e[0];for(const h of e){if(h-z>6){up+=h-z;z=h}else if(z-h>6){down+=z-h;z=h}}return{up,down}}
+/* parts = [[metres, seconds], ...], e = heights every so often, or nothing. Lifting the car costs fuel, rolling down gives a bit over half of it back */
+function fuelUnits(parts,e){
+  let u=0,m=0;for(const[d,s]of parts)if(d>0&&s>0){u+=d/1000*perKm(d/s*3.6);m+=d}
+  if(!m)return 0;
+  if(e&&e.length>1&&e.every(h=>isFinite(h)&&h>-400&&h<9000)){const c=climbs(e);u+=Math.max(-.4*u,.000175*(c.up-.6*c.down))}
+  return u;
+}
+const fmtL=l=>l<.095?'under 0.1 L':(l<9.95?l.toFixed(1):Math.round(l))+' L',money=(l,price)=>price?'$'+(l*price).toFixed(2):'';
+const fuelText=(units,burn,price)=>units>0?'about '+[fmtL(units*burn),money(units*burn,price)].filter(Boolean).join(', ').replace('about under','under'):'';
+
+/* ---------- route servers ---------- */
+/* Valhalla knows about tolls and heights and can steer clear of tolls. OSRM doesn't, so it is only the backup and its routes are never called toll-free.
+   Both take a list of places: start, stops, end. A route = {line, dur, len, toll, loose, legs: [{line, dur, len, toll, units}], alts: [other routes]} */
+const at5=p=>({lat:+p.lat.toFixed(5),lon:+p.lon.toFixed(5)}),VALH='https://valhalla1.openstreetmap.de/',OSRM='https://router.project-osrm.org/';
+const carCost=(pick,more)=>({auto:Object.assign({use_distance:.3},more,pick==='off'?{use_tolls:0}:{})});   // .3: without it, it takes 5 to 10 km detours that save next to no time
+function tollUrl(pts,pick,more,others){
+  const q={locations:pts.map(at5),costing:'auto',directions_type:'maneuvers',units:'kilometers',elevation_interval:100,costing_options:carCost(pick,more)};
+  if(others&&pts.length===2)q.alternates=others;   // it only knows other ways between two places
+  return VALH+'route?json='+encodeURIComponent(JSON.stringify(q));
+}
+const joined=(legs,loose)=>{const t=legs.map(l=>l.toll),sum=k=>legs.reduce((a,l)=>a+l[k],0);
+  return{legs,line:legs.flatMap((l,i)=>l.line.slice(i?1:0)),dur:sum('dur'),len:sum('len'),units:legs.every(l=>l.units>0)?sum('units'):0,toll:t.includes(true)?true:t.includes(null)?null:false,loose:!!loose}};
+const two=l=>l.length===1?[l[0],l[0]]:l;
+function tollAnswer(j){
+  const one=t=>{
+    const s=t&&t.summary;if(!s||t.status!==0||typeof s.has_toll!=='boolean'||!t.legs||!t.legs.length||!isFinite(s.time)||!isFinite(s.length))return null;
+    const legs=t.legs.map(l=>{const z=l.summary||s,m=(l.maneuvers||[]).map(q=>[q.length*1000,q.time]);
+      return{line:two(unpackAt(l.shape||'',1e6)),dur:z.time,len:z.length*1000,toll:t.legs.length>1&&typeof z.has_toll==='boolean'?z.has_toll:s.has_toll,units:fuelUnits(m.length?m:[[z.length*1000,z.time]],l.elevation)}});
+    if(legs.some(l=>l.line.length<2||!isFinite(l.dur)||!isFinite(l.len)))return null;
+    return Object.assign(joined(legs),{toll:s.has_toll});
+  },r=one(j&&j.trip);
+  if(r)r.alts=(j.alternates||[]).map(a=>one(a.trip)).filter(a=>a&&a.legs.length===r.legs.length);
+  return r;
+}
+const osrmAt=pts=>pts.map(p=>p.lon.toFixed(5)+','+p.lat.toFixed(5)).join(';');
+/* far: a rough line will do, only without stops, or it can't be cut into legs */
+const plainUrl=(pts,far,others)=>OSRM+'route/v1/driving/'+osrmAt(pts)+'?overview='+(far?'simplified':'full&annotations=duration,distance')+'&geometries=geojson'+(others&&pts.length===2?'&alternatives=2':'');
+function plainAnswer(j,n,far){
+  const one=r=>{
+    const L=r&&r.geometry&&r.geometry.coordinates,g=r&&r.legs||[];if(!L||L.length<2||!isFinite(r.duration))return null;
+    if(n===1){const a=g[0]&&g[0].annotation;return joined([{line:L,dur:r.duration,len:r.distance,toll:null,units:fuelUnits(a?chunks(a):[[r.distance,r.duration]])}],far)}
+    if(g.length!==n||g.some(l=>!l.annotation))return null;
+    let i=0;const legs=g.map(l=>{const k=l.annotation.distance.length,line=two(L.slice(i,i+k+1));i+=k;return{line,dur:l.duration,len:l.distance,toll:null,units:fuelUnits(chunks(l.annotation))}});
+    return i===L.length-1&&legs.every(l=>l.line.length>1)?joined(legs,far):null;
+  },l=j&&j.code==='Ok'&&j.routes||[],r=one(l[0]);
+  if(r)r.alts=l.slice(1).map(one).filter(Boolean);
+  return r;
+}
+/* its times come per few metres of road: put them together into stretches of half a kilometre */
+function chunks(a){const o=[];let d=0,s=0;a.distance.forEach((x,i)=>{d+=x;s+=a.duration[i];if(d>=500){o.push([d,s]);d=s=0}});if(d)o.push([d,s]);return o}
+/* ---------- least fuel ---------- */
+/* ways of driving to try, on top of the fastest: shorter roads, fewer freeways, the very shortest */
+const TRIES=[{use_distance:1},{use_highways:.3},{shortest:true}];
+/* others[i] = other ways for leg i. A leg only leaves the fastest way when that clearly saves something, and of ways within 2% the quickest wins, because the estimate isn't better than that.
+   All from the same server: the two reckon with different speeds, so their estimates can't be compared. avoid: a way with tolls is out unless the fastest had them too */
+function leastFuel(base,others,burn,avoid){
+  if(!(base.units>0))return{s:'none',base,best:base};
+  const n=others.reduce((a,l)=>a+l.length,0);if(!n)return{s:'none',base,best:base};
+  let odd=false;
+  const legs=base.legs.map((b,i)=>{
+    const l=[b,...others[i].filter(c=>c.units>0&&!(avoid&&c.toll!==false&&b.toll===false))],m=Math.min(...l.map(c=>c.units)),q=l.filter(c=>c.units<=m*1.02).sort((c,d)=>c.dur-d.dur)[0];
+    if(m<b.units*.995)odd=true;
+    return b.units<=q.units*1.03||(b.units-q.units)*burn<.03?b:q;
+  });
+  const best=joined(legs,base.loose),save=base.units-best.units;
+  if(save<=0||save<base.units*.03||save*burn<.05)return{s:odd?'tie':'same',base,best:base};
+  return{s:'save',base,best,save,more:best.dur-base.dur};
+}
+function tradeText(t,burn,price){
+  if(!t)return'';
+  if(t.s==='busy')return'Comparing routes for fuel…';
+  if(t.s==='same')return'The fastest way also uses the least fuel';
+  if(t.s==='tie')return'Other ways save next to nothing, so this is the fastest';
+  if(t.s==='none')return'Couldn\'t compare routes for fuel, so this is the fastest';
+  if(t.s==='past')return'Too late to switch to a thriftier way from here';
+  const m=Math.round(t.more/60),l=t.save*burn,c=money(l,price);
+  return'Saves '+(l<.095?'':'about ')+fmtL(l)+(c?' ('+c+')':'')+', '+(m>=1?minText(m)+' longer':m<=-1?minText(-m)+' quicker':'about the same time')+(t.best.toll&&t.base.toll===false?', but it has tolls':t.base.toll&&t.best.toll===false?', and no tolls':'');
+}
+/* ---------- best order for the stops ---------- */
+function tableUrl(pts,pick){const l=pts.map(at5);return VALH+'sources_to_targets?json='+encodeURIComponent(JSON.stringify({sources:l,targets:l,costing:'auto',units:'kilometers',costing_options:carCost(pick)}))}
+const plainTable=pts=>OSRM+'table/v1/driving/'+osrmAt(pts)+'?annotations=duration,distance';
+/* [from][to] = [metres, seconds] or null */
+function tableAnswer(j,n){
+  const t=j&&j.sources_to_targets?j.sources_to_targets.map(r=>r.map(c=>c&&isFinite(c.time)&&c.time!==null&&isFinite(c.distance)?[c.distance*1000,c.time]:null)):
+    j&&j.code==='Ok'&&j.durations&&j.distances?j.durations.map((r,i)=>r.map((s,k)=>s===null||j.distances[i][k]===null?null:[j.distances[i][k],s])):null;
+  return t&&t.length===n&&t.every(r=>r.length===n)?t:null;
+}
+/* first and last stay where they are. cost([metres, seconds]) is what counts. Returns the stops in their best order, 0 = the first one typed, and what that saves */
+function bestOrder(t,cost){
+  const n=t.length-2,go=o=>{let c=0,a=0;for(const i of[...o.map(k=>k+1),n+1]){const e=t[a][i];if(!e)return Infinity;c+=e[0]>0&&e[1]>0?cost(e):0;a=i}return c};
+  const own=[...Array(n).keys()],was=go(own);let b={order:own,cost:was};
+  const walk=(done,left)=>{if(!left.length){const c=go(done);if(c<b.cost-1e-9)b={order:done,cost:c};return}left.forEach((k,i)=>walk([...done,k],[...left.slice(0,i),...left.slice(i+1)]))};walk([],own);
+  return b.cost===Infinity?null:{order:b.order,cost:b.cost,was};
 }
 
 /* ---------- sharing with friends ---------- */
@@ -1376,7 +1530,7 @@ const DEMO=[[-38.54214,143.9763],[-38.54221,143.97611],[-38.54205,143.976],[-38.
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('gs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('gs.'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',toll:'on',hours:'1',name:'',used:false},store.get('cfg',{}));
+const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',toll:'on',aim:'fast',burn:null,price:null,hours:'1',name:'',used:false},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',cfg);
 let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, fixAt=0, lock=null, audio=null, over=false, lastBeep=0;
 const U=()=>UNITS[cfg.unit];
@@ -1439,7 +1593,7 @@ function beep(notes=[1046,1046]){
 /* ---------- map ---------- */
 const nav=new Nav(),G=$('gl'),touches=new Set();
 let map=null,ready=false,noMap='',follow=true,smooth=null,face=0,camZ=15.5,rot=0,pit=0,camKey='',w=0,h=0,lift=0,you=null,pin=null;
-let okAt=0,badAt=0,retryAt=0,busyUntil=0,gestDirty=true,trailN=-1,demoRoute=false,arrivedAt=0,arrivedGap=0,startPin=null,fitNext=false;
+let okAt=0,badAt=0,retryAt=0,busyUntil=0,gestDirty=true,trailN=-1,demoRoute=false,arrivedAt=0,arrivedGap=0,startPin=null,fitNext=false;const stopPins=[];
 const full=()=>cfg.view==='map';
 const el=(tag,cl,html)=>{const e=document.createElement(tag);e.className=cl;e.innerHTML=html||'';return e};
 /* dark outline first, then the light shape on top, so blips read on any road */
@@ -1453,7 +1607,8 @@ function paintIcon(k,px){
 }
 const PIN='<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#22073a"/><circle cx="17" cy="17" r="12.5" fill="#b35cff"/><circle cx="17" cy="17" r="7.5" fill="#fff"/><circle cx="17" cy="17" r="3.6" fill="#22073a"/></svg>';
 const YOU='<svg viewBox="-24 -24 48 48"><path class="arrow" d="M0-19L14.5 15L0 7.5L-14.5 15Z" fill="#fff" stroke="#0b0a09" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><circle class="dot" r="10" fill="#fff" stroke="#0b0a09" stroke-width="4"/></svg>';
-$('wpedge').innerHTML=$('wayi').innerHTML=PIN;
+const stopPin=n=>`<svg viewBox="0 0 34 42"><path d="M17 40C11 31 3.500 25.500 3.500 16a13.500 13.500 0 0 1 27 0C30.500 25.500 23 31 17 40Z" fill="#fff" stroke="#22073a" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><text x="17" y="17">${n}</text></svg>`;
+const nextPin=()=>nav.stops.length?stopPin(nav.stops[0].n):PIN;let nextIs='';
 
 function ensureMap(){
   if(map||noMap||!running||cfg.view==='speed'||!trip.last||!window.maplibregl)return;
@@ -1521,7 +1676,7 @@ function overlays(){
   if(!map||!w)return;
   const c=map.getCenter(),o=map.project(c),b=map.getBearing(),t=map.getPitch(),put=(id,q)=>{$(id).style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`};
   put('nmark',edge(w,h,o.x,o.y,-b,t,17));$('nmark').hidden=false;$('comp').style.transform=`rotate(${-b}deg)`;
-  const out=nav.wp&&offMap(nav.wp,19);if(out)put('wpedge',out);
+  const out=nav.wp&&offMap(nav.next,19);if(out)put('wpedge',out);
   $('wpedge').hidden=!out;friendEdges();
 }
 /* null while a place is on the map, else the spot on the edge where it would come in */
@@ -1542,13 +1697,18 @@ function drawRoute(){
     if(!pin)pin=new maplibregl.Marker({element:el('div','pin',PIN)});
     pin.setLngLat([nav.wp.lon,nav.wp.lat]).addTo(map);
   }else if(pin){pin.remove();pin=null}
+  while(stopPins.length>nav.stops.length)stopPins.pop().remove();
+  nav.stops.forEach((q,i)=>{
+    const m=stopPins[i]||(stopPins[i]=new maplibregl.Marker({element:el('div','stoppin'),anchor:'bottom'})),e=m.getElement();
+    if(e.dataset.n!==String(q.n)){e.dataset.n=String(q.n);e.innerHTML=stopPin(q.n)}m.setLngLat([q.lon,q.lat]).addTo(map);
+  });
   if(nav.from){if(!startPin)startPin=new maplibregl.Marker({element:el('div','startpin')});startPin.setLngLat([nav.from.lon,nav.from.lat]).addTo(map)}
   else if(startPin){startPin.remove();startPin=null}
   if(fitNext&&nav.line&&full()){fitNext=false;fitRoute()}
   overlays();
 }
 /* whole route on screen, flat and north up. Back to me goes back to following you */
-function fitRoute(){fitPoints([...nav.line,[nav.wp.lon,nav.wp.lat]])}
+function fitRoute(){fitPoints([...nav.line,...[...nav.stops,nav.wp].map(q=>[q.lon,q.lat])])}
 function fitPoints(l){
   let a=180,b=90,c=-180,d=-90;for(const q of l){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}
   map.resize();const box=G.getBoundingClientRect();w=box.width;h=box.height;   // it may have just grown to full size
@@ -1626,11 +1786,21 @@ window.addEventListener('online',()=>{retryAt=0});
 
 /* ---------- waypoint ---------- */
 let hold=null,down=[0,0],dropped=false,dropAt=0;
-function setWay(wp,from){
-  demoRoute=false;arrivedAt=0;fitNext=false;nav.set(wp,from);cfg.used=true;saveCfg();if(!demo)store.set('way',Object.assign({},wp,{t:Date.now()}));
+/* saved, so a closed app picks the trip up again: only the stops still ahead */
+let nearWas=0;
+function saveWay(){
+  if(demo)return;const g=nav.goal,pack=q=>({lat:q.lat,lon:q.lon,name:q.name,area:q.area});nearWas=nav.nearAt;
+  store.set('way',g?Object.assign({},g,{t:Date.now()},nav.stops.length?{stops:nav.stops.map(q=>Object.assign(pack(q.goal||q),{n:q.n})),near:nav.nearAt}:{}):null);
+}
+function loadWay(){
+  const m=store.get('way',null);if(!m||Date.now()-m.t>=216e5)return;
+  nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area},null,m.stops);nav.nearAt=nearWas=m.near||0;
+}
+function setWay(wp,from,stops){
+  demoRoute=false;arrivedAt=0;stopSaid=null;fitNext=false;nav.set(wp,from,stops);cfg.used=true;saveCfg();saveWay();
   navTick();drawRoute();
 }
-function clearWay(){demoRoute=fitNext=false;nav.clear();if(!demo)store.set('way',null);navTick();drawRoute()}
+function clearWay(){demoRoute=fitNext=false;stopSaid=null;nav.clear();saveWay();navTick();drawRoute()}
 function drop(x,y){
   if(!ready||Date.now()-dropAt<1500)return;
   dropAt=Date.now();dropped=true;const r=G.getBoundingClientRect(),q=map.unproject([x-r.left,y-r.top]);
@@ -1643,56 +1813,108 @@ async function getJson(u,o){
   const stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),12000);
   try{return await(await fetch(u,Object.assign({signal:stopper.signal},o))).json()}catch(e){return null}finally{clearTimeout(late)}
 }
-async function tollRoute(a,b,pick){
+async function polite(u){
   const wait=askAt+1200-Date.now();askAt=Date.now()+Math.max(0,wait);
   if(wait>0)await new Promise(r=>setTimeout(r,wait));
-  return tollAnswer(await getJson(tollUrl(a,b,pick),{headers:{'X-Client-Id':location.host+location.pathname}}));
+  return getJson(u,u.startsWith(VALH)?{headers:{'X-Client-Id':location.host+location.pathname}}:undefined);
 }
-async function plainRoute(a,b){
-  const far=metres(a,b)>150000,j=await getJson(plainUrl(a,b,far)),r=j&&j.code==='Ok'&&j.routes&&j.routes[0];
-  return r?{line:r.geometry.coordinates,dur:r.duration,loose:far,toll:null}:null;
+const tollRoute=async(pts,pick,more,others)=>tollAnswer(await polite(tollUrl(pts,pick,more,others)));
+async function plainRoute(pts,others,wait){
+  const far=pts.length===2&&metres(pts[0],pts[1])>150000,u=plainUrl(pts,far,others);
+  return plainAnswer(await(wait?polite(u):getJson(u)),pts.length-1,far);
 }
+const take=(id,r)=>nav.got(id,r.line,r.dur,r.loose,r.toll,r.legs),burn=()=>cfg.burn||8;
 async function askRoute(check){
-  const a=nav.from||trip.last,b=nav.goal,pick=cfg.toll,fresh=!nav.line,id=nav.start(Date.now());if(check)nav.checks++;
-  let r=await tollRoute(a,b,pick);if(id!==nav.id)return;
-  if(!r&&!check)r=await plainRoute(a,b);
-  if(!r||!nav.got(id,r.line,r.dur,r.loose,r.toll))nav.fail(id);
-  if(id===nav.id){if(!r||!fresh)nav.alt=null;else compare(a,b,pick,r)}
+  const pts=[nav.from||trip.last,...nav.ahead],pick=cfg.toll,fuel=cfg.aim==='fuel',fresh=!nav.line,id=nav.start(Date.now());if(check)nav.checks++;
+  let r=await tollRoute(pts,pick,null,fuel&&2);if(id!==nav.id)return;
+  let own=!!r;if(!r&&!check){r=await plainRoute(pts,fuel);if(id!==nav.id)return}
+  if(!r||!take(id,r))nav.fail(id);
+  if(r&&nav.line){if(fuel)thrift(id,pts,pick,r,own,!fresh);else if(fresh)compare(pts,pick,r)}
   navTick();drawRoute();
 }
 /* once per waypoint, never while re-routing: ask for the other kind too, to show the difference and to switch over without waiting */
-async function compare(a,b,pick,r){
-  if(r.toll===null){nav.alt=null;return}
-  const alt=nav.alt={at:a,[pick]:r},other=pick==='on'?'off':'on';
+async function compare(pts,pick,r){
+  if(r.toll===null)return;
+  const alt=nav.alt={at:pts[0],[pick]:r},other=pick==='on'?'off':'on';
   if(pick==='on'&&!r.toll){alt.off=r;return}   // the quickest way is already toll-free
-  const o=await tollRoute(a,b,other);
+  const o=await tollRoute(pts,other);
   if(o&&nav.alt===alt){alt[other]=o;navTick()}
 }
+/* Least fuel: the fastest way is on the screen already. Look at other ways, leg by leg, and switch over when one clearly uses less.
+   At most 6 questions, one at a time, and only 3 while re-routing */
+async function thrift(id,pts,pick,base,own,moving){
+  const others=base.legs.map((l,i)=>base.alts.map(a=>a.legs[i])),add=r=>{if(r)[r,...r.alts].forEach(a=>a.legs.length===others.length&&a.legs.forEach((l,i)=>others[i].push(l)))};
+  nav.trade={s:'busy'};navTick();
+  if(own)for(const more of moving?TRIES.slice(0,2):TRIES){add(await tollRoute(pts,pick,more));if(id!==nav.id)return}
+  if(pts.length>2&&pts.length<(own?4:5)&&!moving)for(let i=0;i<others.length;i++){
+    const leg=[pts[i],pts[i+1]],r=own?await tollRoute(leg,pick,null,2):await plainRoute(leg,true,true);if(id!==nav.id)return;if(r)[r,...r.alts].forEach(a=>others[i].push(a.legs[0]));
+  }
+  const t=leastFuel(base,others,burn(),pick==='off');
+  if(t.best!==base){
+    /* already driving: only switch when you're still on the new way too */
+    const p=nav.from?null:trip.last,l=t.best.legs[0].line,off=l=>{const c=[0];for(let i=1;i<l.length;i++)c.push(c[i-1]+metres({lat:l[i-1][1],lon:l[i-1][0]},{lat:l[i][1],lon:l[i][0]}));return snap(l,c,p,-1,1e12).off};
+    if(p&&off(l)>off(base.legs[0].line)+40)t.s='past';
+    else if(!take(id,t.best))t.s='past';
+    if(t.s==='past'){t.best=base}else if(full()&&!follow)fitNext=true;
+  }
+  nav.trade=t;nav.both={at:pts[0],fast:base,fuel:t.best};navTick();drawRoute();
+}
+const nearStart=q=>!!nav.from||!!trip.last&&metres(trip.last,q.at)<150;
 /* the Tolls OK / No tolls switch */
 function tolls(){
   if(!nav.wp||demoRoute)return;
-  const r=nav.alt&&nav.alt[cfg.toll];if(full()&&!follow)fitNext=true;
-  if(r&&(nav.from||trip.last&&metres(trip.last,nav.alt.at)<150)){const t=nav.lastReq;nav.got(nav.start(Date.now()),r.line,r.dur,r.loose,r.toll);nav.lastReq=t}
-  else{nav.alt=null;nav.redo()}
+  const r=cfg.aim==='fast'&&nav.alt&&nav.alt[cfg.toll];if(full()&&!follow)fitNext=true;
+  if(r&&nearStart(nav.alt)){const alt=nav.alt,t=nav.lastReq;if(take(nav.start(Date.now()),r))nav.alt=alt;else nav.redo();nav.lastReq=t}
+  else nav.redo();
   navTick();drawRoute();
 }
+/* the Fastest / Least fuel switch */
+function aimed(){
+  if(!nav.wp||demoRoute)return;
+  const b=nav.both;if(full()&&!follow)fitNext=true;
+  if(b&&nearStart(b)&&nav.trade&&nav.trade.s!=='past'){
+    const t=nav.trade,l=nav.lastReq;if(take(nav.start(Date.now()),b[cfg.aim])){nav.both=b;nav.trade=t}else nav.redo();nav.lastReq=l;
+  }else nav.redo();
+  navTick();drawRoute();
+}
+/* one line about fuel: what choosing Least fuel does, else what the rest of the trip takes */
+function fuelLine(plan){
+  const u=nav.fuelLeft(),t=cfg.aim==='fuel'?nav.trade:null;
+  if(t&&(t.s==='busy'||plan))return t.s==='save'?'Least fuel: '+tradeText(t,burn(),cfg.price).replace(/^S/,'s'):tradeText(t,burn(),cfg.price);
+  return u?'Fuel to go: '+fuelText(u,burn(),cfg.price):'';
+}
+let stopSaid=null;
+const stopName=s=>'stop '+s.n+(s.name?', '+s.name:'');
 function navTick(){
   const now=Date.now(),p=trip.last,was=nav.from,r=nav.wp&&(p||was)?nav.track(p,p&&p.acc,now,trip.speed,!!demo):null;
   if(was&&!nav.from){fitNext=false;setFollow(true)}
-  if(r&&r.arrived&&!demoRoute){nav.clear();if(!demo)store.set('way',null);arrivedAt=now;arrivedGap=r.gap;drawRoute()}
+  if(r&&r.reached.length){const q=r.reached[r.reached.length-1];stopSaid={t:now,n:q.n,here:q.here};saveWay();drawRoute()}
+  else if(nav.stops.length&&nav.nearAt!==nearWas)saveWay();
+  if(r&&r.arrived&&!demoRoute){nav.clear();saveWay();arrivedAt=now;arrivedGap=r.gap;stopSaid=null;drawRoute()}
   else if(r&&running){const n=nav.need(now);if(n)askRoute(n==='check')}
-  const there=now-arrivedAt<6000;
+  const there=now-arrivedAt<6000,s=nav.wp&&r&&r.stop,said=stopSaid&&now-stopSaid.t<8000?'Stop '+stopSaid.n+(stopSaid.here?' reached. ':' done. '):'';
   $('way').hidden=!nav.wp&&!there;$('wayx').hidden=!nav.wp;
-  $('wayd').textContent=there&&!nav.wp?(arrivedGap?'Nearest road':'You\'re there'):r?fmtDist(r.left,cfg.unit):'Waypoint set';
-  const routed=nav.wp&&r&&r.mode==='route',near=nav.from||nav.at&&nav.at.along<1000,toll=routed?tollText(cfg.toll,nav.toll,near?nav.alt:null,cfg.unit):{s:'',l:''};
-  const to=full()&&nav.wp&&nav.wp.name?(nav.from?nav.from.name+' to ':'')+nav.wp.name+', ':'';
-  $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':r.mode==='route'?r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':to+'about '+minText(r.min)+(toll.s&&!full()?', '+toll.s:''):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
-  $('wayt').textContent=toll.l;$('wayt').hidden=!toll.l||!full();
-  const showNow=!$('route').hidden&&nav.wp&&!demoRoute&&!found.to&&!found.from;$('rnow').hidden=!showNow;
-  if(showNow)$('rnow').textContent=routed?'Your route now: '+fmtDist(r.left,cfg.unit)+', about '+minText(r.min)+'. '+(toll.l?toll.l+'.':''):r&&r.mode==='straight'?'No route found.':'Finding a route…';
+  const pic=nav.wp&&nav.stops.length?'s'+nav.stops[0].n:'pin';if(pic!==nextIs){nextIs=pic;$('wayi').innerHTML=$('wpedge').innerHTML=nextPin()}
+  $('wayd').textContent=there&&!nav.wp?(arrivedGap?'Nearest road':'You\'re there'):r?fmtDist(s?s.left:r.left,cfg.unit):'Waypoint set';
+  const routed=nav.wp&&r&&r.mode==='route',near=nav.from||nav.at&&nav.leg===0&&nav.at.along<1000,toll=routed?tollText(cfg.toll,nav.toll,near?nav.alt:null,cfg.unit):{s:'',l:''},fuel=routed&&!demoRoute?fuelLine(near):'';
+  const to=full()&&nav.wp&&nav.wp.name?(nav.from?nav.from.name+' to ':'')+nav.wp.name+', ':'',all=s?fmtDist(r.left,cfg.unit)+(r.min?', '+minText(r.min):''):'';
+  $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':
+    s?said+(full()?'To ':said?'Next: ':'')+(full()?stopName(s):'stop '+s.n)+(r.mode==='route'?(s.gap?' (nearest road, pin is '+fmtDist(s.gap,cfg.unit)+' off it)':'')+(full()?', about ':', ')+minText(s.min)+'. '+(full()?'Whole trip ':'Trip ')+all+(toll.s&&!full()?', '+toll.s:''):r.mode==='straight'?', in a straight line. No route found':': finding a route…'):
+    r.mode==='route'?said+(r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':to+'about '+minText(r.min)+(toll.s&&!full()?', '+toll.s:'')):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
+  $('wayt').textContent=toll.l;$('wayt').hidden=!toll.l||!full();$('wayf').textContent=fuel;$('wayf').hidden=!fuel||!full();
+  const showNow=!$('route').hidden&&nav.wp&&!demoRoute&&!Object.keys(found).length,left=nav.stops.length;$('rnow').hidden=!showNow;
+  if(showNow)$('rnow').textContent=routed?'Your route now: '+fmtDist(r.left,cfg.unit)+', about '+minText(r.min)+(left?', '+left+' stop'+(left>1?'s':'')+' to go':'')+'. '+(toll.l?toll.l+'.':''):r&&r.mode==='straight'?'No route found.':'Finding a route…';
+  $('rfuel').hidden=!showNow||!fuel;if(showNow&&fuel)$('rfuel').textContent=fuelMore(near);
+  $('rskip').hidden=!showNow||!left||!!nav.from||!running;if(left)$('rskip').textContent='Skip '+stopName(nav.stops[0]);
   $('whereto').hidden=!running||!!nav.wp||there;
-  const wz=nav.wp&&!demoRoute;$('waze').hidden=!wz;if(wz)$('waze').href=wazeUrl(nav.wp,cfg.toll);
+  const wz=nav.wp&&!demoRoute;$('waze').hidden=!wz;if(wz){$('waze').href=wazeUrl(nav.next,cfg.toll);const t=left?'Stop '+nav.stops[0].n+' in<br>Waze':'Open in<br>Waze';if($('waze').innerHTML!==t)$('waze').innerHTML=t}
   $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);wayTick();lift=full()||$('way').hidden?0:$('way').offsetHeight||0;
+}
+/* the fuel story on the route screen */
+function fuelMore(plan){
+  const u=nav.fuelLeft(),t=cfg.aim==='fuel'&&plan?tradeText(nav.trade,burn(),cfg.price):'';
+  return'Fuel: '+fuelText(u,burn(),cfg.price)+'. '+(t?t+(nav.trade.s==='save'?' than the fastest way':'')+(t.endsWith('…')?' ':'. '):'')+
+    'That\'s a rough estimate for a car that uses '+burn()+' L per 100 km'+(cfg.burn?'':', until you put yours in Settings')+'. It counts distance, expected speed and hills, not traffic, red lights or how you drive.';
 }
 G.addEventListener('pointerdown',e=>{
   touches.add(e.pointerId);clearTimeout(hold);dropped=false;down=[e.clientX,e.clientY];
@@ -1704,7 +1926,10 @@ G.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(hold);drop(
 $('wayx').onclick=clearWay;
 
 /* ---------- route by name ---------- */
-const found={},picked={},asked=new Map();let searching=false;
+/* fields: from, s1 to s4 (the stops), to. found = answers per field, picked = the one you chose, kept = a place that belongs to the text in the box, so it isn't looked up again */
+const MAXSTOPS=4,found={},picked={},kept={},asked=new Map();let searching=false,nStops=0,openList='';
+const stopKeys=()=>Array.from({length:nStops},(_,i)=>'s'+(i+1)),fieldKeys=()=>['from',...stopKeys(),'to'],box=k=>$('r'+k),typed=k=>box(k).value.trim();
+const rowName=k=>k==='from'?'Start':k==='to'?'Destination':'Stop '+k[1],samePlace=(a,b)=>a.lat===b.lat&&a.lon===b.lon;
 async function search(q){
   const k=norm(q);if(asked.has(k))return asked.get(k);
   const near=trip.last&&!demo?trip.last:{lat:-37.7,lon:144.9},stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),12000);
@@ -1715,46 +1940,98 @@ async function search(q){
   }finally{clearTimeout(late)}
 }
 function say(t){$('rmsg').textContent=t;$('rmsg').hidden=!t}
-function listPlaces(){
-  $('rnow').hidden=$('rcam').hidden=true;
-  const both=!!found.from&&!!found.to,box=$('rlist');box.replaceChildren();
-  for(const f of['from','to']){
-    if(!found[f])continue;
-    if(both){const t=el('p','rhead');t.textContent=f==='from'?'Start':'Destination';box.append(t)}
-    found[f].slice(0,both?3:6).forEach(p=>{
-      const b=el('button','place'),n=el('b',''),s=el('span','');n.textContent=p.name;s.textContent=p.sub;b.append(n,s);
-      b.type='button';b.setAttribute('aria-pressed',picked[f]===p);b.onclick=()=>{picked[f]=p;listPlaces()};box.append(b);
-    });
-  }
-  $('rgo').hidden=!picked.to||!!found.from&&!picked.from;
+function showRows(){
+  for(let i=1;i<=MAXSTOPS;i++)$('rw'+i).hidden=i>nStops;
+  $('ruto').hidden=!nStops;$('radd').hidden=nStops>=MAXSTOPS;$('rbest').hidden=nStops<2;$('rstops').hidden=!nStops;
 }
-function forget(f){delete found[f];delete picked[f];$('rlist').replaceChildren();$('rgo').hidden=true;say('')}
+function choose(k,p){picked[k]=p;kept[k]={q:typed(k),p}}
+function listPlaces(){
+  $('rnow').hidden=$('rcam').hidden=$('rfuel').hidden=$('rskip').hidden=true;
+  const ks=fieldKeys().filter(k=>found[k]),many=ks.length>2,box=$('rlist');box.replaceChildren();
+  for(const k of ks){
+    const l=found[k],open=!many||openList===k;
+    if(ks.length>1){const t=el('p','rhead');t.textContent=rowName(k);box.append(t)}
+    (open?l.slice(0,ks.length>1?3:6):[picked[k]]).forEach(p=>{
+      const b=el('button','place'),n=el('b',''),s=el('span','');n.textContent=p.name||'Pin on the map';s.textContent=p.sub||'';b.append(n,s);
+      b.type='button';b.setAttribute('aria-pressed',picked[k]===p);b.onclick=()=>{choose(k,p);openList='';listPlaces()};box.append(b);
+    });
+    if(!open&&l.length>1){const m=el('button','more');m.type='button';m.textContent='Other places called this';m.onclick=()=>{openList=k;listPlaces()};box.append(m)}
+  }
+  $('rgo').hidden=!picked.to||fieldKeys().some(k=>typed(k)&&!picked[k]);
+}
+function forget(...ks){for(const k of ks){delete found[k];delete picked[k]}openList='';$('rlist').replaceChildren();$('rgo').hidden=true;say('')}
+const forgetAll=()=>forget('from','s1','s2','s3','s4','to');
+/* fields trade places, with everything that belongs to them */
+function swap(a,b){
+  const v=box(a).value;box(a).value=box(b).value;box(b).value=v;
+  for(const o of[found,picked,kept]){const t=o[a];if(o[b])o[a]=o[b];else delete o[a];if(t)o[b]=t;else delete o[b]}
+}
+/* after moving or removing one: show the list again if it was there, else leave the boxes alone */
+function reshow(){say('');showRows();if(Object.keys(found).length)listPlaces();else navTick()}
+function moveUp(k){const l=fieldKeys(),i=l.indexOf(k);if(i<2||searching)return;swap(k,l[i-1]);reshow()}
+function removeStop(i){
+  if(searching)return;for(;i<nStops;i++)swap('s'+i,'s'+(i+1));
+  const k='s'+nStops;box(k).value='';delete kept[k];delete found[k];delete picked[k];nStops--;reshow();
+}
+function addStop(){
+  if(nStops>=MAXSTOPS||searching)return;
+  if(!typed('to')&&nav.goal&&!nav.goal.name&&!demoRoute){$('rto').value='Pin on the map';kept.to={q:'Pin on the map',p:nav.goal}}   // a waypoint set by holding the map
+  nStops++;const k='s'+nStops;box(k).value='';forget(k);showRows();navTick();box(k).focus();
+}
 function openRoute(){
-  $('rfrom').value=nav.from?nav.from.name:'';$('rto').value=nav.wp&&nav.wp.name||'';forget('from');forget('to');
+  const put=(k,p)=>{box(k).value=p&&p.name||'';if(p&&p.name)kept[k]={q:p.name,p};else delete kept[k]};
+  const on=nav.wp&&!demoRoute,l=on?nav.stops.map(s=>s.goal||s):[];nStops=l.length;forgetAll();put('from',nav.from);put('to',on?nav.goal:null);
+  for(let i=1;i<=MAXSTOPS;i++)put('s'+i,l[i-1]);
+  if(l.length&&!nav.goal.name){$('rto').value='Pin on the map';kept.to={q:'Pin on the map',p:nav.goal}}
   $('rfrom').setAttribute('placeholder',demo?'Demo car\'s spot':'My location');
   $('rtip').textContent=!demo&&trip.speed>3?'You\'re moving, so leave the typing to a passenger.':'Set this before you drive off.';
-  segs();$('route').hidden=false;navTick();
+  segs();showRows();$('route').hidden=false;navTick();
 }
 $('whereto').onclick=$('waytext').onclick=$('wayc').onclick=openRoute;
-$('rfrom').oninput=()=>forget('from');$('rto').oninput=()=>forget('to');
-$('rform').onsubmit=async e=>{
-  e.preventDefault();if(searching)return;
-  const both=!$('rfrom').value.trim()&&splitRoute($('rto').value);if(both){$('rfrom').value=both[0];$('rto').value=both[1]}
-  const q={from:$('rfrom').value.trim(),to:$('rto').value.trim()};forget('from');forget('to');
-  if(!q.to){say('Type where you want to go.');return}
-  $('rfrom').blur();$('rto').blur();window.scrollTo(0,0);
-  searching=true;$('rfind').textContent='Searching…';
+for(const k of['from','s1','s2','s3','s4','to'])box(k).oninput=()=>forget(k);
+for(let i=1;i<=MAXSTOPS;i++){$('ru'+i).onclick=()=>moveUp('s'+i);$('rx'+i).onclick=()=>removeStop(i)}
+$('ruto').onclick=()=>moveUp('to');$('radd').onclick=addStop;
+/* finds a place for every box. True when all of them have one */
+async function lookUp(){
+  const all=!typed('from')&&!nStops&&splitTrip(typed('to'));
+  if(all){$('rfrom').value=all[0];$('rto').value=all[all.length-1];nStops=all.length-2;all.slice(1,-1).forEach((q,i)=>{box('s'+(i+1)).value=q})}
+  for(let i=nStops;i>0;i--)if(!typed('s'+i))removeStop(i);
+  showRows();forgetAll();const ks=fieldKeys(),q={};for(const k of ks){q[k]=typed(k);box(k).blur()}
+  if(!q.to){say('Type where you want to go.');return false}
+  window.scrollTo(0,0);searching=true;$('rfind').textContent='Searching…';let good=true;
   try{
-    for(const f of['from','to']){if(!q[f])continue;const l=await search(q[f]);if($('r'+f).value.trim()!==q[f])continue;   // changed while it was looking
-      if(!l.length){forget('from');forget('to');say('Nothing found for "'+q[f]+'". Check the spelling or add the suburb.');break}
-      found[f]=l;picked[f]=l[0]}
+    for(const k of ks){
+      if(!q[k])continue;const own=kept[k]&&kept[k].q===q[k]?kept[k].p:null;
+      const l=own&&(nStops||!own.name)&&!asked.has(norm(q[k]))?[own]:await search(q[k]);
+      if(typed(k)!==q[k]){good=false;continue}   // changed while it was looking
+      if(!l.length){forgetAll();say('Nothing found for "'+q[k]+'". Check the spelling or add the suburb.');good=false;break}
+      found[k]=l;choose(k,own&&l.find(p=>samePlace(p,own))||l[0]);
+    }
     listPlaces();
-  }catch(x){forget('from');forget('to');say('The search isn\'t answering. Check your connection, or hold your finger on the map to set a waypoint instead.')}
-  searching=false;$('rfind').textContent='Search';
+  }catch(x){forgetAll();good=false;say('The search isn\'t answering. Check your connection, or hold your finger on the map to set a waypoint instead.')}
+  searching=false;$('rfind').textContent='Search';return good;
+}
+$('rform').onsubmit=async e=>{e.preventDefault();if(!searching)await lookUp()};
+/* only when tapped: which order of the stops is quickest, or takes the least fuel. Start and destination stay */
+$('rbest').onclick=async()=>{
+  if(searching||!await lookUp())return;
+  const ks=stopKeys(),a=picked.from||trip.last;if(ks.length<2)return;
+  if(!a){say('Waiting for GPS. Type a start, or try again in a moment.');return}
+  searching=true;$('rbest').textContent='Working it out…';
+  const pts=[a,...ks.map(k=>picked[k]),picked.to],fuel=cfg.aim==='fuel',cost=fuel?c=>fuelUnits([c]):c=>c[1];
+  const t=tableAnswer(await polite(tableUrl(pts,cfg.toll)),pts.length)||tableAnswer(await getJson(plainTable(pts)),pts.length),b=t&&bestOrder(t,cost);
+  searching=false;$('rbest').textContent='Best order';if(ks.some(k=>!picked[k])||nStops!==ks.length)return;   // changed meanwhile
+  const gain=b?b.was-b.cost:0;
+  if(!b){say('Couldn\'t work out the order just now. Try again in a moment.');return}
+  if(fuel?gain*burn()<.05:gain<60){say('That\'s already '+(gain>0?'about ':'')+'the best order.');return}
+  const old=ks.map(k=>({v:box(k).value,f:found[k],p:picked[k],c:kept[k]}));
+  b.order.forEach((o,i)=>{const k=ks[i];box(k).value=old[o].v;found[k]=old[o].f;picked[k]=old[o].p;kept[k]=old[o].c});
+  listPlaces();say('New order: '+b.order.map(o=>old[o].p.name||'the pin').join(', then ')+'. '+(isFinite(gain)?'Saves about '+(fuel?fmtL(gain*burn()):minText(Math.round(gain/60)))+'.':''));
 };
+$('rskip').onclick=()=>{nav.skip();saveWay();$('route').hidden=true;navTick();drawRoute()};
 $('rgo').onclick=()=>{
   const pack=p=>({lat:p.lat,lon:p.lon,name:p.name,area:p.area}),to=pack(picked.to),from=found.from?pack(picked.from):null;
-  $('route').hidden=true;setWay(to,from);
+  $('route').hidden=true;setWay(to,from,stopKeys().map(k=>pack(picked[k])));
   if(from||!(trip.speed>3)){fitNext=true;view('map')}   // standing still or just planning: show the whole way
 };
 
@@ -1809,7 +2086,8 @@ function missing(l,now){
   if(why)return why.replace(/^Their/,p.name+'\'s')+'.'+(p.away||p.loc===null?'':' You\'ll see each other once that\'s fixed.');
   return p.v?'Waiting for their first position.':'Their app is an older version. Ask them to close the page and open it again.';
 }
-const myWay=()=>nav.wp?{lat:nav.wp.lat,lon:nav.wp.lon,name:nav.wp.name||''}:null;
+/* with stops: the next one */
+const myWay=()=>nav.wp?{lat:nav.next.lat,lon:nav.next.lon,name:nav.next.name||''}:null;
 async function lib(){if(!secp)try{secp=await import('./noble-secp256k1-3.3.0.js')}catch(e){}return secp}
 
 /* ---- session ---- */
@@ -2331,8 +2609,7 @@ function begin(){
 $('go').onclick=()=>{if(stuckOn())location.reload();else if((invite||ginv)&&!opening)openFriends();else{const back=was&&!sharing();start();if(back)turnOn()}};
 function start(){
   if(!window.isSecureContext||!navigator.geolocation)return fail('GPS only works from the app\'s https link. Open it from the link, not from a saved file.');
-  const m=store.get('way',null);if(m&&Date.now()-m.t<216e5)nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area});
-  begin();gpsOn();
+  loadWay();begin();gpsOn();
 }
 $('demo').onclick=()=>{
   if(crewOn())crew.close();   // the demo car isn't you
@@ -2369,14 +2646,22 @@ function view(v){cfg.view=v;saveCfg();$('app').dataset.view=v;document.querySele
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};
 function segs(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',cfg[s.dataset.set]===b.dataset.o)))}
 document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  const k=s.dataset.set,was=cfg[k];cfg[k]=b.dataset.o;saveCfg();segs();theme();applyView();drawFace();if(k==='toll'&&was!==cfg[k])tolls();else navTick();refresh()});
+  const k=s.dataset.set,was=cfg[k];cfg[k]=b.dataset.o;saveCfg();segs();theme();applyView();drawFace();if(k==='toll'&&was!==cfg[k])tolls();else if(k==='aim'&&was!==cfg[k])aimed();else navTick();refresh()});
 function chips(){
   $('chips').innerHTML=['Off',...U().lim].map(l=>`<button data-l="${l}" aria-pressed="${(cfg.limit[cfg.unit]||'Off')==l}">${l}</button>`).join('');
 }
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.limit[cfg.unit]=b.dataset.l==='Off'?0:+b.dataset.l;saveCfg();chips();drawSign();refresh();setTimeout(()=>$('limit').hidden=true,160)};
 const openLimit=()=>{chips();$('limit').hidden=false};
 $('sign').onclick=openLimit;$('sign').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openLimit()};
-$('gear').onclick=()=>{segs();arm(false);$('settings').hidden=false};
+$('gear').onclick=()=>{segs();arm(false);$('burn').value=cfg.burn||'';$('price').value=cfg.price||'';burnSaid();$('settings').hidden=false};
+/* fuel: kept on this phone only. A price typed in cents, the way it's on the sign, is fine too */
+const numOf=(v,lo,hi)=>{const n=parseFloat(String(v).replace(',','.').replace('$',''));return n>=lo&&n<=hi?n:null};
+function burnSaid(){
+  const b=$('burn').value.trim(),c=$('price').value.trim();
+  $('burnnote').textContent=b&&!cfg.burn?'That doesn\'t look right. It should be between 2 and 40.':c&&!cfg.price?'That price doesn\'t look right. Try something like 2.15.':cfg.burn?'Fuel estimates use '+cfg.burn+' L per 100 km'+(cfg.price?' and $'+cfg.price.toFixed(2)+' a litre':'')+'. This stays on your phone.':'Until you put yours in, estimates use 8. The average on your car\'s trip computer works best, the figure on its fuel label is often lower than real driving. This stays on your phone.';
+}
+$('burn').oninput=()=>{cfg.burn=numOf($('burn').value,2,40);saveCfg();burnSaid();navTick()};
+$('price').oninput=()=>{const c=numOf($('price').value,.5,900);cfg.price=c===null?null:c>=20?Math.round(c*10)/1000:c<=9?c:null;saveCfg();burnSaid();navTick()};
 document.querySelectorAll('.sheet').forEach(s=>s.onclick=e=>{if(e.target===s||e.target.closest('[data-close]'))s.hidden=true});
 let armed=false;function arm(a){armed=a;$('reset').textContent=a?'Tap again to clear this trip':'Reset trip'}
 $('reset').onclick=()=>{if(!armed)return arm(true);
