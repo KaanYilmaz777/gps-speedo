@@ -813,7 +813,7 @@ class Share{
   async topic(info){return hexOf(new Uint8Array(await crypto.subtle.deriveBits(this.how('topic '+info),this.base,256)))}
   async meet(pub,name,mine){
     const both=this.o.secp.getSharedSecret(this.sk,unhex('02'+pub)).slice(1,33),k=await crypto.subtle.importKey('raw',new Uint8Array([...both,...this.secret]),'HKDF',false,['deriveKey']);
-    const p={pub,name:cleanName(name)||'Friend',mine,theirs:false,key:await this.derive(k,'pair'),inbox:await this.topic(pub),pos:null,way:null,seenAt:0,seq:0,lag:null,away:false,refused:false,okAt:0,spot:0};
+    const p={pub,name:cleanName(name)||'Friend',mine,theirs:false,key:await this.derive(k,'pair'),inbox:await this.topic(pub),pos:null,way:null,seenAt:0,heard:this.o.now(),seq:0,lag:null,away:false,refused:false,okAt:0,spot:0};
     const used=this.list.map(q=>q.spot);while(used.includes(p.spot))p.spot++;
     if(this.on&&!this.peers.has(pub))this.peers.set(pub,p);return this.peers.get(pub);
   }
@@ -853,17 +853,17 @@ class Share{
     if(to===this.room){
       const m=await this.unseal(this.roomKey,e.content,e.pubkey,'room');if(!m||m.k!=='hi'||!this.on)return;
       const id=await this.eventId(e);let real=false;try{real=await this.o.secp.schnorr.verifyAsync(unhex(e.sig),id,unhex(e.pubkey))}catch(x){}
-      if(!real||!this.on)return;let p=this.peers.get(e.pubkey);
+      if(!real||!this.on)return;let p=this.peers.get(e.pubkey);if(p)p.heard=this.o.now();
       if(!p){if(this.peers.size>=FRIENDS)return;p=await this.meet(e.pubkey,m.n,'ask');if(this.o.now()-this.helloAt>4000)this.hello();this.o.change()}
       else if(p.mine==='yes'&&!p.theirs)this.agree(p);
       return;
     }
     const p=this.peers.get(e.pubkey);if(to!==this.inbox||!p)return;
     const m=await this.unseal(p.key,e.content,e.pubkey,this.pub);if(!m||!this.on||!(m.s>p.seq))return;
-    const now=this.o.now();p.seq=m.s;
+    const now=p.heard=this.o.now();p.seq=m.s;
     if(m.k==='bye'){this.peers.delete(p.pub);const no=!!m.no&&!p.theirs;
       if(!this.host&&!this.list.some(q=>q.mine!=='no'))return this.stop(no?'no':'left',p.name);
-      if(p.mine!=='no')this.o.change({left:p.name,no});return}
+      this.o.change(p.mine==='yes'&&(p.theirs||no)?{left:p.name,no}:null);return}
     if(m.n)p.name=cleanName(m.n)||p.name;
     const first=!p.theirs;p.theirs=true;if(first&&p.mine==='yes'){this.sent=null;p.okAt=now;this.tell(p,{k:'ok',n:this.name})}
     else if(m.q&&p.mine==='yes'){this.sent=null;this.agree(p)}   // they closed the app and are back
@@ -890,6 +890,7 @@ class Share{
     if(now>=this.until)return this.stop('time');
     for(const l of this.links)if(!l.ws&&!this.away&&now-l.at>=l.wait)this.dial(l);
     if(!this.online||this.away)return;
+    for(const p of this.asking)if(now-p.heard>150000){this.peers.delete(p.pub);this.o.change()}   // asked, then left
     const to=this.linked,late=this.list.some(p=>p.mine==='yes'&&!p.theirs);
     if(now-this.helloAt>=(this.helloAt===0?0:late||!to.length?15000:60000))this.hello();
     for(const p of this.list)if(p.mine==='yes'&&!p.theirs&&now-p.okAt>=15000)this.agree(p);
@@ -909,7 +910,7 @@ class Share{
     this.o.change();
   }
   async stop(why,who){
-    if(!this.on)return;const links=this.links,to=this.list.filter(p=>p.mine==='yes');this.on=false;
+    if(!this.on)return;const links=this.links,to=this.list.filter(p=>p.mine!=='no');this.on=false;
     await Promise.race([Promise.all(to.map(p=>this.tell(p,{k:'bye'}))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
     for(const l of links){const w=l.ws;l.ws=null;if(w)setTimeout(()=>{try{w.close()}catch(e){}},400)}
     this.reset();this.o.change({stopped:why||'you',who});
@@ -1111,6 +1112,7 @@ function drawRoute(){
 function fitRoute(){fitPoints([...nav.line,[nav.wp.lon,nav.wp.lat]])}
 function fitPoints(l){
   let a=180,b=90,c=-180,d=-90;for(const q of l){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}
+  map.resize();const box=G.getBoundingClientRect();w=box.width;h=box.height;   // it may have just grown to full size
   setFollow(false);map.setPadding({top:0,bottom:0,left:0,right:0});
   map.fitBounds([[a,b],[c,d]],{padding:{top:Math.min(90,h*.2),bottom:Math.min(200,h*.38),left:Math.min(40,w*.1),right:Math.min(76,w*.2)},maxZoom:16,bearing:0,pitch:0,duration:500});
 }
@@ -1427,7 +1429,7 @@ function bar(){
     else if(s.stuck){a='Sharing isn\'t getting through';b='Check that your phone\'s date and time are right.'}
     else if(l.length){
       const me=myPos();a='Sharing with '+names(l);
-      b=!me?noFix()||'No good GPS here, so they see your last spot.':l.length===1?friendText(l[0],me,now,cfg.unit):l.map(p=>p.name+': '+friendText(p,me,now,cfg.unit)).join('. ');
+      b=!me?noFix()||'No good GPS here, so they see your last spot.':l.length===1?friendText(l[0],me,now,cfg.unit):l.map(p=>p.name+' '+(p.pos?fmtDist(metres(me,p.pos),cfg.unit)+' '+(isLive(p,now)?'live':agoText(now-p.seenAt)||'just now'):'connecting')).join(', ');
       b=b.replace(/\.$/,'')+'. Until '+oclock(s.until);
     }else if(s.host){a='Waiting for a friend to join';b='Nobody can see you yet.'}
     else{const h=s.list.find(p=>p.mine==='yes');a='Waiting for '+(h?h.name:'your friend')+' to say yes';b='They need the app open. Nobody can see you yet.'}
