@@ -51,9 +51,10 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 #fbtn.on{background:var(--ink);color:#14110e;border-radius:13px}
 .share{grid-area:share;display:flex;align-items:center;gap:10px;margin:0 14px 8px;padding:5px 5px 5px 13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
 #shtext{flex:1;min-width:0;text-align:left;min-height:44px}
-.share b{display:block;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.share b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:16px;line-height:1.25;overflow:hidden}
 #shb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.3;color:var(--dim)}
 #shbtn{flex:none;min-width:70px;height:44px;padding:0 14px;border-radius:11px;background:var(--ink);color:#14110e;font-weight:700;font-size:16px}
+.share.spook{border:2px dashed var(--ink)}
 .share.ask{background:var(--ink);color:#14110e}.share.ask #shb{color:#4d443a}.share.ask #shbtn{background:#14110e;color:var(--ink)}
 
 .stage{grid-area:stage;position:relative;display:grid;min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1.05fr)}
@@ -218,9 +219,16 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .copybox{font:500 16px var(--text);width:100%;height:48px;margin-top:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .start.helping{align-content:start;overflow:auto;padding-top:calc(24px + var(--st))}.start.helping>svg{display:none}.start.helping h1{font-size:30px}
 .help{text-align:left;max-width:460px}.help h2{font-size:18px;margin:4px 0 6px}.help ol{margin:0 0 12px;padding-left:1.35em;font-size:16px;line-height:1.45}.help li{margin:0 0 7px}
-#hcopy,#hcopy2,#gono{width:min(300px,100%);flex:none}.start .hlast{font-size:15px}
+#hcopy,#hcopy2,#gono,#gogh{width:min(300px,100%);flex:none}.start .hlast{font-size:15px}
 #enddemo{white-space:nowrap;padding:12px 2px}
-#fform .field{grid-template-columns:3.8em minmax(0,1fr)}#fform .paste .field{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}#fpastego{height:54px;padding:0 20px;border-radius:12px;background:var(--panel2);font-weight:600}
+#home{display:flex;flex-direction:column}#home.swap #fon{order:-1}#home>*{width:100%}
+.ghost{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:0 0 18px;padding:9px 12px 9px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);text-align:left}
+.ghost svg{width:30px;height:30px;flex:none}.ghost>span{flex:1;min-width:0}.ghost b{display:block;font-size:18px}.ghost span span{display:block;font-size:14px;line-height:1.35;color:var(--dim)}
+.ghost i{flex:none;min-width:62px;padding:8px 12px;border-radius:19px;border:2px solid var(--dim);font:700 16px/1.1 var(--text);text-align:center}
+.ghost.on{border:2px dashed var(--ink)}.ghost.on i{background:var(--ink);color:#14110e;border-color:var(--ink)}
+.first #gsend,.first #gcopy.yes{min-height:56px;font-size:18px;flex:1 1 100%;background:var(--amber);border-color:var(--amber);color:#1b1006}
+.say{font-size:18px;line-height:1.4;font-weight:600}#gon{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}#gon>.fbtns{margin-top:12px}#gtip{margin:12px 0 8px}
+#gform .field{grid-template-columns:3.8em minmax(0,1fr)}#fform .field{grid-template-columns:3.8em minmax(0,1fr)}.paste .field{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}#fpastego{height:54px;padding:0 20px;border-radius:12px;background:var(--panel2);font-weight:600}
 .start{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;align-content:center;justify-items:center;text-align:center;padding:30px 26px calc(30px + var(--sb));gap:14px}
 .start svg{width:148px;height:148px}
 .start h1{font:700 42px/1 var(--dial);margin:4px 0 0}
@@ -316,6 +324,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <button class="wide" id="hcopy" hidden>Copy link</button>
   <button class="go" id="go">Start</button>
   <button class="wide" id="gono" hidden>Start without sharing</button>
+  <button class="wide" id="gogh" hidden>Turn Ghost Mode off and start</button>
   <p class="hlast" id="hlast" hidden>Opened this from a chat? You can also copy the link and paste it into <span id="hbrow">Safari</span> itself.</p>
   <button class="wide" id="hcopy2" hidden>Copy link</button>
   <button class="demo" id="demo">Try a demo drive</button>
@@ -334,7 +343,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Camera warnings</p><div class="seg" data-set="cams"><button data-o="on">On</button><button data-o="off">Off</button></div></div>
   <div class="row"><p>Routes</p><div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div></div>
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
-  <div class="row"><p>Friends</p><button class="wide" id="fset">Share with friends</button><p class="note" id="fnote">Sharing is off until you turn it on and both of you agree. It pauses when your phone locks or another app is in front, and stays off after you close the app until you tap Turn on. No history is kept.</p></div>
+  <div class="row"><p>Friends</p><button class="wide" id="fset">Group, timed link, Ghost Mode</button><p class="note" id="fnote">A group shows you to its members whenever this app is open, until you turn on Ghost Mode or leave. A timed link stops by itself. Nothing is sent while your phone is locked, another app is in front or this one is closed. No history is kept.</p></div>
   <button class="wide" id="reset">Reset trip</button>
   <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip stays on this phone.</p>
   <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.camerassavelives.vic.gov.au/camera-locations/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
@@ -359,8 +368,52 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 <div class="sheet" id="friends" hidden><section role="dialog" aria-label="Share with friends">
   <h2><span id="ftitle">Share with friends</span> <button data-close>Close</button></h2>
   <p class="rmsg" id="fmsg" role="status" hidden></p>
-  <div id="fform">
+  <button class="ghost" type="button" id="gsw" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.400-2-2.300 2-2.300-2-2.300 2-2.300-2z"/><path d="M9.500 10v1.500M14.500 10v1.500" stroke-linecap="round"/></svg><span><b>Ghost Mode</b><span id="gst"></span></span><i id="gsv">Off</i></button>
+    <p class="note tight" id="fown" hidden></p>
+  <div id="gform" hidden>
+    <p class="lead say">People in this group see where you are and your waypoint whenever you have this app open, until you turn on Ghost Mode or leave.</p>
+    <label class="field"><span>Name</span><input id="gname" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="16" placeholder="What the others see"></label>
+    <label class="field" id="gtrow"><span>Group</span><input id="gtitle" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="16" placeholder="Name for the group"></label>
+    <dl class="terms">
+      <dt>Once</dt><dd>You agree once. From then on it starts by itself each time you open the app, with no time limit. The bar at the top always shows who can see you.</dd>
+      <dt>Both ways</dt><dd>You see them too. If one phone has no location, neither sees the other.</dd>
+      <dt>Who</dt><dd id="gwho"></dd>
+      <dt>Ghost Mode</dt><dd>One switch, for you only. Nobody sees you and you see nobody. It stays on until you turn it off.</dd>
+      <dt>Not sent</dt><dd>Your speed, your trip and where you've been. And nothing at all while your phone is locked, another app is in front or this one is closed.</dd>
+      <dt>How it travels</dt><dd>Scrambled on your phone, so only people in the group can read it. It goes through free public relays run by volunteers, which also keep the scrambled member list. They can see your internet address and when messages pass, not your name or where you are. Others with the link can see the name you typed, nothing more.</dd>
+    </dl>
+    <p class="note tight" id="gswap" hidden></p>
+    <button class="go" id="ggo">Agree and make the group</button>
+    <button class="wide" id="gno">Back</button>
+    <p class="note" id="gtip" hidden></p>
+    <button class="wide" id="gcopyin" hidden>Copy link</button>
+  </div>
+  <div id="home">
     <div class="fbox" id="fwas" hidden><p id="fwast"></p><div class="fbtns"><button class="yes" id="fwason">Turn on</button><button id="fwasoff">End it</button></div></div>
+    <div id="gnone">
+      <p class="lead"><b>Set up a group once.</b> Your friends join with one link, you say yes to each of them, and after that you see each other whenever the app is open. No new links.</p>
+      <button class="go" id="gmake">Make a group</button>
+    </div>
+    <div id="gon" hidden>
+      <p class="lead" id="gstate"></p>
+      <div id="glist"></div>
+      <div id="ginv"><p class="linkbox" id="glink"></p><div class="fbtns"><button class="yes" id="gsend">Send link</button><button id="gcopy">Copy link</button></div></div>
+      <p class="note" id="gnote"></p>
+      <div class="fbtns"><button id="grenew">Make a new link</button><button id="gquit">Leave the group</button></div>
+    </div>
+    <div id="fon" hidden>
+      <div id="flist"></div>
+      <p class="lead" id="fnone"><b>Your friend has to open this link.</b> The normal app link won't connect you. Send it, come back here and keep the app open. When they join, tap <b>Share with</b> and their name.</p>
+      <p class="note" id="fmore" hidden>To add someone else, send them this link:</p>
+      <div id="finv"><p class="linkbox" id="flink"></p><div class="fbtns"><button class="yes" id="fsend">Send link</button><button id="fcopy">Copy link</button></div></div>
+      <button class="wide" id="fstop">Stop sharing</button>
+      <p class="note" id="funtil"></p>
+      <p class="note">Each friend has their own shape with their first letter. Hollow with a dot is their waypoint. A dashed shape is an old position, with its age next to the name.</p>
+    </div>
+    <button class="wide" id="gonce">Or share for a few hours with a link</button>
+    <div class="paste" id="pastebox"><p>Did your friend already make a link? Don't make another one. Tap theirs, or paste it here.</p><div class="field"><input id="fpaste" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Invite link" placeholder="Paste it here"><button id="fpastego">Open</button></div></div>
+  </div>
+  <div id="fform" hidden>
     <p class="lead" id="flead"></p>
     <label class="field"><span>Name</span><input id="fname" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="16" placeholder="What your friend sees"></label>
     <div class="row"><p>Stop by itself after</p><div class="seg" data-set="hours"><button type="button" data-o="1">1 hour</button><button type="button" data-o="3">3 hours</button><button type="button" data-o="8">8 hours</button></div></div>
@@ -375,18 +428,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
     </dl>
     <p class="note tight" id="fdemo" hidden>You're on the demo drive, so friends see the demo car, marked as demo.</p>
     <button class="go" id="fgo">Agree and make a link</button>
-    <button class="wide" id="fno" hidden>No thanks</button>
-    <div class="paste" id="pastebox"><p>Did your friend already make a link? Don't make another one. Tap theirs, or paste it here.</p><div class="field"><input id="fpaste" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Invite link" placeholder="Paste it here"><button id="fpastego">Open</button></div></div>
-  </div>
-  <div id="fon" hidden>
-    <div id="flist"></div>
-    <p class="note tight" id="fown" hidden></p>
-    <p class="lead" id="fnone"><b>Your friend has to open this link.</b> The normal app link won't connect you. Send it, come back here and keep the app open. When they join, tap <b>Share with</b> and their name.</p>
-    <p class="note" id="fmore" hidden>To add someone else, send them this link:</p>
-    <div id="finv"><p class="linkbox" id="flink"></p><div class="fbtns"><button class="yes" id="fsend">Send link</button><button id="fcopy">Copy link</button></div></div>
-    <button class="wide" id="fstop">Stop sharing</button>
-    <p class="note" id="funtil"></p>
-    <p class="note">Each friend has their own shape with their first letter. Hollow with a dot is their waypoint. A dashed shape is an old position, with its age next to the name.</p>
+    <button class="wide" id="fno">No thanks</button>
   </div>
 </section></div>
 
@@ -768,7 +810,7 @@ function trailLines(t){
    The invite link holds a random secret and the inviter's key. It only lets you ask: a position is encrypted for one person at a time,
    and only after both of you said yes to each other. */
 const RELAYS=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://nostr.bitcoiner.social'],SKIND=26178,FRIENDS=7;
-const LIVE=45000,ROUGH=150,VER=15;   // ROUGH: from this many metres off, a spot is only 'roughly here'
+const LIVE=45000,ROUGH=150,VER=16;   // ROUGH: from this many metres off, a spot is only 'roughly here'
 const bytes=s=>new TextEncoder().encode(s),hexOf=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join(''),unhex=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
 const random=n=>crypto.getRandomValues(new Uint8Array(n));
 const to36=h=>BigInt('0x1'+h).toString(36);   // the 1 in front keeps leading zeros
@@ -785,15 +827,17 @@ function readInvite(text){
   return {secret:unhex(h.slice(0,32)),pub:h.slice(32,96),exp:parseInt(h.slice(96,104),16)*60000,name:cleanName(new TextDecoder().decode(unhex(n)))||'Your friend'};
 }
 class Share{
-  /* o: secp (signing library), socket (WebSocket class), now(), change() */
+  /* o: secp (signing library), socket (WebSocket class), now(), change(), ghost() = is Ghost Mode on, others() = friends in the other kind of sharing */
   constructor(o){this.o=o;this.reset()}
-  reset(){this.on=false;this.name='';this.until=0;this.exp=0;this.host=false;this.peers=new Map();this.links=[];this.seen=new Set();this.sent=null;this.helloAt=0;this.seq=0;this.away=false;this.sk=this.secret=null;this.pub='';this.run=null;this.unsure=0;this.clock=false;this.loc=1;this.catchUp=false;this.tickAt=0;this.from=null}
+  reset(){this.on=false;this.g=null;this.name='';this.until=0;this.exp=0;this.host=false;this.peers=new Map();this.links=[];this.seen=new Set();this.sent=null;this.helloAt=0;this.seq=0;this.away=false;this.sk=this.secret=null;this.pub='';this.run=null;this.unsure=0;this.clock=false;this.loc=1;this.catchUp=false;this.tickAt=0;this.from=null}
   get list(){return[...this.peers.values()]}
   /* friends who both said yes */
   get linked(){return this.list.filter(p=>p.mine==='yes'&&p.theirs)}
   get asking(){return this.list.filter(p=>p.mine==='ask')}
   /* messages go out but no relay takes them, e.g. because the phone's clock is wrong */
   get stuck(){return this.unsure>0&&this.o.now()-this.unsure>12000}
+  get ghost(){return!!(this.o.ghost&&this.o.ghost())}
+  asleep(){return false}
   get online(){return this.links.some(l=>l.ws&&l.ws.readyState===1)}
   /* start a new one: {name, until}. Join: {name, until, invite}. Turn an earlier one back on: {name, until, saved} */
   async open({name,until,invite,saved}){
@@ -816,17 +860,21 @@ class Share{
   /* the end time is part of every key, so a link with a changed end time opens nothing */
   how(info){return{name:'HKDF',hash:'SHA-256',salt:bytes('gps-speedo '+this.exp/60000),info:bytes(info)}}
   derive(from,info){return crypto.subtle.deriveKey(this.how(info),from,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-  async topic(info){return hexOf(new Uint8Array(await crypto.subtle.deriveBits(this.how('topic '+info),this.base,256)))}
-  async meet(pub,name,mine){
+  async topic(info,from){return hexOf(new Uint8Array(await crypto.subtle.deriveBits(this.how('topic '+info),from||this.base,256)))}
+  /* what two people share: a key only they have, where their messages go (inbox) and where they come in (box) */
+  async pair(pub){
     const both=this.o.secp.getSharedSecret(this.sk,unhex('02'+pub)).slice(1,33),k=await crypto.subtle.importKey('raw',new Uint8Array([...both,...this.secret]),'HKDF',false,['deriveKey']);
-    const p={pub,name:cleanName(name)||'Friend',mine,theirs:false,key:await this.derive(k,'pair'),inbox:await this.topic(pub),pos:null,way:null,seenAt:0,heard:this.o.now(),hi:0,loc:null,v:0,acc:0,told:null,seq:0,lag:null,away:false,refused:false,okAt:0,spot:0};
-    const used=this.list.map(q=>q.spot);while(used.includes(p.spot))p.spot++;
+    return{key:await this.derive(k,'pair'),inbox:await this.topic(pub),box:this.inbox};
+  }
+  async meet(pub,name,mine){
+    const p={pub,name:cleanName(name)||'Friend',mine,theirs:false,...await this.pair(pub),got:0,pos:null,way:null,seenAt:0,heard:this.o.now(),hi:0,loc:null,v:0,acc:0,told:null,seq:0,lag:null,away:false,refused:false,okAt:0,spot:0};
+    const used=[...this.list,...(this.o.others?this.o.others():[])].map(q=>q.spot);while(used.includes(p.spot))p.spot++;
     if(this.on&&!this.peers.has(pub))this.peers.set(pub,p);return this.peers.get(pub);
   }
   /* ---- on the wire ---- */
-  async seal(key,o,to){
+  async seal(key,o,to,size=256){
     const s=JSON.stringify(o),iv=random(12),pad=bytes(s).length;   // padded, so the size gives nothing away
-    const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes(this.pub+to)},key,bytes(s+' '.repeat((256-pad%256)%256))));
+    const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes(this.pub+to)},key,bytes(s+' '.repeat((size-pad%size)%size))));
     return btoa(String.fromCharCode(...iv,...c));
   }
   async unseal(key,text,from,to){
@@ -834,24 +882,34 @@ class Share{
       return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:bytes(from+to)},key,b.slice(12))))}catch(e){return null}
   }
   async eventId(e){return new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(JSON.stringify([0,e.pubkey,e.created_at,e.kind,e.tags,e.content]))))}
-  async post(topic,content){
-    if(!this.sk)return;const sk=this.sk,t=Math.floor(this.o.now()/1000),e={pubkey:this.pub,created_at:t,kind:SKIND,tags:[['x',topic],['expiration',String(t+120)]],content},id=await this.eventId(e);
-    e.id=hexOf(id);e.sig=hexOf(await this.o.secp.schnorr.signAsync(id,sk));
+  /* spot = there's a position in it. Checked again right before it goes out, because Ghost Mode or the app going to the back may have come in between */
+  async post(topic,content,spot){
+    if(!this.sk)return;const e=await this.sign(SKIND,[['x',topic]],content,120);if(spot&&(this.ghost||this.away))return;
     if(this.online)this.unsure=this.unsure||this.o.now();
-    const m=JSON.stringify(['EVENT',e]);for(const l of this.links)if(l.ws&&l.ws.readyState===1)try{l.ws.send(m);l.ask=l.ask||this.o.now()}catch(x){}
+    this.send(e);
+  }
+  async sign(kind,tags,content,life,min){
+    const sk=this.sk,t=Math.max(min||0,Math.floor(this.o.now()/1000)),e={pubkey:this.pub,created_at:t,kind,tags:[...tags,['expiration',String(t+life)]],content},id=await this.eventId(e);
+    e.id=hexOf(id);e.sig=hexOf(await this.o.secp.schnorr.signAsync(id,sk));return e;
+  }
+  async real(e){try{const id=await this.eventId(e);return hexOf(id)===e.id&&await this.o.secp.schnorr.verifyAsync(unhex(e.sig),id,unhex(e.pubkey))}catch(x){return false}}
+  send(e,only){
+    const m=JSON.stringify(['EVENT',e]);for(const l of only?[only]:this.links)if(l.ws&&l.ws.readyState===1)try{l.ws.send(m);l.ask=l.ask||this.o.now()}catch(x){}
   }
   async hello(){this.helloAt=this.o.now();await this.post(this.room,await this.seal(this.roomKey,{k:'hi',n:this.name},'room'))}
-  async tell(p,o){this.seq=Math.max(this.seq+1,this.o.now());await this.post(p.inbox,await this.seal(p.key,Object.assign({s:this.seq},o),p.pub))}
+  async tell(p,o){if(this.away&&o.k!=='away'&&o.k!=='bye')return;this.seq=Math.max(this.seq+1,this.o.now());await this.post(p.inbox,await this.seal(p.key,Object.assign({s:this.seq},o),p.pub),o.k==='at')}
   /* a phone that was asleep or changed network can hold a line that says it's open and is dead. The old one stays until the new one works, so nothing gets lost */
   fresh(l){
     const w=l.ws,shut=x=>{try{x&&x.close()}catch(e){}};l.ws=null;if(w&&w.readyState===1){shut(l.old);l.old=w}else shut(w);l.again=true;this.dial(l);
   }
   redial(){const now=this.o.now();for(const l of this.links)if(!(l.ws&&l.ws.readyState===0&&now-l.at<4000)){l.wait=0;l.mute=0;this.fresh(l)}}
+  wants(){return[['s',{kinds:[SKIND],'#x':[this.room,this.inbox],limit:0}]]}
+  askFor(l){for(const q of this.wants())try{l.ws.send(JSON.stringify(['REQ',...q]));l.ask=l.ask||this.o.now()}catch(e){}}
   dial(l){
     if(!this.links.includes(l))this.links.push(l);l.at=this.o.now();l.ask=0;let w;
     try{w=l.ws=new this.o.socket(l.url)}catch(e){l.ws=null;return}
-    w.onopen=()=>{if(l.ws!==w||!this.on)return;l.wait=0;l.ask=this.o.now();const old=l.old;l.old=null;if(old)try{old.close()}catch(e){}if(l.again){l.again=false;this.catchUp=true}w.send(JSON.stringify(['REQ','s',{kinds:[SKIND],'#x':[this.room,this.inbox],limit:0}]));this.helloAt=0;this.o.change()};
-    w.onmessage=m=>{if(l.ws===w){l.ask=0;l.mute=0}else if(l.old!==w)return;if(this.on)this.hear(m.data)};
+    w.onopen=()=>{if(l.ws!==w||!this.on)return;l.wait=0;l.ask=this.o.now();const old=l.old;l.old=null;if(old)try{old.close()}catch(e){}if(l.again){l.again=false;this.catchUp=true}l.v=0;l.done=false;this.askFor(l);this.helloAt=0;this.o.change()};
+    w.onmessage=m=>{if(l.ws===w){l.ask=0;l.mute=0}else if(l.old!==w)return;if(this.on)this.hear(m.data,l)};
     w.onclose=()=>{if(l.ws!==w)return;l.ws=null;l.at=this.o.now();l.wait=Math.min(60000,(l.wait||1000)*2);this.o.change()};
     w.onerror=()=>{};
   }
@@ -862,6 +920,7 @@ class Share{
     this.seen.add(e.id);if(this.seen.size>600)this.seen=new Set([...this.seen].slice(300));
     const to=(e.tags.find(t=>t[0]==='x')||[])[1];
     if(to===this.room){
+      if(this.g)return;
       const m=await this.unseal(this.roomKey,e.content,e.pubkey,'room');if(!m||m.k!=='hi'||!this.on)return;
       const id=await this.eventId(e);let real=false;try{real=await this.o.secp.schnorr.verifyAsync(unhex(e.sig),id,unhex(e.pubkey))}catch(x){}
       if(!real||!this.on)return;let p=this.peers.get(e.pubkey);if(p)p.heard=p.hi=this.o.now();
@@ -870,28 +929,32 @@ class Share{
       else if(p.mine==='yes'&&!p.theirs){this.agree(p);back()}
       return;
     }
-    const p=this.peers.get(e.pubkey);if(to!==this.inbox||!p)return;
+    const p=this.peers.get(e.pubkey);if(!p||to!==p.box)return;
     const m=await this.unseal(p.key,e.content,e.pubkey,this.pub);if(!m||!this.on||!(m.s>p.seq))return;
-    const now=p.heard=this.o.now();p.seq=m.s;
-    if(m.k==='bye'){this.peers.delete(p.pub);const no=!!m.no&&!p.theirs;
-      if(!this.host&&!this.list.some(q=>q.mine!=='no'))return this.stop(no?'no':'left',p.name);
-      this.o.change(p.mine==='yes'&&(p.theirs||no)?{left:p.name,no}:null);return}
-    if(m.n)p.name=cleanName(m.n)||p.name;if(m.v>0)p.v=+m.v;
+    const now=this.o.now();if(this.g&&now-m.s>900000)return;p.heard=now;p.seq=m.s;
+    if(m.k==='bye')return this.gone(p,m);
+    if(m.n&&!this.g)p.name=cleanName(m.n)||p.name;if(m.v>0)p.v=+m.v;
     const first=!p.theirs;p.theirs=true;if(first&&p.mine==='yes'){this.sent=null;p.told=null;p.okAt=now;this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc})}
     else if(m.q&&p.mine==='yes'){this.sent=null;p.told=null;this.agree(p)}   // they closed the app and are back
     /* a message held back somewhere on the way counts as old, not as new. The two clocks may differ, so go by the quickest one so far */
     const lag=now-m.s;p.lag=p.lag===null?Math.min(lag,60000):Math.min(p.lag,lag);
     if(m.k==='away')p.away=true;
-    if(m.k==='st')p.away=false;
-    if(m.l===0||m.l===1||m.l===2){if(m.l===2&&p.loc!==2)this.sent=null;p.loc=m.l}   // 0 = their phone blocks location, 1 = no GPS yet, 2 = has a spot
+    if(m.k==='st'||m.k==='ok'&&this.g)p.away=false;
+    if(m.l===0||m.l===1||m.l===2||m.l===3){if(m.l===2&&p.loc!==2)this.sent=null;p.loc=m.l;if(m.l===3)p.pos=p.way=null}   // 0 = their phone blocks location, 1 = no GPS yet, 2 = has a spot, 3 = Ghost Mode
     if(m.k==='at'&&p.mine==='yes'){
       const w=m.w;p.away=false;if(p.loc!==2){this.sent=null;p.loc=2}
+      if(this.ghost)return;
       if(Math.abs(m.la)<=90&&Math.abs(m.lo)<=180&&m.g>=0){p.pos={lat:m.la,lon:m.lo,h:m.h>=0&&m.h<=360?m.h:null};p.seenAt=now-m.g*1000-(lag-p.lag);p.demo=!!m.d;p.acc=m.a>0?+m.a:0}
       p.way=Array.isArray(w)&&Math.abs(w[0])<=90&&Math.abs(w[1])<=180?{lat:w[0],lon:w[1],name:w[2]?String(w[2]).slice(0,60):''}:null;
     }
     this.o.change(first&&p.mine==='yes'?{joined:p.name}:null);
   }
-  async agree(p){if(this.o.now()-p.okAt<3000)return;p.okAt=this.o.now();await this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc,q:p.theirs?0:1})}
+  gone(p,m){
+    this.peers.delete(p.pub);const no=!!m.no&&!p.theirs;
+    if(!this.host&&!this.list.some(q=>q.mine!=='no'))return this.stop(no?'no':'left',p.name);
+    this.o.change(p.mine==='yes'&&(p.theirs||no)?{left:p.name,no}:null);
+  }
+  async agree(p){if(this.away||this.o.now()-p.okAt<3000)return;p.okAt=this.o.now();await this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc,q:p.theirs&&!this.asleep(p)?0:1})}
   /* ---- your side ---- */
   async answer(p,yes){
     if(yes){p.mine='yes';this.sent=null;p.told=null;p.okAt=0;await this.agree(p)}
@@ -900,36 +963,42 @@ class Share{
   }
   /* me: {lat, lon, h, acc, age in ms, demo} or null when this phone doesn't know. way: {lat, lon, name} or null. blocked: location is refused here. Call it every second */
   async tick(me,way,blocked){
-    if(!this.on)return;const now=this.o.now(),slept=this.tickAt&&now-this.tickAt>8000;this.tickAt=now;this.loc=me?2:blocked?0:1;
+    if(!this.on)return;const now=this.o.now();if(this.ghost)me=way=null;this.loc=this.ghost?3:me?2:blocked?0:1;
     if(now>=this.until)return this.stop('time');
-    if(this.away)return;
+    if(!this.upkeep(now))return;
+    for(const p of this.asking)if(now-p.heard>150000){this.peers.delete(p.pub);this.o.change()}   // asked, then left
+    const to=this.linked.filter(p=>!this.asleep(p)),late=this.list.some(p=>p.mine==='ask'||p.mine==='yes'&&!p.theirs);
+    if(now-this.helloAt>=(this.helloAt===0?0:this.g?45000:late||!to.length?15000:60000))this.hello();
+    if(!this.g)for(const p of this.list)if(p.mine==='yes'&&!p.theirs&&now-p.okAt>=15000)this.agree(p);
+    if(this.catchUp){this.catchUp=false;this.sent=null;for(const p of this.linked){p.told=null;this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc,q:1})}}   // a new line after a dead one: ask what we missed
+    /* a spot only goes to someone whose phone has one too, so it's always both ways. Until then they hear what's missing */
+    const gets=p=>me&&(p.loc===2||p.loc===null&&!p.v)&&(p.v||!(me.acc>ROUGH));   // apps from before version 15 would show a rough spot as exact
+    for(const p of to)if(!gets(p)&&!(p.told&&p.told.l===this.loc&&now-p.told.t<25000)){p.told={l:this.loc,t:now};p.got=0;this.tell(p,{k:'st',l:this.loc===3&&p.v<16?1:this.loc,v:VER})}   // before version 16 there was no Ghost Mode
+    const go=to.filter(gets);if(!go.length)return;
+    const w=way?[+way.lat.toFixed(5),+way.lon.toFixed(5),way.name?way.name.slice(0,60):0]:0,wk=JSON.stringify(w),l=this.sent,gap=l?now-l.t:1e12,rough=me.acc>ROUGH;
+    if(!(gap>=25000||l&&wk!==l.wk&&gap>=1000||gap>=5000&&(rough!==l.rough||metres(l,me)>(rough?me.acc/2:10)||me.h!=null&&(l.h==null||Math.abs(turn(l.h,me.h))>30))))return;
+    this.sent={t:now,lat:me.lat,lon:me.lon,h:me.h,wk,rough};
+    const m={k:'at',la:+me.lat.toFixed(5),lo:+me.lon.toFixed(5),h:me.h==null?-1:Math.round(me.h),g:Math.max(0,Math.round(me.age/1000)),w};if(me.demo)m.d=1;if(rough)m.a=Math.round(me.acc);
+    await Promise.all(go.map(p=>{p.told=null;p.got=now;return this.tell(p,m)}));
+  }
+  /* Ghost Mode went on or off: forget what friends told us, and let the next tick tell them */
+  veil(){this.sent=null;this.loc=this.ghost?3:1;for(const p of this.list){p.told=null;p.got=0;if(this.ghost)p.pos=p.way=null}}
+  /* keeps the lines alive. true = there's one to talk through */
+  upkeep(now){
+    const slept=this.tickAt&&now-this.tickAt>8000;this.tickAt=now;if(this.away)return false;
     if(slept)this.redial();
     for(const l of this.links){
       if(!l.ws){if(now-l.at>=l.wait)this.dial(l);continue}
       const t=l.ws.readyState===1?l.ask:l.at;   // asked something and got no answer, or still not open
       if(t&&now-t>10000*2**Math.min(l.mute,3)){l.mute++;this.fresh(l)}
     }
-    if(!this.online)return;
-    for(const p of this.asking)if(now-p.heard>150000){this.peers.delete(p.pub);this.o.change()}   // asked, then left
-    const to=this.linked,late=this.list.some(p=>p.mine==='ask'||p.mine==='yes'&&!p.theirs);
-    if(now-this.helloAt>=(this.helloAt===0?0:late||!to.length?15000:60000))this.hello();
-    for(const p of this.list)if(p.mine==='yes'&&!p.theirs&&now-p.okAt>=15000)this.agree(p);
-    if(this.catchUp){this.catchUp=false;this.sent=null;for(const p of to){p.told=null;this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc,q:1})}}   // a new line after a dead one: ask what we missed
-    /* a spot only goes to someone whose phone has one too, so it's always both ways. Until then they hear what's missing */
-    const gets=p=>me&&(p.loc===2||p.loc===null&&!p.v)&&(p.v||!(me.acc>ROUGH));   // apps from before version 15 would show a rough spot as exact
-    for(const p of to)if(!gets(p)&&!(p.told&&p.told.l===this.loc&&now-p.told.t<25000)){p.told={l:this.loc,t:now};this.tell(p,{k:'st',l:this.loc,v:VER})}
-    const go=to.filter(gets);if(!go.length)return;
-    const w=way?[+way.lat.toFixed(5),+way.lon.toFixed(5),way.name?way.name.slice(0,60):0]:0,wk=JSON.stringify(w),l=this.sent,gap=l?now-l.t:1e12,rough=me.acc>ROUGH;
-    if(!(gap>=25000||l&&wk!==l.wk&&gap>=1000||gap>=5000&&(rough!==l.rough||metres(l,me)>(rough?me.acc/2:10)||me.h!=null&&(l.h==null||Math.abs(turn(l.h,me.h))>30))))return;
-    this.sent={t:now,lat:me.lat,lon:me.lon,h:me.h,wk,rough};
-    const m={k:'at',la:+me.lat.toFixed(5),lo:+me.lon.toFixed(5),h:me.h==null?-1:Math.round(me.h),g:Math.max(0,Math.round(me.age/1000)),w};if(me.demo)m.d=1;if(rough)m.a=Math.round(me.acc);
-    await Promise.all(go.map(p=>{p.told=null;return this.tell(p,m)}));
+    return this.online;
   }
   /* app went to the back, or came back */
   async pause(a){
     if(!this.on)return;
     if(a){if(this.away)return;this.away=true;await Promise.all(this.linked.map(p=>this.tell(p,{k:'away',v:VER})))}   // away first: the phone may freeze before the rest is done
-    else{if(this.o.now()>=this.until)return this.stop('time');this.away=false;this.sent=null;this.helloAt=0;this.tickAt=this.o.now();for(const p of this.list)p.told=null;this.redial()}
+    else{if(this.o.now()>=this.until)return this.stop('time');this.away=false;this.sent=null;this.helloAt=0;this.tickAt=this.o.now();for(const p of this.list){p.told=null;p.okAt=0}this.redial()}
     this.o.change();
   }
   async stop(why,who){
@@ -955,6 +1024,7 @@ function friendText(p,me,now,unit){
 /* why a friend who said yes isn't on the map, or not live. '' = nothing wrong that we know of */
 function friendWhy(p,now){
   if(p.away||now-p.heard>90000)return 'Their app isn\'t open in front';
+  if(p.loc===3)return 'Ghost Mode';
   if(p.loc===0)return 'Their phone is blocking location';
   if(p.loc===1)return p.pos?'Their phone has lost its GPS':'Their phone has no GPS yet';
   return '';
@@ -962,6 +1032,180 @@ function friendWhy(p,now){
 /* the browsers inside chat apps often can't give a page your GPS */
 const inApp=(ua,standalone)=>/; wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|Snapchat|Telegram/.test(ua)||/iPhone|iPad|iPod/.test(ua)&&/AppleWebKit/.test(ua)&&!/Safari\//.test(ua)&&!standalone;
 const phoneKind=ua=>/iPhone|iPad|iPod/.test(ua)?'iphone':/Android/.test(ua)?'android':'';
+
+/* ---------- a group that stays ---------- */
+/* One link, once. Whoever makes the group lets each person in, and their phone signs the list of members. That list stays, scrambled, on the relays,
+   so the phones don't have to be open at the same time and nobody needs a new link. Positions still go from phone to phone only, for one person at a time.
+   g = what this phone keeps: {id: key of whoever made it, name, boss: their name, me: my name, sk: my key, own, inv: secret in the link,
+   ev: newest list, list: [[key, name]], state: 'ask' = waiting for a yes | 'in', gone: said no to or removed, left: went by themselves} */
+const GKIND=36178;
+function groupCode(g){const h=g.inv+g.id,n=hexOf(bytes(g.name+'\n'+g.boss));return 'group-'+to36(h+sum16(h+n))+'-'+to36(n)}
+/* finds a group link in a link or a pasted message. null = none in there, {bad} = damaged */
+function readGroup(text){
+  const m=String(text||'').toLowerCase().match(/group-([0-9a-z]+)(?:-([0-9a-z]+))?/);if(!m)return null;
+  const h=from36(m[1]),n=m[2]?from36(m[2]):null;
+  if(!h||h.length!==100||n===null||sum16(h.slice(0,96)+n)!==h.slice(96))return {bad:true};
+  const [name,boss]=new TextDecoder().decode(unhex(n)).split('\n');
+  return {inv:h.slice(0,32),id:h.slice(32,96),name:cleanName(name)||'Group',boss:cleanName(boss)||'Your friend'};
+}
+function newGroup(secp,me,name){
+  const sk=secp.schnorr.keygen().secretKey;
+  return {id:hexOf(secp.schnorr.getPublicKey(sk)),name:cleanName(name)||'Group',boss:me,me,sk:hexOf(sk),own:true,inv:hexOf(random(16)),ev:null,list:[],state:'in',gone:[],left:[]};
+}
+const joinGroup=(secp,me,q)=>({id:q.id,name:q.name,boss:q.boss,me,sk:hexOf(secp.schnorr.keygen().secretKey),own:false,inv:q.inv,ev:null,list:[],state:'ask',gone:[],left:[]});
+class Crew extends Share{
+  reset(){super.reset();this.asks=new Map();this.oks=new Set();this.sure=false;this.doneAt=0;this.h=this.linkId='';this.note=null;this.q=Promise.resolve()}
+  how(info){return{name:'HKDF',hash:'SHA-256',salt:bytes('gps-speedo group '+this.g.id),info:bytes(info)}}
+  /* only the two people's own keys go in, so it stays the same when the link changes */
+  async pair(pub){
+    const k=await crypto.subtle.importKey('raw',this.o.secp.getSharedSecret(this.sk,unhex('02'+pub)).slice(1,33),'HKDF',false,['deriveKey','deriveBits']);
+    return{key:await this.derive(k,'pair'),inbox:await this.topic('to '+pub,k),box:await this.topic('to '+this.pub,k)};
+  }
+  /* people who opened the link and wait for a yes */
+  get waiting(){return[...this.asks.values()].filter(a=>!a.off)}
+  /* app closed, in the back or without a connection */
+  asleep(p){return p.away||this.o.now()-p.heard>100000}
+  get here(){return this.linked.filter(p=>!this.asleep(p))}
+  code(){return groupCode(this.g)}
+  /* one thing at a time, and nothing after it was closed */
+  act(f){const run=this.run;return this.q=this.q.then(()=>this.on&&this.run===run?f():false).catch(()=>false)}
+  async start(g){
+    this.reset();const run=this.run={};this.g=g;
+    this.sk=unhex(g.sk);this.pub=hexOf(this.o.secp.schnorr.getPublicKey(this.sk));this.name=g.me;this.until=Infinity;this.on=true;
+    this.bossKey=(await this.pair(g.id)).key;await this.linkKeys();await this.sync();
+    if(this.run!==run)return;
+    if(g.ev)this.h=JSON.parse(g.ev.content).h;
+    if(g.own&&(!g.ev||this.o.now()/1000-g.ev.created_at>30*86400))await this.issue();   // fresh once a month, so the relays don't let it run out
+    if(this.run!==run)return;
+    for(const url of this.o.relays||RELAYS)this.dial({url,ws:null,old:null,wait:0,at:0,ask:0,mute:0});
+    this.o.change();
+  }
+  async linkKeys(){
+    this.base=await crypto.subtle.importKey('raw',unhex(this.g.inv),'HKDF',false,['deriveKey','deriveBits']);
+    this.roomKey=await this.derive(this.base,'room');this.room=await this.topic('room');this.linkId=(await this.topic('link')).slice(0,16);
+  }
+  /* l = the list, s = messages from members, q = who asks to join and who left */
+  wants(){
+    const g=this.g,box=this.list.map(p=>p.box),w=[['l',{kinds:[GKIND],authors:[g.id],'#d':['list'],limit:1}]];
+    if(box.length)w.push(['s',{kinds:[SKIND],'#x':box,limit:0}]);
+    if(g.own)w.push(['q',{kinds:[GKIND],'#x':[this.room,...box],limit:60}]);
+    return w;
+  }
+  relisten(){for(const l of this.links)if(l.ws&&l.ws.readyState===1)this.askFor(l)}
+  /* the people on the list, and nobody else */
+  async sync(){
+    const g=this.g,want=g.state==='in'?[[g.id,g.boss],...g.list].filter(([p])=>p!==this.pub&&!g.left.includes(p)):[],had=this.list.map(p=>p.pub).join();
+    for(const p of this.list)if(!want.some(([k])=>k===p.pub))this.peers.delete(p.pub);
+    for(const[pub,name]of want){const p=this.peers.get(pub);if(p)p.name=name;else await this.meet(pub,name,'yes')}
+    if(this.list.map(p=>p.pub).join()!==had){this.helloAt=0;this.relisten()}
+  }
+  /* ---- the list ---- */
+  listKey(k){return crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['encrypt','decrypt'])}
+  /* a new key every time, wrapped for each member. Someone who was taken off gets no key, so can't read who's on it now */
+  async issue(end){
+    const g=this.g,k=btoa(String.fromCharCode(...random(32))),w=[];
+    for(const pub of[g.id,...g.list.map(m=>m[0])])w.push(await this.seal((await this.pair(pub)).key,{w:k},pub));
+    while(w.length<=FRIENDS)w.push(btoa(String.fromCharCode(...random(284))));   // the relays can't tell how many of these are real
+    const c={h:this.linkId,w:w.sort(),b:await this.seal(await this.listKey(k),{n:g.name,o:g.boss,l:g.list},'list',1536)};if(end)c.e=1;
+    g.ev=await this.sign(GKIND,[['d','list'],['x',await this.topic('list')]],JSON.stringify(c),31536000,g.ev?g.ev.created_at+1:0);this.h=c.h;
+    this.send(g.ev);return g.ev;
+  }
+  /* a list came in. Only the signature of whoever made the group counts, and never an older one */
+  async take(e,l){
+    const g=this.g,at=g.ev?g.ev.created_at:0;
+    if(g.ev&&e.id===g.ev.id){l.v=at;return}
+    if(e.created_at<=at||!await this.real(e))return;
+    l.v=e.created_at;const c=JSON.parse(e.content);let b=null;
+    for(const w of c.w.slice(0,FRIENDS+1)){const m=await this.unseal(this.bossKey,w,g.id,this.pub);if(m&&m.w){b=await this.unseal(await this.listKey(m.w),c.b,g.id,'list');break}}
+    g.ev=e;this.h=c.h;
+    if(c.e||!b&&g.state==='in')return this.over(c.e?'end':'out');
+    if(!b){if(this.sure&&c.h!==this.linkId)this.over('old');return}
+    const first=g.state==='ask';g.state='in';g.name=cleanName(b.n)||g.name;g.boss=cleanName(b.o)||g.boss;
+    g.list=b.l.filter(m=>/^[0-9a-f]{64}$/.test(m[0])).slice(0,FRIENDS).map(m=>[m[0],cleanName(m[1])||'Friend']);g.left=g.left.filter(p=>g.list.some(m=>m[0]===p));
+    await this.sync();this.o.change(first?{welcome:g.name}:null);
+  }
+  /* a relay has handed over what it keeps. If that's older than ours, it gets ours */
+  async settle(l){
+    const g=this.g;l.done=true;
+    if(g.ev&&(l.v||0)<g.ev.created_at){l.v=g.ev.created_at;this.send(g.ev,l)}
+    if(g.state==='ask')this.send(this.note=this.note||await this.knock('ask'),l);
+  }
+  async knock(k,min){return this.sign(GKIND,[['d',this.room],['x',this.room]],await this.seal(this.roomKey,{k,n:this.name},'room'),14*86400,min)}
+  /* things that wait on a relay until this phone opens the app */
+  async stored(e,l){
+    const g=this.g,tag=k=>(e.tags.find(t=>t[0]===k)||[])[1];
+    if(!/^[0-9a-f]{64}$/.test(e.pubkey)||typeof e.content!=='string'||e.content.length>20000||!(e.created_at>0))return;
+    if(e.pubkey===g.id)return tag('d')==='list'?this.take(e,l):null;
+    if(!g.own||this.seen.has(e.id)||!await this.real(e))return;this.seen.add(e.id);
+    const p=this.peers.get(e.pubkey),to=tag('x');
+    if(to===this.room){
+      const m=await this.unseal(this.roomKey,e.content,e.pubkey,'room'),was=this.asks.get(e.pubkey);
+      if(!m||was&&was.t>=e.created_at||p||g.gone.includes(e.pubkey)||this.asks.size>=40)return;
+      const a={pub:e.pubkey,name:cleanName(m.n)||'Friend',t:e.created_at,off:m.k!=='ask'};this.asks.set(a.pub,a);this.o.change(a.off||was&&!was.off?null:{asks:a.name});
+    }else if(p&&to===p.box&&tag('d')==='left'){const m=await this.unseal(p.key,e.content,e.pubkey,this.pub);if(m&&m.k==='left')await this.cut(p.pub,true)}
+  }
+  async hear(data,l){
+    let j;try{j=JSON.parse(data)}catch(e){return}
+    if(j[0]==='OK'&&j[2]===true)this.oks.add(j[1]);
+    if(j[0]==='EOSE')return j[1]==='l'?this.act(()=>this.settle(l)):null;
+    if(j[0]==='EVENT'&&j[2]&&j[2].kind===GKIND)return this.act(()=>this.stored(j[2],l));
+    if(j[0]==='EVENT'&&!this.sure)return;   // nobody gets an answer before we know who's still in
+    return super.hear(data,l);
+  }
+  /* nothing goes out until the relays have shown who's in the group now */
+  upkeep(now){
+    const up=super.upkeep(now);if(!up)return false;
+    if(!this.sure&&this.links.some(l=>l.done)){
+      this.doneAt=this.doneAt||now;
+      if(now-this.doneAt>2500||!this.links.some(l=>l.ws&&l.ws.readyState<2&&!l.done)){
+        this.sure=true;if(this.g.state==='ask'&&this.h&&this.h!==this.linkId)this.act(()=>this.over('old'));this.o.change();
+      }
+    }
+    for(const p of this.list)if(p.pos&&now-p.seenAt>1800000)p.pos=p.way=null;   // no old spots left lying around
+    return this.on&&this.sure&&this.g.state==='in';
+  }
+  async hello(){this.helloAt=this.o.now();for(const p of this.list)if(!p.theirs||this.asleep(p))this.agree(p)}
+  async pause(a){if(!this.on)return;if(!a){this.sure=false;this.doneAt=0;for(const l of this.links)l.done=false}return super.pause(a)}
+  gone(p){
+    if(this.g.own)return this.act(()=>this.cut(p.pub,true));
+    this.g.left.push(p.pub);this.peers.delete(p.pub);this.o.change({left:p.name});
+  }
+  /* ---- whoever made the group ---- */
+  async cut(pub,self){
+    const g=this.g,m=g.list.find(m=>m[0]===pub);if(!m)return;
+    g.list=g.list.filter(x=>x!==m);g.gone.push(pub);
+    if(!self){g.inv=hexOf(random(16));this.asks.clear();await this.linkKeys()}   // the link they have must not work any more
+    await this.issue();await this.sync();if(!self)this.relisten();this.o.change(self?{left:m[1]}:null);
+  }
+  /* yes. Someone who lost their data comes back with a new key and the same name: that swaps the old entry */
+  admit(a){return this.act(async()=>{
+    const g=this.g,rest=g.list.filter(m=>m[1].toLowerCase()!==a.name.toLowerCase());if(rest.length>=FRIENDS)return false;
+    g.list=[...rest,[a.pub,a.name]];this.asks.delete(a.pub);await this.issue();await this.sync();this.o.change();return true;
+  })}
+  refuse(a){this.g.gone.push(a.pub);this.asks.delete(a.pub);this.o.change()}
+  expel(pub){return this.act(()=>this.cut(pub))}
+  renew(){return this.act(async()=>{this.g.inv=hexOf(random(16));this.asks.clear();await this.linkKeys();await this.issue();this.relisten();this.o.change()})}
+  /* ---- going ---- */
+  async through(e){for(let i=0;i<50&&!this.oks.has(e.id);i++)await new Promise(r=>setTimeout(r,50));return this.oks.has(e.id)}
+  /* out of it for good, or the end of the group if it's yours. false = no relay took it. Then an own group stays, so it can be ended later */
+  quit(){return this.act(async()=>{
+    const g=this.g,old=g.ev;let e;
+    if(g.own){e=await this.issue(true);if(!await this.through(e)){g.ev=old;return false}this.close();return true}
+    if(g.state==='ask')e=await this.knock('no',this.note?this.note.created_at+1:0);
+    else{for(const p of this.here)await this.tell(p,{k:'bye'});const b=await this.pair(g.id);e=await this.sign(GKIND,[['d','left'],['x',b.inbox]],await this.seal(b.key,{k:'left'},g.id),90*86400)}
+    this.send(e);const ok=await this.through(e);this.close();return ok;
+  })}
+  over(why){const g=this.g;this.close();this.o.change({over:why,name:g.name,boss:g.boss})}
+  close(){
+    const w=this.links.flatMap(l=>[l.ws,l.old]);this.on=false;for(const l of this.links)l.ws=l.old=null;
+    setTimeout(()=>w.forEach(x=>{try{x&&x.close()}catch(e){}}),300);this.reset();
+  }
+}
+/* what the list says about someone in the group */
+function mateText(p,me,now,unit){
+  if(!p.theirs||p.away||now-p.heard>100000)return 'Their app isn\'t open'+(p.pos?', last seen '+(agoText(now-p.seenAt)||'just now'):'');
+  return friendText(p,me,now,unit);
+}
 
 /*CORE-END*/
 
@@ -1387,6 +1631,7 @@ function missing(l,now){
   const own=mineOff();if(own)return own;
   if(l.some(p=>p.pos))return '';
   const p=l[0],why=friendWhy(p,now);
+  if(why==='Ghost Mode')return p.name+' is in Ghost Mode, so you can\'t see each other.';
   if(why)return why.replace(/^Their/,p.name+'\'s')+'.'+(p.away||p.loc===null?'':' You\'ll see each other once that\'s fixed.');
   return p.v?'Waiting for their first position.':'Their app is an older version. Ask them to close the page and open it again.';
 }
@@ -1399,7 +1644,7 @@ async function openShare(o){
   try{
     if(await lib()){
       if(sharing())await share.stop('swap');
-      share=new Share({secp,socket:WebSocket,now:()=>Date.now(),change:shareChange});notice=null;was=null;openedAt=Date.now();
+      share=new Share({secp,socket:WebSocket,now:()=>Date.now(),change:shareChange,ghost:ghostOn,others:()=>crewOn()?crew.list:[]});notice=null;was=null;fview='home';openedAt=Date.now();
       await share.open(o);ok=share.on;
     }
   }catch(e){}
@@ -1414,25 +1659,28 @@ function shareChange(e){
   }else if(e&&e.left)notice={a:e.left+(e.no?' said no':' stopped sharing'),b:'They can\'t see you any more.',t:Date.now()};
   /* someone asks: a sound, and the question itself comes up when you're standing still. While driving it waits in the bar */
   if(e&&(e.asks||e.joined)&&cfg.beep==='on')beep([880,1175]);
-  if(e&&e.asks&&running&&!(trip.speed>2)&&$('start').hidden&&['limit','settings','route','legend'].every(i=>$(i).hidden)&&$('friends').hidden)openFriends();
+  if(e&&e.asks)popUp();if(noGo)blockedText();
   const s=JSON.stringify(share.on&&!demo?share.save():null);if(s!==savedAs){savedAs=s;store.set('share',JSON.parse(s))}
   drawFriends();friends();bar();
 }
+/* also when this phone's own location is blocked and the help is showing */
+function popUp(){if((noGo||running&&$('start').hidden&&!(trip.speed>2))&&['limit','settings','route','legend'].every(i=>$(i).hidden)&&$('friends').hidden)openFriends()}
 function shareTick(){
-  if(sharing())share.tick(myPos(),myWay(),noGo);
+  const me=myPos(),way=myWay();if(sharing())share.tick(me,way,noGo);crewTick(me,way);
   drawFriends();bar();if(!$('friends').hidden)friends();
 }
 async function stopShare(){if(sharing())await share.stop('you');friends();bar()}
 function turnOn(){const w=was;if(w)openShare({name:w.name,until:w.until,saved:w})}
 function endWas(){was=null;store.set('share',null);startText();friends();bar()}
 /* the phone came back from somewhere: another app, another network */
-const wake=()=>{if(sharing()&&document.visibilityState==='visible')share.pause(false)};
+const wake=()=>{if(!visible())return;if(sharing())share.pause(false);if(crewOn())crew.pause(false)};
 window.addEventListener('online',wake);window.addEventListener('pageshow',e=>{if(e.persisted)wake()});
 
 /* ---- invites ---- */
 const cleanAddress=()=>{try{history.replaceState(null,'',location.pathname+(location.search||''))}catch(e){}};
 /* text = the address or something pasted. true = there was an invite in it */
-function takeInvite(text){
+function takeInvite(text,pasted){
+  const q=readGroup(text);if(q)return takeGroup(q,pasted);
   const i=readInvite(text);if(!i)return false;
   const no=t=>{invite=null;cleanAddress();openFriends();tell(t);return true};
   if(i.bad)return no('That invite link is damaged or cut off. Ask for it again and copy the whole link.');
@@ -1440,11 +1688,11 @@ function takeInvite(text){
   const key=hexOf(i.secret),mine=sharing()?share.save():was;
   if(mine&&mine.secret===key&&!mine.host&&!sharing()){invite=null;cleanAddress();if(running)openFriends();else startText();return true}   // opened the same link again: one tap turns it back on
   if(mine&&mine.secret===key)return no(mine.host?'That\'s your own invite. Send it to a friend, they open it on their phone.':'You\'re already in this one with '+i.name+'.');
-  invite=i;openFriends();startText();return true;
+  ginv=null;invite=i;openFriends();startText();return true;
 }
 const inviteLink=()=>home+'#'+share.code();
 /* the link this phone came in with, to open it again somewhere else */
-const wayIn=()=>invite?home+'#'+inviteCode(invite):sharing()&&share.from?home+'#'+inviteCode({secret:share.secret,pub:share.from.pub,exp:share.exp,name:share.from.name}):home;
+const wayIn=()=>ginv?home+'#'+groupCode(ginv):group&&group.state==='ask'?groupLink():invite?home+'#'+inviteCode(invite):sharing()&&share.from?home+'#'+inviteCode({secret:share.secret,pub:share.from.pub,exp:share.exp,name:share.from.name}):home;
 async function copy(text,b){
   let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
   if(!ok){   // older browsers, and the ones inside chat apps
@@ -1457,33 +1705,43 @@ async function copy(text,b){
 
 /* ---- the bar that's always there while sharing is on ---- */
 let barDo=null;
+/* how far and how fresh, one by one */
+const each=(l,now)=>{const me=myPos();return l.length===1?friendText(l[0],me,now,cfg.unit):l.map(p=>p.name+' '+(p.loc===3?'Ghost Mode':p.pos?fmtDist(metres(me||p.pos,p.pos),cfg.unit)+' '+(isLive(p,now)?'live':agoText(now-p.seenAt)||'just now'):'connecting')).join(', ')};
+const roughly=()=>{const me=myPos();return me&&me.acc>ROUGH?'. They see you roughly, within '+fmtDist(me.acc,cfg.unit):''};
+/* the timed link's part */
+function linkBar(s,now){
+  const l=s.linked,r=(a,b,see=[])=>({a,b,see});
+  if(!s.online){const soon=now-openedAt<8000;return r(soon?'Connecting…':'No connection to friends',soon?'Nobody can see you yet.':'Nothing is being sent. Trying again…')}
+  if(s.stuck)return r('Sharing isn\'t getting through',s.clock?'Check that your phone\'s date and time are right.':'Your connection isn\'t answering. Trying again…');
+  if(l.length){const no=missing(l,now);return r((l.some(p=>p.pos)||s.sent?'Sharing with ':'Connected to ')+names(l),no||each(l,now).replace(/\.$/,'')+roughly()+'. Until '+oclock(s.until),l.filter(p=>p.got))}
+  /* is the other phone there at all? It says hello every 15 seconds while someone waits */
+  const h=s.list.find(p=>p.mine==='yes'),n=h?h.name:'your friend',there=h&&h.hi&&now-h.hi<45000;
+  if(!h&&s.host)return r('Waiting for a friend to join','They have to open the link you made. The normal app link won\'t connect you.');
+  if(there&&!s.host)return r('Waiting for '+n+' to say yes',n+' has to tap Share with '+s.name+' on their phone.');
+  if(there||now-openedAt<12000)return r('Looking for '+n+'…','You\'re in. Nobody can see you yet.');
+  return r('Waiting for '+n,n+'\'s app isn\'t open, or sharing is off there. Ask '+n+' to open it.');
+}
 function bar(){
-  const now=Date.now(),s=sharing()?share:null;let a='',b='',btn='',ask=false,act=null;
-  if(notice&&now-notice.t>(s?9000:120000))notice=null;
-  if(s){
-    const l=s.linked,q=s.asking;btn='Stop';act=stopShare;
-    if(q.length){ask=true;a=names(q)+(q.length>1?' want to join':' wants to join');b='Tap here, then Share with '+q[0].name+'. '+(l.length?'Sharing with '+names(l)+'.':'Until then you can\'t see each other.');if(!l.length){btn='Answer';act=openFriends}}
-    else if(notice){a=notice.a;b=notice.b+(l.length?' Still sharing with '+names(l)+'.':'')}
-    else if(!s.online){const soon=now-openedAt<8000;a=soon?'Connecting…':'No connection to friends';b=soon?'Nobody can see you yet.':'Nothing is being sent. Trying again…'}
-    else if(s.stuck){a='Sharing isn\'t getting through';b=s.clock?'Check that your phone\'s date and time are right.':'Your connection isn\'t answering. Trying again…'}
-    else if(l.length){
-      const me=myPos(),no=missing(l,now);a=(l.some(p=>p.pos)||s.sent?'Sharing with ':'Connected to ')+names(l);
-      b=no?no:l.length===1?friendText(l[0],me,now,cfg.unit):l.map(p=>p.name+' '+(p.pos?fmtDist(metres(me,p.pos),cfg.unit)+' '+(isLive(p,now)?'live':agoText(now-p.seenAt)||'just now'):'connecting')).join(', ');
-      if(!no)b=b.replace(/\.$/,'')+(me.acc>ROUGH?'. They see you roughly, within '+fmtDist(me.acc,cfg.unit):'')+'. Until '+oclock(s.until);
-    }else if(s.host){a='Waiting for a friend to join';b='They have to open the link you made. The normal app link won\'t connect you.'}
-    else{   // is the other phone there at all? It says hello every 15 seconds while someone waits
-      const h=s.list.find(p=>p.mine==='yes'),n=h?h.name:'your friend',there=h&&h.hi&&now-h.hi<45000;
-      if(there){a='Waiting for '+n+' to say yes';b=n+' has to tap Share with '+s.name+' on their phone.'}
-      else if(now-openedAt<12000){a='Looking for '+n+'…';b='You\'re in. Nobody can see you yet.'}
-      else{a='Waiting for '+n;b=n+'\'s app isn\'t open, or sharing is off there. Ask '+n+' to open it.'}
-    }
-  }
-  else if(notice){a=notice.a;b=notice.b;btn='OK';act=()=>{notice=null;bar()}}
-  else if(invite){a=invite.name+' invited you to share';b='Tap to see what they\'d see.';btn='Look';act=openFriends}
-  else if(was){a='Sharing is off';b=(was.peers.length?'You were sharing with '+names(was.peers):'Your invite link works')+' until '+oclock(was.until)+'.';btn='Turn on';act=turnOn}
+  const now=Date.now(),s=sharing()?share:null,q=s?s.asking:[],w=crewOn()?crew.waiting:[],gh=ghostOn(),live=inGroup()&&!demo;let v=null,ask=false;
+  if(notice&&now-notice.t>(s||live?9000:120000))notice=null;
+  const g=groupBar(now),o=s?linkBar(s,now):null,see=[...(g?g.see:[]),...(o?o.see.filter(p=>!g||!g.see.some(x=>x.name===p.name)):[])];
+  const hide={btn:'Ghost Mode',act:()=>setGhost(true)},end=g?hide:{btn:'Stop',act:stopShare},both=g&&o;
+  if(q.length){ask=true;v={a:names(q)+(q.length>1?' want to join':' wants to join'),b:'Tap here, then Share with '+q[0].name+'. '+(gh?'Ghost Mode is on.':see.length?(g?names(see)+' can see you.':'Sharing with '+names(see)+'.'):'Until then you can\'t see each other.'),...(see.length&&!gh?end:{btn:'Answer',act:openFriends})}}
+  else if(w.length){ask=true;v={a:names(w)+(w.length>1?' want to join ':' wants to join ')+group.name,b:'Tap here, then Let '+w[0].name+' in. '+(gh?'Ghost Mode is on.':see.length?names(see)+' can see you.':''),btn:'Answer',act:openFriends}}
+  else if(gh)v={a:'Ghost Mode is on',b:(notice?notice.a+'. ':'')+(s||live?'Nobody can see you, and you can\'t see them.':'Nobody can see you.'),btn:'Turn off',act:()=>setGhost(false)};
+  else if(notice&&(s||live))v={a:notice.a,b:notice.b+(see.length?g?' '+names(see)+' can see you.':' Still sharing with '+names(see)+'.':''),...end};
+  else if(both&&g.see.length&&o.see.length)v={a:names(see)+' can see you',b:'Group, and timed link until '+oclock(s.until)+'. '+each(see,now)+roughly(),...hide};
+  else if(both)v=o.see.length||!g.see.length?{a:o.a,b:o.b+(/\.$/.test(o.b)?' ':'. ')+g.a+'.',...hide}:{a:g.a,b:g.b+'. Timed link: '+o.a,...hide};
+  else if(g)v={a:g.a,b:g.b+(g.see.length?roughly():''),...hide};
+  else if(o)v={...o,...end};
+  else if(notice)v={a:notice.a,b:notice.b,btn:'OK',act:()=>{notice=null;bar()}};
+  else if(ginv)v={a:ginv.boss+' invited you to '+ginv.name,b:'Tap to see what they\'d see.',btn:'Look',act:openFriends};
+  else if(invite)v={a:invite.name+' invited you to share',b:'Tap to see what they\'d see.',btn:'Look',act:openFriends};
+  else if(group&&!demo)v={a:'Waiting for '+group.boss+' to let you in',b:'You asked to join '+group.name+'. Nobody can see you yet.',btn:'Look',act:openFriends};
+  else if(was)v={a:'Sharing is off',b:(was.peers.length?'You were sharing with '+names(was.peers):'Your invite link works')+' until '+oclock(was.until)+'.',btn:'Turn on',act:turnOn};
   const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
-  $('share').hidden=!a;$('share').classList.toggle('ask',ask);set('sha',a);set('shb',b);set('shbtn',btn);barDo=act;
-  $('fbtn').classList.toggle('on',!!s);
+  $('share').hidden=!v;$('share').classList.toggle('ask',ask);$('share').classList.toggle('spook',gh&&!ask);set('sha',v?v.a:'');set('shb',v?v.b:'');set('shbtn',v?v.btn:'');barDo=v?v.act:null;
+  $('fbtn').classList.toggle('on',!!s||live);
 }
 $('shbtn').onclick=()=>barDo&&barDo();$('shtext').onclick=()=>openFriends();
 
@@ -1491,42 +1749,45 @@ $('shbtn').onclick=()=>barDo&&barDo();$('shtext').onclick=()=>openFriends();
 function tell(t){$('fmsg').textContent=t;$('fmsg').hidden=!t}
 function openFriends(){
   if(!$('fname').value)$('fname').value=cfg.name||'';
-  tell('');$('settings').hidden=true;segs();listKey='';$('friends').hidden=false;friends();lib();
+  if(!$('gname').value)$('gname').value=cfg.name||'';
+  tell('');$('settings').hidden=true;segs();listKey=gkey='';fview='home';$('friends').hidden=false;friends();lib();
 }
 function friends(){
-  const s=sharing()&&!invite?share:null,i=invite,now=Date.now();
-  $('fform').hidden=!!s;$('fon').hidden=!s;
-  $('ftitle').textContent=i?i.name+' wants to share locations':!s?'Share with friends':s.asking.length?s.asking[0].name+' wants to join':s.linked.length?s.linked.some(p=>p.pos)||s.sent?'Sharing is on':'Connected':s.host?'Now send your link':'Waiting for '+(s.from?s.from.name:'your friend');
+  const s=sharing()&&!invite?share:null,i=invite,now=Date.now(),gh=ghostOn(),wait=crewOn()?crew.waiting:[],mode=i?'once':ginv||fview==='make'?'group':fview==='once'&&!s?'once':'home';
+  $('home').hidden=mode!=='home';$('home').className=s&&s.asking.length?'swap':'';$('fform').hidden=mode!=='once';$('gform').hidden=mode!=='group';$('fon').hidden=!s;$('gonce').hidden=!!s;$('pastebox').hidden=!!i;$('fwas').hidden=!was||!!s||!!i;
+  $('gsw').hidden=mode!=='home'&&!gh;$('gsw').setAttribute('aria-checked',gh);$('gsw').classList.toggle('on',gh);$('gsv').textContent=gh?'On':'Off';$('gst').textContent=gh?'Nobody can see you, and you can\'t see them. It stays on until you turn it off.':'Hides you from everyone with one tap.';
+  if(mode==='group')gjoinText();groupPanel();quitText();
+  $('ftitle').textContent=i?i.name+' wants to share locations':mode==='group'?ginv?'Join '+ginv.name+'?':'Make a group':mode==='once'?'Share for a few hours':s&&s.asking.length?s.asking[0].name+' wants to join':wait.length?wait[0].name+' wants to join '+group.name:group?group.state==='ask'?'Waiting for '+group.boss:group.name:!s?'Friends':s.asking.length?s.asking[0].name+' wants to join':s.linked.length?s.linked.some(p=>p.pos)||s.sent?'Sharing is on':'Connected':s.host?'Now send your link':'Waiting for '+(s.from?s.from.name:'your friend');
   if(!s){
-    $('fwas').hidden=!was||!!i;if(was)$('fwast').textContent='Sharing turned off when the app closed. '+(was.peers.length?'You were sharing with '+names(was.peers):'Your invite link works')+' until '+oclock(was.until)+'. If you turn it on, they can see you live again.';
+    if(was)$('fwast').textContent='Sharing turned off when the app closed. '+(was.peers.length?'You were sharing with '+names(was.peers):'Your invite link works')+' until '+oclock(was.until)+'. If you turn it on, they can see you live again.';
     $('flead').textContent=i?'You\'d see each other live on the map, and each other\'s waypoints. Nothing is sent unless you tap Agree.'+(sharing()?' This ends the sharing you have on now.':''):'See each other live on the map, and each other\'s waypoints. One of you makes a link, the other one opens it. You both have to agree first.';
     $('fwho').textContent=i?i.name+' only. If someone else joins, you\'re asked about them first.':'Only people you say yes to. You\'re asked about each one, even if the link gets passed on.';
     $('fends').textContent=i?i.name+'\'s link ends at '+oclock(i.exp)+', so it stops then at the latest.':'';$('fends').hidden=!i;
     $('fdemo').hidden=!demo;
     if(!opening)$('fgo').textContent=i?'Agree and share':'Agree and make a link';
-    $('fno').hidden=!i;$('pastebox').hidden=!!i;
+    $('fno').textContent=i?'No thanks':'Back';
   }
   if(!s)return;
   /* rebuilt only when someone comes, goes or answers, so a button never moves away under your finger */
   const l=s.list.filter(p=>p.mine!=='no'),key=JSON.stringify(l.map(p=>[p.pub,p.name,p.mine,p.theirs,!!p.pos,p.way&&p.way.name]));
   if(key!==listKey){
-    listKey=key;$('flist').replaceChildren(...l.map(p=>{
-      const d=el('div','friend'),b=el('span','fbadge',badge(p)),t=el('div','ft'),n=el('b',''),x=el('span','fst'),r=el('div','fbtns');
-      n.textContent=p.name;t.append(n,x);d.append(b,t,r);d.p=p;d.x=x;
-      const btn=(label,f,main)=>{const e=el('button',main?'yes':'');e.type='button';e.textContent=label;e.onclick=f;r.append(e)};
-      if(p.mine==='ask'){btn('Share with '+p.name,()=>share.answer(p,true),true);btn('No',()=>share.answer(p,false))}
-      else{if(p.theirs&&p.pos)btn('Show on map',()=>showFriend(p));btn(p.theirs?'Remove':'Cancel',()=>share.drop(p))}
-      return d;
-    }));
+    listKey=key;$('flist').replaceChildren(...l.map(p=>friendRow(p,p.mine==='ask'?[['Share with '+p.name,()=>share.answer(p,true),true],['No',()=>share.answer(p,false)]]:
+      [...(p.theirs&&p.pos?[['Show on map',()=>showFriend(p)]]:[]),[p.theirs?'Remove':'Cancel',()=>share.drop(p)]])));
     $('fnone').hidden=!s.host||!!l.length;$('fmore').hidden=!s.host||!l.length;$('finv').className=l.length?'':'first';
   }
   for(const d of $('flist').children){
-    const p=d.p,t=p.mine==='ask'?'Wants to join. They\'d see you live, your direction and your waypoint, and you\'d see theirs.':friendText(p,myPos(),now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'');
+    const p=d.p,t=p.mine==='ask'?'Wants to join. They\'d see you live, your direction and your waypoint, and you\'d see theirs.':friendText(p,myPos(),now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'').replace(WAITS,gh?'Connected. You don\'t see each other in Ghost Mode':WAITS);
     if(d.x.textContent!==t)d.x.textContent=t;
   }
   $('finv').hidden=!s.host;if(s.host)$('flink').textContent=inviteLink().replace(/^https:\/\//,'');
-  const me=myPos(),no=s.linked.length?mineOff():'';$('fown').textContent=no||(me&&me.acc>ROUGH?'Your own spot is only good to '+fmtDist(me.acc,cfg.unit)+', so that\'s what friends see. Turn on Precise Location for your browser, or go outside.':'');$('fown').hidden=!$('fown').textContent;
+  const me=myPos(),no=s.linked.length&&!gh?mineOff():'';$('fown').textContent=no||(me&&me.acc>ROUGH?'Your own spot is only good to '+fmtDist(me.acc,cfg.unit)+', so that\'s what friends see. Turn on Precise Location for your browser, or go outside.':'');$('fown').hidden=!$('fown').textContent;
   $('funtil').textContent='Stops by itself at '+oclock(s.until)+', or when you close the app. It pauses when your phone locks or another app is in front.';
+}
+/* one friend: shape, name, what's going on, buttons [label, what it does, main one?] */
+function friendRow(p,btns){
+  const d=el('div','friend'),t=el('div','ft'),n=el('b',''),x=el('span','fst'),r=el('div','fbtns');n.textContent=p.name;t.append(n,x);d.append(el('span','fbadge',badge(p)),t,r);d.p=p;d.x=x;d.btns=r;
+  for(const[label,f,main]of btns){const e=el('button',main?'yes':'');e.type='button';e.textContent=label;e.onclick=f;r.append(e)}
+  return d;
 }
 $('fbtn').onclick=$('fset').onclick=()=>openFriends();
 $('fgo').onclick=async()=>{
@@ -1543,19 +1804,24 @@ $('fgo').onclick=async()=>{
   $('fgo').textContent='One moment…';
   if(!await openShare({name,until:Date.now()+cfg.hours*36e5}))tell('Sharing couldn\'t start. Check your connection and try again.');
 };
-$('fno').onclick=()=>{invite=null;cleanAddress();$('friends').hidden=true;bar();startText()};
+$('fno').onclick=()=>{if(!invite){fview='home';tell('');friends();return}invite=null;cleanAddress();$('friends').hidden=true;bar();startText()};
 $('fwason').onclick=()=>{turnOn()};$('fwasoff').onclick=endWas;$('fstop').onclick=stopShare;
 $('fcopy').onclick=()=>sharing()&&copy(inviteLink(),$('fcopy'));
 $('fsend').hidden=!navigator.share;$('fcopy').className=navigator.share?'':'yes';
 /* the link goes inside the text: some apps drop one of the two when they get them apart */
 $('fsend').onclick=()=>sharing()&&navigator.share({text:'Share locations with me on GPS Speedo until '+oclock(share.exp)+'. Open this link, read what\'s shared, then tap Agree:\n'+inviteLink()}).catch(()=>{});
-$('fpastego').onclick=()=>{const t=$('fpaste').value;$('fpaste').value='';if(!takeInvite(t))tell('There\'s no invite in that. Copy the whole message or link your friend sent.')};
+$('fpastego').onclick=()=>{const t=$('fpaste').value;$('fpaste').value='';if(!takeInvite(t,true))tell('There\'s no invite in that. Copy the whole message or link your friend sent.')};
 window.addEventListener('hashchange',()=>takeInvite(location.hash));
 
 /* ---- on the map ---- */
 const friendMarks=new Map();
+/* someone who's in the group and on the timed link as well is one person on the map */
+function onMap(){
+  const a=crewOn()?crew.linked.filter(p=>p.pos):[],b=sharing()?share.linked.filter(p=>p.pos):[];
+  return[...a,...b.filter(p=>!a.some(q=>q.name===p.name&&metres(q.pos,p.pos)<500))];
+}
 function drawFriends(){
-  const l=sharing()?share.linked.filter(p=>p.pos):[],now=Date.now();
+  const l=onMap(),now=Date.now();
   for(const[k,f]of friendMarks)if(!l.some(p=>p.pub===k)){f.m.remove();if(f.wm)f.wm.remove();f.edge.remove();friendMarks.delete(k)}
   if(!map)return;
   for(const p of l){
@@ -1605,28 +1871,174 @@ function showFriend(p){
 /* ---- start screen: invites and blocked location ---- */
 function startText(){
   if($('hint').className==='err')return;
-  const w=was&&!invite&&!sharing()?was:null,t=w&&oclock(w.until);$('gono').hidden=!w;
+  const w=was&&!invite&&!ginv&&!sharing()?was:null,t=w&&oclock(w.until),g=!w&&!invite&&!ginv?group:null;$('gono').hidden=!w;$('gogh').hidden=!g||g.state!=='in'||!ghostOn();
   $('hint').textContent=w?'Sharing turned off when this page closed. '+(w.peers.length?'Start it again and '+names(w.peers)+' can see you live until '+t+'.':'Your invite link only works while sharing is on. Start it again so your friend can join, until '+t+'.'):
-    invite?invite.name+' invited you to share locations. Tap the button to see what they\'d see.':'Tap Start, then allow location when your phone asks. Set your waypoint before you drive off.';
-  $('go').textContent=invite?'See the invite':w?'Start and share again':'Start';
+    invite?invite.name+' invited you to share locations. Tap the button to see what they\'d see.':ginv?ginv.boss+' invited you to the group '+ginv.name+'. Tap the button to see what they\'d see.':
+    g&&g.state==='ask'?'You asked to join '+g.name+'. '+g.boss+' has to say yes once, in their app. Nobody can see you yet.':g&&ghostOn()?'Ghost Mode is on, so nobody in '+g.name+' can see you.':'Tap Start, then allow location when your phone asks. Set your waypoint before you drive off.';
+  $('go').textContent=invite||ginv?'See the invite':w?'Start and share again':'Start';
 }
-$('gono').onclick=()=>start();
+$('gono').onclick=()=>start();$('gogh').onclick=()=>setGhost(false);
 for(const i of['hcopy','hcopy2'])$(i).onclick=()=>copy(wayIn(),$(i));
 /* an iPhone keeps saying no until the page is loaded again */
 const stuckOn=()=>fails>1||fails&&PHONE==='iphone';
 function blockedText(){
-  const l=sharing()?share.linked:[],h=sharing()&&!share.host&&share.from;
+  if($('help').hidden)return;
+  const l=[...(crewOn()?crew.here:[]),...(sharing()?share.linked:[])],h=sharing()&&!share.host&&share.from;
   $('hint').textContent='Location is blocked for this page. '+(l.length?'You\'re connected to '+names(l)+', but you can\'t see each other until it\'s on.':h?'You\'ve asked '+h.name+' to share. You\'ll see each other once it\'s on.':'Here\'s how to turn it on.');
 }
 function blocked(){
-  fails++;noGo=true;fail('');blockedText();if(sharing())share.tick(null,null,true);   // friends get told why, sharing itself stays on
-  $('start').className='start helping';$('help').hidden=false;$('hiphone').hidden=PHONE==='android';$('handroid').hidden=PHONE==='iphone';$('inapp').hidden=true;
+  fails++;noGo=true;fail('');if(sharing())share.tick(null,null,true);if(crewOn())crew.tick(null,null,true);   // friends get told why, sharing itself stays on
+  $('start').className='start helping';$('help').hidden=false;blockedText();$('hiphone').hidden=PHONE==='android';$('handroid').hidden=PHONE==='iphone';$('inapp').hidden=true;
   /* already in the real browser: phone settings first, the link last */
   $('hchat').hidden=$('hcopy').hidden=!INAPP;$('hlast').hidden=$('hcopy2').hidden=INAPP;$('hbrow').textContent=PHONE==='android'?'Chrome':'Safari';
   const saf=!OTHER;$('hwho').textContent=saf?'Safari Websites':OTHER;$('hsaf').hidden=!saf;$('hmenu').hidden=!saf||ICON;
-  $('go').textContent=stuckOn()?'Reload the page':'Try again';$('gono').hidden=true;
+  $('go').textContent=stuckOn()?'Reload the page':'Try again';$('gono').hidden=true;$('gogh').hidden=true;
 }
 if(INAPP){$('inapp').hidden=$('hcopy').hidden=false;$('inapp').textContent='This looks like a browser inside another app. Location often doesn\'t work in those. Tap Copy link, then open '+(PHONE==='iphone'?'Safari':'Chrome')+' and paste it in.'}
+
+/* ---------- the group, and Ghost Mode ---------- */
+/* group = what this phone keeps of it, crew = its running connection, ginv = a group link that was opened and not answered yet.
+   fview = what the panel shows when no link is waiting: home, once (timed link) or make (new group) */
+let group=store.get('group',null),groupAs=JSON.stringify(group),crew=null,crewAt=0,crewing=false,ginv=null,fview='home',gkey='',ghostMem=false,gbusy=false;
+const crewOn=()=>!!crew&&crew.on,inGroup=()=>!!group&&group.state==='in',visible=()=>document.visibilityState==='visible',groupLink=()=>home+'#'+groupCode(group);
+/* one switch for the group and the timed link. Kept on this phone until the same person turns it off */
+const ghostOn=()=>ghostMem||store.get('ghost',false)===true;
+function setGhost(v){ghostMem=v;store.set('ghost',v);ghosted()}
+function ghosted(){for(const s of[crew,share])if(s&&s.on)s.veil();goLive();shareTick();friends();startText()}
+window.addEventListener('storage',e=>{if(e.key==='gs.ghost'){ghostMem=e.newValue==='true';ghosted()}});
+$('gsw').onclick=()=>setGhost(!ghostOn());
+
+/* in a group and not a ghost: opening the app is enough */
+function goLive(){if(inGroup()&&!ghostOn()&&!running&&!noGo&&!demo&&!invite&&!ginv&&visible())start()}
+async function startCrew(){
+  if(crewing||!group)return false;crewing=true;crewAt=Date.now();let ok=false;
+  try{
+    if(await lib()&&group&&!demo){
+      if(crewOn())crew.close();
+      crew=new Crew({secp,socket:WebSocket,now:()=>Date.now(),change:crewChange,ghost:ghostOn,others:()=>sharing()?share.list:[]});
+      await crew.start(group);if(demo&&crewOn())crew.close();ok=crew.on;if(ok&&!visible())crew.pause(true);
+    }
+  }catch(e){}
+  crewing=false;friends();bar();return ok;
+}
+function saveGroup(){if(!visible())return;const s=JSON.stringify(group);if(s!==groupAs){groupAs=s;store.set('group',group)}}
+function dropGroup(a,b){group=null;groupAs='null';store.set('group',null);if(crewOn())crew.close();notice={a,b,t:Date.now()};startText()}
+/* back in front. Another tab of the app may have changed the group meanwhile */
+function groupBack(){
+  ghostMem=store.get('ghost',ghostMem)===true;const now=store.get('group',null),s=JSON.stringify(now);
+  if(s!==groupAs){if(crewOn())crew.close();group=now;groupAs=s;startCrew()}else if(crewOn()){crew.pause(false);saveGroup()}
+  goLive();
+}
+function crewChange(e){
+  const now=Date.now();
+  if(e&&e.over){
+    const t={out:['You\'re not in '+e.name+' any more',e.boss+' took you off the list. Nobody there can see you.'],end:[e.name+' has ended',e.boss+' closed the group. Nobody there can see you.'],
+      old:['That group link doesn\'t work any more','Ask '+e.boss+' for the new one.']}[e.over];dropGroup(t[0],t[1]);
+  }else if(e&&e.left)notice={a:e.left+' left the group',b:'They can\'t see you any more.',t:now};
+  else if(e&&e.welcome){notice={a:'You\'re in '+e.welcome,b:'From now on just open the app.',t:now};goLive()}
+  if(e&&(e.asks||e.joined||e.welcome)&&cfg.beep==='on')beep([880,1175]);
+  if(e&&e.asks)popUp();
+  if(group)saveGroup();if(noGo)blockedText();
+  drawFriends();friends();bar();
+}
+function crewTick(me,way){
+  if(demo)return;if(group&&!crewOn()&&Date.now()-crewAt>10000)startCrew();   // no signal when the app opened
+  if(crewOn())crew.tick(me,way,noGo);
+}
+
+/* ---- a group link was opened ---- */
+/* pasted = typed in by hand, so say something. A tapped link of a group you're in just opens the app */
+function takeGroup(q,pasted){
+  const no=t=>{ginv=null;cleanAddress();if(t&&(pasted||q.bad)){openFriends();tell(t)}else startText();return true};
+  if(q.bad)return no('That group link is damaged or cut off. Ask for it again and copy the whole link.');
+  if(group&&group.id===q.id){
+    if(group.own)return no('That\'s your own group\'s link. Send it to a friend, they open it on their phone.');
+    if(group.state==='in')return no('You\'re already in '+group.name+'. Nothing to do.');
+    if(group.inv===q.inv)return no('You\'ve already asked. '+group.boss+' has to say yes in their app.');
+  }
+  invite=null;ginv=q;openFriends();startText();return true;
+}
+$('gmake').onclick=()=>{fview='make';tell('');friends()};
+$('gonce').onclick=()=>{fview='once';tell('');friends()};
+$('gno').onclick=()=>{const g=ginv;ginv=null;fview='home';tell('');if(g){cleanAddress();$('friends').hidden=true;startText();goLive()}friends();bar()};
+$('gcopyin').onclick=()=>copy(wayIn(),$('gcopyin'));
+$('ggo').onclick=async()=>{
+  if(gbusy)return;const name=cleanName($('gname').value),q=ginv;
+  if(demo){tell('You\'re on the demo drive. Tap End demo first.');return}
+  if(!name){tell('Type a name first, so the others know it\'s you.');return}
+  cfg.name=name;saveCfg();tell('');gbusy=true;$('ggo').textContent='One moment…';
+  if(!running&&!ghostOn())start();   // the phone asks for location because of this tap, not out of nowhere
+  let ok=!!await lib();
+  if(ok){
+    if(group&&crewOn())await crew.quit();if(crewOn())crew.close();
+    group=q?joinGroup(secp,name,q):newGroup(secp,name,$('gtitle').value||name+'\'s group');ginv=null;fview='home';if(q)cleanAddress();saveGroup();
+    try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    ok=await startCrew();
+  }
+  gbusy=false;if(!ok)tell('Couldn\'t connect. Check your connection and try again.');else if(q)$('friends').hidden=true;
+  friends();bar();if(noGo)blockedText();
+};
+
+/* ---- the panel ---- */
+const WAITS='Connected, waiting for their position';
+/* second tap within 5 seconds does it */
+function twice(b,label,again,f){let t=0;b.textContent=label;b.onclick=()=>{if(Date.now()-t<5000){t=0;b.textContent=label;f()}else{t=Date.now();b.textContent=again;setTimeout(()=>{if(t&&Date.now()-t>=5000){t=0;b.textContent=label}},5100)}}}
+async function quitGroup(){
+  const g=group,ok=crewOn()&&await crew.quit();
+  if(g.own&&!ok){tell('No connection, so the group couldn\'t be ended. Try again when you\'re online.');return}
+  dropGroup(g.own?'Group ended':g.state==='ask'?'You took it back':'You left '+g.name,'Nobody there can see you.'+(ok?'':' You were offline, so '+g.boss+' still has to take your name off the list.'));friends();bar();
+}
+function gjoinText(){   // the consent screen
+  const q=ginv;$('gtrow').hidden=!!q;if(!gbusy)$('ggo').textContent=q?'Agree and ask to join':'Agree and make the group';$('gno').textContent=q?'No thanks':'Back';
+  $('gwho').textContent=q?q.boss+' lets people in, also later on, up to 7 friends. They see you too. The list is always on this screen.':'Only people you say yes to, once each, up to 7. You can remove someone any time.';
+  $('gswap').textContent=(group?(group.own?'This ends your group '+group.name+' for everyone in it.':'You\'ll leave '+group.name+' for this.')+' The app keeps one group at a time.':'')+(ghostOn()?(group?' ':'')+'Ghost Mode is on, so they won\'t see you until you turn it off.':'');$('gswap').hidden=!$('gswap').textContent;
+  const web=PHONE==='iphone'&&!ICON;$('gtip').hidden=!web;$('gcopyin').hidden=!q||!web;
+  $('gtip').textContent=INAPP?'You\'re inside another app, which forgets this again. Tap Copy link, open Safari and paste it in.':
+    q?'Do you open the app from your Home Screen? Safari and that icon each keep their own group. So tap Copy link, open the icon, tap the two people at the top and paste it there.':
+    'Do you open the app from your Home Screen? Then make the group there. Safari and that icon each keep their own.';
+}
+function groupPanel(){
+  const g=group,own=g&&g.own,ask=g&&g.state==='ask',on=crewOn(),me=myPos(),now=Date.now(),w=on?crew.waiting:[];
+  $('gnone').hidden=!!g;$('gon').hidden=!g;if(!g)return;
+  const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t},all=ask?[]:[[g.id,g.boss],...g.list].filter(m=>!on||m[0]!==crew.pub).filter(m=>!own||m[0]!==g.id);
+  set('gstate',ask?'You asked to join. '+g.boss+' has to say yes once, in their app. You don\'t have to be online at the same time. Nobody can see you yet.':
+    w.length&&!all.length?'Say yes if it\'s really them. You do that once for each person.':
+    own&&!all.length?'Send this link once. After your friend taps Agree, you let them in. Then nobody needs a link again.':
+    ghostOn()?'Ghost Mode is on, so nobody here can see you.':'Everyone here sees where you are and your waypoint whenever you have this app open.');
+  const key=JSON.stringify([w.map(a=>[a.pub,a.name]),all.map(m=>{const p=on&&crew.peers.get(m[0]);return[...m,!!(p&&p.pos),p&&p.spot]}),own]);
+  if(key!==gkey){
+    gkey=key;$('glist').replaceChildren(...w.map(a=>{
+      const r=friendRow({name:a.name,spot:6},[['Let '+a.name+' in',async()=>{if(!await crew.admit(a))tell('There\'s room for 7 friends. Remove someone first.')},true],['No',()=>crew.refuse(a)]]),
+        dup=g.list.some(m=>m[1].toLowerCase()===a.name.toLowerCase());
+      r.x.textContent='Wants to join. Asked at '+oclock(a.t*1000)+'. '+(dup?'There\'s already a '+a.name+' in the group. If you say yes, this one takes that place, so check it\'s really them.':'Everyone in the group sees them live, and they see everyone.');return r;
+    }),...all.map((m,i)=>{
+      const p=on&&crew.peers.get(m[0]),r=friendRow(p||{name:m[1],spot:i},[...(p&&p.pos?[['Show on map',()=>showFriend(crew.peers.get(m[0]))]]:[])]);r.m=m[0];
+      if(own){const b=el('button','');b.type='button';twice(b,'Remove','Tap again to remove '+m[1],()=>{crew.expel(m[0]);tell(m[1]+' is out. Your old link doesn\'t work any more, so use the new one below for others.'+(crew.online?'':' You\'re offline, so it counts as soon as you\'re back online.'))});r.btns.append(b)}
+      return r;
+    }));
+  }
+  for(const r of $('glist').children)if(r.m){const p=on&&crew.peers.get(r.m),t=!on||!crew.online?'No connection':!p||!crew.sure?'Checking…':mateText(p,me,now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'').replace(WAITS,ghostOn()?'Has the app open. You don\'t see each other in Ghost Mode':WAITS);if(r.x.textContent!==t)r.x.textContent=t}
+  $('ginv').hidden=!own;$('grenew').hidden=!own;if(own)set('glink',groupLink().replace(/^https:\/\//,''));$('ginv').className=all.length||w.length?'':'first';
+  set('gnote',ask?'':own?'You let people in and you can remove them. If someone\'s phone forgets the group, they tap the same link again and you say yes once more.':g.boss+' made this group, lets people in and can remove them.');
+}
+twice($('grenew'),'Make a new link','Tap again: old link stops working',()=>{if(crewOn()){crew.renew();tell('That\'s your new link. The old one stops working. Everyone who\'s in stays in.')}});
+const quitText=()=>{const g=group;if(g&&$('gquit').dataset.k!==g.id+g.state){$('gquit').dataset.k=g.id+g.state;twice($('gquit'),g.own?'End the group':g.state==='ask'?'Take it back':'Leave the group',g.own?'Tap again to end it for everyone':g.state==='ask'?'Tap again to take it back':'Tap again to leave',quitGroup)}};
+$('gcopy').onclick=()=>group&&copy(groupLink(),$('gcopy'));$('gsend').hidden=!navigator.share;$('gcopy').className=navigator.share?'':'yes';
+$('gsend').onclick=()=>group&&navigator.share({text:'Join my group "'+group.name+'" on GPS Speedo. You only do this once: open this link, read what\'s shared, then tap Agree:\n'+groupLink()}).catch(()=>{});
+
+/* ---- its part of the bar ---- */
+/* see = who gets my position right now */
+function groupBar(now){
+  if(!inGroup()||demo)return null;const on=crewOn(),r=(a,b,see=[])=>({a,b,see});
+  if(!on||!crew.online){const soon=now-crewAt<8000;return r(soon?'Group: connecting…':'Group: no connection',soon?'Nobody can see you yet.':'Nothing is being sent. Trying again…')}
+  if(!crew.sure)return r('Group: checking who\'s in it…','Nobody can see you yet.');
+  if(crew.stuck)return r('Group: not getting through',crew.clock?'Check that your phone\'s date and time are right.':'Your connection isn\'t answering. Trying again…');
+  const l=crew.here,see=l.filter(p=>p.got);
+  if(!crew.list.length)return r('Group: nobody has joined yet',group.own?'Tap here to send your link. You only do that once.':'');
+  if(!l.length)return r('Group: nobody else has the app open',mineOff()||'You see each other as soon as they open it.');
+  if(!see.length)return r('Group: connected to '+names(l),missing(l,now)||each(l,now));
+  return r('Group: '+names(see)+' can see you',each(l,now),see);
+}
 
 
 /* ---------- GPS ---------- */
@@ -1653,19 +2065,20 @@ function gpsTick(){
 }
 function fail(m){stop();$('start').hidden=false;$('hint').textContent=m;$('hint').className='err'}
 function stop(){running=false;if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}clearInterval(demo);demo=null;refresh()}
-async function awake(){try{if('wakeLock'in navigator&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch(e){}}
+async function awake(){try{if('wakeLock'in navigator&&!(lock&&lock.released===false)&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function begin(){
   running=true;lastFix=fixAt=0;asks=0;clockGap=null;noGo=false;begunAt=Date.now();$('start').hidden=true;$('start').className='start';$('hint').className='';$('help').hidden=true;
   try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
   awake();ensureMap();refresh();
 }
-$('go').onclick=()=>{if(stuckOn())location.reload();else if(invite&&!opening)openFriends();else{const back=was&&!sharing();start();if(back)turnOn()}};
+$('go').onclick=()=>{if(stuckOn())location.reload();else if((invite||ginv)&&!opening)openFriends();else{const back=was&&!sharing();start();if(back)turnOn()}};
 function start(){
   if(!window.isSecureContext||!navigator.geolocation)return fail('GPS only works from the app\'s https link. Open it from the link, not from a saved file.');
   const m=store.get('way',null);if(m&&Date.now()-m.t<216e5)nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area});
   begin();gpsOn();
 }
 $('demo').onclick=()=>{
+  if(crewOn())crew.close();   // the demo car isn't you
   trip=new Trip();begin();
   const pts=DEMO.map(p=>({lat:p[0],lon:p[1]})),cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+metres(pts[i-1],pts[i]));
   const at=s=>{let i=1;while(i<cum.length-1&&cum[i]<s)i++;const k=(s-cum[i-1])/(cum[i]-cum[i-1]),a=pts[i-1],b=pts[i];
@@ -1684,10 +2097,13 @@ $('demo').onclick=()=>{
 };
 $('enddemo').onclick=()=>{if(sharing())share.stop('you').then(()=>location.reload());else location.reload()};
 document.addEventListener('visibilitychange',()=>{
-  if(sharing())share.pause(document.visibilityState!=='visible');
+  if(sharing())share.pause(!visible());
+  if(visible())groupBack();else if(crewOn())crew.pause(true);
   if(document.visibilityState==='visible'&&running){awake();if(audio)audio.resume();if(!demo)gpsOn()}
   else keep();
 });
+/* started by itself: sound and staying awake need a tap first on some phones */
+document.addEventListener('pointerdown',()=>{if(!running)return;if(audio&&audio.state!=='running')audio.resume();awake()});
 const keep=()=>{if(running&&!demo)store.set('trip',trip.save())};
 setInterval(keep,5000);window.addEventListener('pagehide',keep);
 
@@ -1718,7 +2134,7 @@ let seen=0;
   if(cfg.view!=='speed'){cam(late);glide(late)}
 })(0);
 setInterval(()=>{gpsTick();ensureMap();navTick();camTick();trafTick();mapNote();refresh();shareTick()},1000);
-loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();takeInvite(location.hash);startText();bar();
+loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();takeInvite(location.hash);startText();if(group)startCrew();goLive();bar();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
