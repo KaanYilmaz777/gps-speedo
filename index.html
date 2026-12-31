@@ -546,8 +546,8 @@ class Nav{
 /* ---------- route servers ---------- */
 /* Valhalla knows about tolls and can steer clear of them. OSRM doesn't, so it is only the backup and its routes are never called toll-free */
 function tollUrl(a,b,pick){
-  const at=p=>({lat:+p.lat.toFixed(5),lon:+p.lon.toFixed(5)}),q={locations:[at(a),at(b)],costing:'auto',directions_type:'none',units:'kilometers'};
-  if(pick==='off')q.costing_options={auto:{use_tolls:0}};
+  const at=p=>({lat:+p.lat.toFixed(5),lon:+p.lon.toFixed(5)}),q={locations:[at(a),at(b)],costing:'auto',directions_type:'none',units:'kilometers',costing_options:{auto:{use_distance:.3}}};   // .3: without it, it takes 5 to 10 km detours that save no time
+  if(pick==='off')q.costing_options.auto.use_tolls=0;
   return 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(q));
 }
 function tollAnswer(j){
