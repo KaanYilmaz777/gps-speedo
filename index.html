@@ -632,7 +632,7 @@ const DEMO=[[-38.54214,143.9763],[-38.54221,143.97611],[-38.54205,143.976],[-38.
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('gs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('gs.'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},zoom:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',used:false},store.get('cfg',{}));
+const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',used:false},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',cfg);
 let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, lock=null, audio=null, over=false, lastBeep=0;
 const U=()=>UNITS[cfg.unit];
@@ -729,7 +729,7 @@ function ensureMap(){
   map.on('move',overlays);
   map.on('dragstart',()=>setFollow(false));
   map.on('zoomstart',e=>{if(e.originalEvent)busyUntil=Date.now()+450});
-  map.on('zoomend',e=>{if(e.originalEvent&&full()){cfg.zoom=map.getZoom();saveCfg()}});
+  map.on('zoomend',e=>{if(e.originalEvent&&full()&&follow){cfg.near=map.getZoom();saveCfg()}});
   map.on('click',()=>{if(!full()&&!dropped)view('map')});
 }
 function gestures(){
@@ -746,23 +746,25 @@ function applyView(){
   gestures();overlays();
 }
 function setFollow(f){
-  if(f&&!follow&&map){camZ=map.getZoom();rot=map.getBearing();pit=map.getPitch();if(full())cfg.zoom=camZ}
+  if(f&&!follow&&map){camZ=map.getZoom();rot=map.getBearing();pit=map.getPitch()}
   follow=f;camKey='';$('recentre').hidden=f;gestDirty=true;gestures();
 }
 const north=()=>full()&&!cfg.headUp,tiltTo=()=>full()?(cfg.tilt?50:0):52;
-function cam(){
+/* n = how many normal frames went by, so a slow phone catches up just as fast */
+function cam(n){
+  const k=r=>1-(1-r)**n;
   if(!trip.last)return;
   const to=trip.last;
   if(!smooth||metres({lat:smooth[0],lon:smooth[1]},to)>400)smooth=[to.lat,to.lon];
   const a=to.lat-smooth[0],b=to.lon-smooth[1];
-  if(Math.abs(a)+Math.abs(b)>2e-7){smooth[0]+=a*.07;smooth[1]+=b*.07}
+  if(Math.abs(a)+Math.abs(b)>2e-7){smooth[0]+=a*k(.07);smooth[1]+=b*k(.07)}
   if(!map)return;
-  const hd=trip.heading;if(hd!=null)face=(face+turn(face,hd)*.12+360)%360;
+  const hd=trip.heading;if(hd!=null)face=(face+turn(face,hd)*k(.12)+360)%360;
   const now=Date.now(),busy=touches.size||now<busyUntil;
   if(follow&&busy)camZ=map.getZoom();
   else if(follow){
-    camZ+=((full()?cfg.zoom:Math.max(12,Math.min(18,miniZoom(trip.speed||0)+cfg.mini)))-camZ)*.12;
-    rot=(rot+turn(rot,north()?0:hd==null?0:hd)*.08+360)%360;pit+=(tiltTo()-pit)*.15;
+    camZ+=((full()?cfg.near:Math.max(12,Math.min(18,miniZoom(trip.speed||0)+cfg.mini)))-camZ)*k(.12);
+    rot=(rot+turn(rot,north()?0:hd==null?0:hd)*k(.08)+360)%360;pit+=(tiltTo()-pit)*k(.15);
   }
   const key=[smooth[0].toFixed(7),smooth[1].toFixed(7),face.toFixed(1),follow&&!busy?[camZ.toFixed(3),rot.toFixed(1),pit.toFixed(1),h]:'-'].join();
   if(key===camKey)return;camKey=key;
@@ -804,7 +806,7 @@ function drawRoute(){
 function fitRoute(){
   let a=180,b=90,c=-180,d=-90;for(const q of[...nav.line,[nav.wp.lon,nav.wp.lat]]){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}
   setFollow(false);map.setPadding({top:0,bottom:0,left:0,right:0});
-  map.fitBounds([[a,b],[c,d]],{padding:{top:Math.min(90,h*.2),bottom:Math.min(130,h*.32),left:Math.min(40,w*.1),right:Math.min(76,w*.2)},maxZoom:16,bearing:0,pitch:0,duration:500});
+  map.fitBounds([[a,b],[c,d]],{padding:{top:Math.min(90,h*.2),bottom:Math.min(175,h*.36),left:Math.min(40,w*.1),right:Math.min(76,w*.2)},maxZoom:16,bearing:0,pitch:0,duration:500});
 }
 function theme(){
   $('map').className='map '+cfg.theme;if(!ready)return;
@@ -966,8 +968,9 @@ $('rgo').onclick=()=>{
 
 function zoomBy(d){
   if(!full()){cfg.mini=Math.max(-3,Math.min(2,cfg.mini+d*.6));saveCfg();return}
-  cfg.zoom=Math.max(3,Math.min(18.5,(follow||!map?cfg.zoom:map.getZoom())+d));saveCfg();
-  if(!follow&&map)map.easeTo({zoom:cfg.zoom,duration:250});
+  // looking around or at a whole route never changes the zoom you drive with
+  const z=v=>Math.max(3,Math.min(18.5,v+d));
+  if(follow||!map){cfg.near=z(cfg.near);saveCfg()}else map.easeTo({zoom:z(map.getZoom()),duration:250});
 }
 const reface=()=>{saveCfg();marks();if(!follow&&map)map.easeTo({bearing:north()?0:trip.heading||0,pitch:tiltTo(),duration:350})};
 function marks(){$('tilt').textContent=cfg.tilt?'2D':'3D';$('tilt').setAttribute('aria-label',cfg.tilt?'Flat map':'Tilt the map');$('north').setAttribute('aria-label',cfg.headUp?'Keep north up':'Turn the map with you')}
@@ -1049,10 +1052,10 @@ $('reset').onclick=()=>{if(!armed)return arm(true);
 
 new ResizeObserver(()=>{const r=G.getBoundingClientRect();w=r.width;h=r.height;camKey='';overlays()}).observe(G);
 let seen=0;
-(function loop(t){requestAnimationFrame(loop);if(t-seen<30)return;seen=t;
+(function loop(t){requestAnimationFrame(loop);if(t-seen<30)return;const late=Math.min(60,Math.max(1,(t-seen)/33));seen=t;
   const fresh=running&&Date.now()-lastFix<6000;
   if(cfg.view!=='map')needle(fresh&&trip.speed?trip.speed*U().k:0);
-  if(cfg.view!=='speed')cam();
+  if(cfg.view!=='speed')cam(late);
 })(0);
 setInterval(()=>{ensureMap();navTick();camTick();trafTick();mapNote();refresh()},1000);
 loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();
