@@ -99,6 +99,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 #wayx{flex:none;width:44px;height:44px;font-size:26px;line-height:1;color:var(--dim)}
 .waytext{min-width:0;text-align:left}
 .way .waytext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.25;color:var(--dim)}
+.way .waytext #wayt{display:block;color:var(--ink);font-weight:600;margin-top:2px}.way .waytext #wayt[hidden]{display:none}
 #whereto{display:flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 13px;border-radius:24px;background:var(--panel);border:1px solid var(--line);font-size:17px;font-weight:600}
 #whereto svg{width:24px;height:24px}
 .startpin{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #22073a;pointer-events:none}
@@ -151,6 +152,9 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel2);border-radius:12px;padding:4px}
 .seg button{height:42px;border-radius:9px;font-weight:600;font-size:16px;color:var(--dim)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#14110e}
+[data-set=toll] button{height:52px;font-size:17px}
+[data-set=toll] button[aria-pressed=true]::before{content:"\2713\00a0"}
+#rform .seg{margin:0 0 10px}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .chips button{height:62px;border-radius:14px;background:var(--panel2);font:700 25px var(--dial)}
 .chips button[aria-pressed=true]{background:var(--ink);color:#14110e}
@@ -227,7 +231,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
         <button id="recentre" hidden>Back to me</button>
         <p class="tip" id="tip" hidden>Or hold your finger on the map to set a waypoint</p>
         <button id="whereto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Where to?</button>
-        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button></div>
+        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span><span id="wayt" hidden></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button></div>
       </div>
       <div class="credit"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     </div>
@@ -266,11 +270,12 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Units</p><div class="seg" data-set="unit"><button data-o="kmh">km/h</button><button data-o="mph">mph</button><button data-o="kn">knots</button></div></div>
   <div class="row"><p>Beeps (over the limit, camera ahead)</p><div class="seg" data-set="beep"><button data-o="on">On</button><button data-o="off">Off</button></div></div>
   <div class="row"><p>Camera warnings</p><div class="seg" data-set="cams"><button data-o="on">On</button><button data-o="off">Off</button></div></div>
+  <div class="row"><p>Routes</p><div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div></div>
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
   <button class="wide" id="reset">Reset trip</button>
   <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip stays on this phone.</p>
   <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.camerassavelives.vic.gov.au/camera-locations/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
-  <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed) and the waypoint go to a public route server to work out the way. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>, hosted by FOSSGIS. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
+  <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed) and the waypoint go to a public route server to work out the way, and again if you leave the route. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla</a>, hosted by FOSSGIS in Germany. If it doesn't answer, they go to <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> instead, which can't check for tolls. Which roads have tolls comes from OpenStreetMap, so watch the signs too. No tolls is passed on when you open Waze; otherwise Waze uses its own toll setting. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
 </section></div>
 
 <div class="sheet" id="route" hidden><section role="dialog" aria-label="Route">
@@ -278,8 +283,10 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <form id="rform" autocomplete="off">
     <label class="field"><span>From</span><input id="rfrom" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="My location"></label>
     <label class="field"><span>To</span><input id="rto" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"></label>
+    <div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div>
     <button class="wide" id="rfind" type="submit">Search</button>
   </form>
+  <p class="rmsg" id="rnow" role="status" hidden></p>
   <p class="rmsg" id="rmsg" role="status" hidden></p>
   <div id="rlist"></div>
   <button class="go rgo" id="rgo" hidden>Show route</button>
@@ -476,11 +483,14 @@ function shorten(L){
 }
 class Nav{
   constructor(){this.id=0;this.lastReq=-1e12;this.clear()}
-  clear(){this.id++;this.wp=null;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false;this.gap=0;this.from=null;this.moving=0}
+  clear(){this.id++;this.wp=this.goal=this.alt=null;this.toll=undefined;this.checks=0;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false;this.gap=0;this.from=null;this.moving=0}
   /* from: a typed starting place. Until you drive, the whole route from there is shown as a plan and your own position doesn't change it */
-  set(wp,from){this.clear();this.wp=wp;this.from=from||null;this.state='need'}
+  set(wp,from){this.clear();this.wp=this.goal=wp;this.from=from||null;this.state='need'}
   start(now){this.state='busy';this.lastReq=now;this.tries++;return ++this.id}
-  got(id,line,dur,loose){
+  /* work it out again, e.g. after switching tolls on or off */
+  redo(){if(this.wp){this.id++;this.line=this.at=null;this.offSince=0;this.toll=undefined;this.tries=this.checks=0;this.state='need'}}
+  /* toll: true or false when the server said so, null when it couldn't be checked, undefined when it isn't a question (demo) */
+  got(id,line,dur,loose,toll){
     if(id!==this.id||!line||line.length<2)return false;
     const long=l=>l.reduce((a,c,i)=>i?a+metres({lat:l[i-1][1],lon:l[i-1][0]},{lat:c[1],lon:c[0]}):0,0),was=long(line);
     if(this.wp.area)line=shorten(line);
@@ -488,7 +498,7 @@ class Nav{
     if(was)dur*=long(line)/was;
     this.line=line;this.cum=[0];
     for(let i=1;i<line.length;i++)this.cum.push(this.cum[i-1]+metres({lat:line[i-1][1],lon:line[i-1][0]},{lat:line[i][1],lon:line[i][0]}));
-    const z=line[line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.wp);
+    const z=line[line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.goal);this.wp=this.goal;this.toll=toll;if(toll!==null)this.checks=0;
     if(this.wp.area&&this.gap<=2500){this.wp=Object.assign({},this.wp,{lat:z[1],lon:z[0]});this.gap=0}   // a suburb's middle can be a paddock: put the pin on the road
     this.total=this.cum[line.length-1];this.dur=dur;this.loose=!!loose;this.at=null;this.state='ok';this.tries=0;this.offSince=0;return true;
   }
@@ -516,13 +526,15 @@ class Nav{
       min:this.line&&this.total?Math.max(1,Math.round(this.dur*(this.total-this.at.along)/this.total/60)):null,
       arrived:this.straight<=Math.max(30,Math.min(acc,60))||(!!this.line&&left<20)};
   }
-  /* is it time to ask the route server? once per waypoint, again only when off the line, 20 s apart or more */
+  /* is it time to ask the route server? once per waypoint, again only when off the line, 20 s apart or more.
+     'check' = the toll server didn't answer last time: try it again, up to 3 times, a minute apart */
   need(now){
     if(!this.wp||this.state==='busy')return false;
     const gap=now-this.lastReq;
     if(this.state==='need')return gap>=2000;
     if(this.state==='fail')return this.tries<4&&gap>=60000;
-    return !!this.offSince&&now-this.offSince>=5000&&gap>=20000*(1+this.tries);
+    if(this.offSince&&now-this.offSince>=5000&&gap>=20000*(1+this.tries))return true;
+    return this.toll===null&&!!this.line&&this.checks<3&&gap>=60000?'check':false;
   }
   rest(p){
     if(!this.wp)return[];
@@ -530,6 +542,33 @@ class Nav{
     if(this.line&&this.at)return[this.at.at,...this.line.slice(this.at.i)];
     return this.state==='fail'&&p?[[p.lon,p.lat],[this.wp.lon,this.wp.lat]]:[];
   }
+}
+/* ---------- route servers ---------- */
+/* Valhalla knows about tolls and can steer clear of them. OSRM doesn't, so it is only the backup and its routes are never called toll-free */
+function tollUrl(a,b,pick){
+  const at=p=>({lat:+p.lat.toFixed(5),lon:+p.lon.toFixed(5)}),q={locations:[at(a),at(b)],costing:'auto',directions_type:'none',units:'kilometers'};
+  if(pick==='off')q.costing_options={auto:{use_tolls:0}};
+  return 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(q));
+}
+function tollAnswer(j){
+  const t=j&&j.trip,s=t&&t.summary;if(!s||t.status!==0||typeof s.has_toll!=='boolean'||!t.legs||!t.legs.length)return null;
+  const line=t.legs.flatMap((l,i)=>unpackAt(l.shape,1e6).slice(i?1:0));
+  return line.length>1&&isFinite(s.time)&&isFinite(s.length)?{line,dur:s.time,len:s.length*1000,toll:s.has_toll,loose:false}:null;
+}
+const plainUrl=(a,b,far)=>`https://router.project-osrm.org/route/v1/driving/${a.lon.toFixed(5)},${a.lat.toFixed(5)};${b.lon.toFixed(5)},${b.lat.toFixed(5)}?overview=${far?'simplified':'full'}&geometries=geojson`;
+/* what the card says about tolls. pick = what you chose, toll = what the route has, cmp = {on, off}: both routes, when known */
+function tollText(pick,toll,cmp,unit){
+  if(toll===undefined)return {s:'',l:''};
+  if(toll===null)return {s:'tolls not checked',l:pick==='off'?'Couldn\'t check for tolls, so it may have some':'Couldn\'t check for tolls'};
+  const on=cmp&&cmp.on,off=cmp&&cmp.off,none='no toll-free way found',m=on&&off?Math.round((off.dur-on.dur)/60):0;
+  if(toll&&pick==='off')return {s:'still has tolls',l:'Still has tolls, '+none};
+  if(toll){
+    if(!off)return {s:'has tolls',l:'Has tolls'};
+    if(off.toll)return {s:'has tolls',l:'Has tolls, '+none};
+    const d=on?off.len-on.len:0;
+    return {s:'has tolls',l:'Has tolls. Toll-free: '+(m>=1?'+'+minText(m):'about the same time')+(d>=100?', +'+fmtDist(d,unit):d<=-100?', '+fmtDist(-d,unit)+' shorter':'')};
+  }
+  return {s:'no tolls',l:'No tolls'+(pick==='off'&&on&&on.toll&&m>=1?'. With tolls: '+minText(m)+' faster':'')};
 }
 /* ---------- place search: Photon by komoot, OpenStreetMap data ---------- */
 const VIC='140.9,-39.3,150.1,-33.9',AUS='112.5,-44,154,-10';
@@ -589,10 +628,11 @@ class Cams{
   }
 }
 /* ---------- streets where mobile cameras are approved ---------- */
-/* street shapes are packed in the usual encoded-polyline way, 5 decimals */
-function unpack(s){
+/* street and route shapes are packed in the usual encoded-polyline way, 5 decimals for streets, 6 for routes */
+const unpack=s=>unpackAt(s,1e5);
+function unpackAt(s,k){
   const o=[];let i=0,y=0,x=0;const n=()=>{let r=0,b=0,c;do{c=s.charCodeAt(i++)-63;r|=(c&31)<<b;b+=5}while(c>=32);return r&1?~(r>>1):r>>1};
-  while(i<s.length){y+=n();x+=n();o.push([x/1e5,y/1e5])}return o;
+  while(i<s.length){y+=n();x+=n();o.push([x/k,y/k])}return o;
 }
 /* ---------- live traffic ---------- */
 /* Address of our own small file of slow roads: {t: seconds, s: [[2 slow | 3 heavy | 4 closed, [[lon,lat],...]], ...]}.
@@ -604,8 +644,8 @@ function trafficShapes(j,now){
   if(!j||!Array.isArray(j.s)||!(now/1000-j.t<1500))return null;
   return {type:'FeatureCollection',features:j.s.filter(s=>s[0]>=2&&s[0]<=4&&Array.isArray(s[1])&&s[1].length>1).map(s=>({type:'Feature',properties:{l:s[0]},geometry:{type:'LineString',coordinates:s[1]}}))};
 }
-/* documented at developers.google.com/waze/deeplinks */
-const wazeUrl=w=>`https://waze.com/ul?ll=${w.lat.toFixed(6)},${w.lon.toFixed(6)}&navigate=yes`;
+/* documented at developers.google.com/waze/deeplinks. With Tolls OK, Waze goes by its own toll setting */
+const wazeUrl=(w,pick)=>`https://waze.com/ul?ll=${w.lat.toFixed(6)},${w.lon.toFixed(6)}&navigate=yes`+(pick==='off'?'&avoid_tolls=true':'');
 function fmtDist(m,unit){
   const u=UNITS[unit];
   if(unit==='mph'){const ft=m*3.28084;if(ft<1000)return Math.max(0,Math.round(ft/50)*50)+' ft'}
@@ -632,7 +672,7 @@ const DEMO=[[-38.54214,143.9763],[-38.54221,143.97611],[-38.54205,143.976],[-38.
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('gs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('gs.'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',used:false},store.get('cfg',{}));
+const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',toll:'on',used:false},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',cfg);
 let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, lock=null, audio=null, over=false, lastBeep=0;
 const U=()=>UNITS[cfg.unit];
@@ -806,7 +846,7 @@ function drawRoute(){
 function fitRoute(){
   let a=180,b=90,c=-180,d=-90;for(const q of[...nav.line,[nav.wp.lon,nav.wp.lat]]){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}
   setFollow(false);map.setPadding({top:0,bottom:0,left:0,right:0});
-  map.fitBounds([[a,b],[c,d]],{padding:{top:Math.min(90,h*.2),bottom:Math.min(175,h*.36),left:Math.min(40,w*.1),right:Math.min(76,w*.2)},maxZoom:16,bearing:0,pitch:0,duration:500});
+  map.fitBounds([[a,b],[c,d]],{padding:{top:Math.min(90,h*.2),bottom:Math.min(200,h*.38),left:Math.min(40,w*.1),right:Math.min(76,w*.2)},maxZoom:16,bearing:0,pitch:0,duration:500});
 }
 function theme(){
   $('map').className='map '+cfg.theme;if(!ready)return;
@@ -880,27 +920,61 @@ function drop(x,y){
   if(navigator.vibrate)navigator.vibrate(30);
   setWay({lat:q.lat,lon:q.lng});
 }
-async function askRoute(){
-  const a=nav.from||trip.last,b=nav.wp,id=nav.start(Date.now()),far=metres(a,b)>150000,stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),15000);
-  try{
-    const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon.toFixed(5)},${a.lat.toFixed(5)};${b.lon.toFixed(5)},${b.lat.toFixed(5)}?overview=${far?'simplified':'full'}&geometries=geojson`,{signal:stopper.signal});
-    const j=await r.json();if(j.code!=='Ok')throw new Error(j.code);
-    if(!nav.got(id,j.routes[0].geometry.coordinates,j.routes[0].duration,far))nav.fail(id);
-  }catch(e){nav.fail(id)}
-  clearTimeout(late);navTick();drawRoute();
+/* the server allows one request a second and asks apps to say who they are */
+let askAt=0;
+async function getJson(u,o){
+  const stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),12000);
+  try{return await(await fetch(u,Object.assign({signal:stopper.signal},o))).json()}catch(e){return null}finally{clearTimeout(late)}
+}
+async function tollRoute(a,b,pick){
+  const wait=askAt+1200-Date.now();askAt=Date.now()+Math.max(0,wait);
+  if(wait>0)await new Promise(r=>setTimeout(r,wait));
+  return tollAnswer(await getJson(tollUrl(a,b,pick),{headers:{'X-Client-Id':location.host+location.pathname}}));
+}
+async function plainRoute(a,b){
+  const far=metres(a,b)>150000,j=await getJson(plainUrl(a,b,far)),r=j&&j.code==='Ok'&&j.routes&&j.routes[0];
+  return r?{line:r.geometry.coordinates,dur:r.duration,loose:far,toll:null}:null;
+}
+async function askRoute(check){
+  const a=nav.from||trip.last,b=nav.goal,pick=cfg.toll,fresh=!nav.line,id=nav.start(Date.now());if(check)nav.checks++;
+  let r=await tollRoute(a,b,pick);if(id!==nav.id)return;
+  if(!r&&!check)r=await plainRoute(a,b);
+  if(!r||!nav.got(id,r.line,r.dur,r.loose,r.toll))nav.fail(id);
+  if(id===nav.id){if(!r||!fresh)nav.alt=null;else compare(a,b,pick,r)}
+  navTick();drawRoute();
+}
+/* once per waypoint, never while re-routing: ask for the other kind too, to show the difference and to switch over without waiting */
+async function compare(a,b,pick,r){
+  if(r.toll===null){nav.alt=null;return}
+  const alt=nav.alt={at:a,[pick]:r},other=pick==='on'?'off':'on';
+  if(pick==='on'&&!r.toll){alt.off=r;return}   // the quickest way is already toll-free
+  const o=await tollRoute(a,b,other);
+  if(o&&nav.alt===alt){alt[other]=o;navTick()}
+}
+/* the Tolls OK / No tolls switch */
+function tolls(){
+  if(!nav.wp||demoRoute)return;
+  const r=nav.alt&&nav.alt[cfg.toll];if(full()&&!follow)fitNext=true;
+  if(r&&(nav.from||trip.last&&metres(trip.last,nav.alt.at)<150)){const t=nav.lastReq;nav.got(nav.start(Date.now()),r.line,r.dur,r.loose,r.toll);nav.lastReq=t}
+  else{nav.alt=null;nav.redo()}
+  navTick();drawRoute();
 }
 function navTick(){
   const now=Date.now(),p=trip.last,was=nav.from,r=nav.wp&&(p||was)?nav.track(p,p&&p.acc,now,trip.speed,!!demo):null;
   if(was&&!nav.from){fitNext=false;setFollow(true)}
   if(r&&r.arrived&&!demoRoute){nav.clear();if(!demo)store.set('way',null);arrivedAt=now;arrivedGap=r.gap;drawRoute()}
-  else if(r&&running&&nav.need(now))askRoute();
+  else if(r&&running){const n=nav.need(now);if(n)askRoute(n==='check')}
   const there=now-arrivedAt<6000;
   $('way').hidden=!nav.wp&&!there;$('wayx').hidden=!nav.wp;
   $('wayd').textContent=there&&!nav.wp?(arrivedGap?'Nearest road':'You\'re there'):r?fmtDist(r.left,cfg.unit):'Waypoint set';
-  const to=nav.wp&&nav.wp.name?(nav.from?nav.from.name+' to ':'')+nav.wp.name+', ':'';
-  $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':r.mode==='route'?r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':to+'about '+minText(r.min):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
+  const routed=nav.wp&&r&&r.mode==='route',near=nav.from||nav.at&&nav.at.along<1000,toll=routed?tollText(cfg.toll,nav.toll,near?nav.alt:null,cfg.unit):{s:'',l:''};
+  const to=full()&&nav.wp&&nav.wp.name?(nav.from?nav.from.name+' to ':'')+nav.wp.name+', ':'';
+  $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':r.mode==='route'?r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':to+'about '+minText(r.min)+(toll.s&&!full()?', '+toll.s:''):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
+  $('wayt').textContent=toll.l;$('wayt').hidden=!toll.l||!full();
+  const showNow=!$('route').hidden&&nav.wp&&!demoRoute&&!found.to&&!found.from;$('rnow').hidden=!showNow;
+  if(showNow)$('rnow').textContent=routed?'Your route now: '+fmtDist(r.left,cfg.unit)+', about '+minText(r.min)+'. '+(toll.l?toll.l+'.':''):r&&r.mode==='straight'?'No route found.':'Finding a route…';
   $('whereto').hidden=!running||!!nav.wp||there;
-  const wz=nav.wp&&!demoRoute;$('waze').hidden=!wz;if(wz)$('waze').href=wazeUrl(nav.wp);
+  const wz=nav.wp&&!demoRoute;$('waze').hidden=!wz;if(wz)$('waze').href=wazeUrl(nav.wp,cfg.toll);
   $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);
 }
 G.addEventListener('pointerdown',e=>{
@@ -925,6 +999,7 @@ async function search(q){
 }
 function say(t){$('rmsg').textContent=t;$('rmsg').hidden=!t}
 function listPlaces(){
+  $('rnow').hidden=true;
   const both=!!found.from&&!!found.to,box=$('rlist');box.replaceChildren();
   for(const f of['from','to']){
     if(!found[f])continue;
@@ -941,7 +1016,7 @@ function openRoute(){
   $('rfrom').value=nav.from?nav.from.name:'';$('rto').value=nav.wp&&nav.wp.name||'';forget('from');forget('to');
   $('rfrom').setAttribute('placeholder',demo?'Demo car\'s spot':'My location');
   $('rtip').textContent=!demo&&trip.speed>3?'You\'re moving, so leave the typing to a passenger.':'Set this before you drive off.';
-  $('route').hidden=false;
+  segs();$('route').hidden=false;navTick();
 }
 $('whereto').onclick=$('waytext').onclick=openRoute;
 $('rfrom').oninput=()=>forget('from');$('rto').oninput=()=>forget('to');
@@ -1036,7 +1111,7 @@ function view(v){cfg.view=v;saveCfg();$('app').dataset.view=v;document.querySele
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};
 function segs(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',cfg[s.dataset.set]===b.dataset.o)))}
 document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  cfg[s.dataset.set]=b.dataset.o;saveCfg();segs();theme();applyView();drawFace();navTick();refresh()});
+  const k=s.dataset.set,was=cfg[k];cfg[k]=b.dataset.o;saveCfg();segs();theme();applyView();drawFace();if(k==='toll'&&was!==cfg[k])tolls();else navTick();refresh()});
 function chips(){
   $('chips').innerHTML=['Off',...U().lim].map(l=>`<button data-l="${l}" aria-pressed="${(cfg.limit[cfg.unit]||'Off')==l}">${l}</button>`).join('');
 }
