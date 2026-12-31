@@ -206,6 +206,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .fbox{background:var(--panel2);border-radius:14px;padding:12px 14px;margin:0 0 16px}.fbox p{margin:0 0 10px;font-size:15px;line-height:1.4}
 .fbtns{display:flex;flex-wrap:wrap;gap:8px}
 .fbtns button{flex:1 1 auto;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--dim);font-weight:600;font-size:16px}
+.first #fsend,.first #fcopy.yes{min-height:56px;font-size:18px;flex:1 1 100%;background:var(--amber);border-color:var(--amber);color:#1b1006}
+.friend .yes{background:var(--amber)!important;border-color:var(--amber)!important}
 .fbtns .yes{background:var(--ink);color:#14110e;border-color:var(--ink)}
 .friend{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
 .fbadge{width:44px;height:44px}.ft b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis}.fst{font-size:15px;line-height:1.35;color:var(--dim)}
@@ -216,7 +218,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .copybox{font:500 16px var(--text);width:100%;height:48px;margin-top:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .start.helping{align-content:start;overflow:auto;padding-top:calc(24px + var(--st))}.start.helping>svg{display:none}.start.helping h1{font-size:30px}
 .help{text-align:left;max-width:460px}.help h2{font-size:18px;margin:4px 0 6px}.help ol{margin:0 0 12px;padding-left:1.35em;font-size:16px;line-height:1.45}.help li{margin:0 0 7px}
-#hcopy,#hcopy2{width:min(300px,100%);flex:none}.start .hlast{font-size:15px}
+#hcopy,#hcopy2,#gono{width:min(300px,100%);flex:none}.start .hlast{font-size:15px}
 #enddemo{white-space:nowrap;padding:12px 2px}
 #fform .field{grid-template-columns:3.8em minmax(0,1fr)}#fform .paste .field{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}#fpastego{height:54px;padding:0 20px;border-radius:12px;background:var(--panel2);font-weight:600}
 .start{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;align-content:center;justify-items:center;text-align:center;padding:30px 26px calc(30px + var(--sb));gap:14px}
@@ -303,7 +305,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       <li>Open <b>Settings</b> &gt; <b>Privacy &amp; Security</b> &gt; <b>Location Services</b>. Turn it on. In the list below it, tap <b id="hwho">Safari Websites</b> and pick <b>While Using the App</b>, with <b>Precise Location</b> on.</li>
       <li id="hsaf">Open <b>Settings</b> &gt; <b>Apps</b> &gt; <b>Safari</b> &gt; <b>Location</b> and pick <b>Allow</b>.</li>
       <li id="hmenu">Back in Safari, tap the page menu icon left of the web address, then <b>Website Settings</b> &gt; <b>Location</b> &gt; <b>Allow</b>. It may be behind the <b>•••</b> in that menu.</li>
-      <li>Tap <b>Reload the page</b> here, then <b>Start</b>.</li>
+      <li>Tap <b>Reload the page</b> here, then the big button.</li>
     </ol></div>
     <div id="handroid"><h2>On an Android phone, in this order</h2><ol>
       <li>Open the phone's <b>Settings</b> &gt; <b>Location</b>. Turn on <b>Use location</b>, then under <b>App location permissions</b> allow <b>Chrome</b>.</li>
@@ -313,6 +315,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   </div>
   <button class="wide" id="hcopy" hidden>Copy link</button>
   <button class="go" id="go">Start</button>
+  <button class="wide" id="gono" hidden>Start without sharing</button>
   <p class="hlast" id="hlast" hidden>Opened this from a chat? You can also copy the link and paste it into <span id="hbrow">Safari</span> itself.</p>
   <button class="wide" id="hcopy2" hidden>Copy link</button>
   <button class="demo" id="demo">Try a demo drive</button>
@@ -356,14 +359,14 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 <div class="sheet" id="friends" hidden><section role="dialog" aria-label="Share with friends">
   <h2><span id="ftitle">Share with friends</span> <button data-close>Close</button></h2>
   <p class="rmsg" id="fmsg" role="status" hidden></p>
-  <p class="lead" id="fwait" hidden></p>
   <div id="fform">
     <div class="fbox" id="fwas" hidden><p id="fwast"></p><div class="fbtns"><button class="yes" id="fwason">Turn on</button><button id="fwasoff">End it</button></div></div>
     <p class="lead" id="flead"></p>
     <label class="field"><span>Name</span><input id="fname" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="16" placeholder="What your friend sees"></label>
     <div class="row"><p>Stop by itself after</p><div class="seg" data-set="hours"><button type="button" data-o="1">1 hour</button><button type="button" data-o="3">3 hours</button><button type="button" data-o="8">8 hours</button></div></div>
     <dl class="terms">
-      <dt>They see</dt><dd>Where you are live, which way you're heading, your waypoint and its name, and the name you typed.</dd>
+      <dt>They see</dt><dd>Where you are live, which way you're heading, your waypoint and its name, and the name you typed. If your phone only knows roughly where you are, they see that it's rough.</dd>
+      <dt>Both ways</dt><dd>You only see each other when both phones have location on. If one hasn't, the other is told.</dd>
       <dt>Not sent</dt><dd>Your speed, your trip and where you've been.</dd>
       <dt>Who</dt><dd><span id="fwho"></span> Others with the link can see the name you typed, nothing more.</dd>
       <dt>It stops</dt><dd>At the time you picked, when you tap Stop, or when you close the app. <span id="fends"></span></dd>
@@ -373,11 +376,13 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
     <p class="note tight" id="fdemo" hidden>You're on the demo drive, so friends see the demo car, marked as demo.</p>
     <button class="go" id="fgo">Agree and make a link</button>
     <button class="wide" id="fno" hidden>No thanks</button>
-    <div class="paste" id="pastebox"><p>Got an invite? Paste the link or the whole message.</p><div class="field"><input id="fpaste" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Invite link" placeholder="Paste it here"><button id="fpastego">Open</button></div></div>
+    <div class="paste" id="pastebox"><p>Did your friend already make a link? Don't make another one. Tap theirs, or paste it here.</p><div class="field"><input id="fpaste" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Invite link" placeholder="Paste it here"><button id="fpastego">Open</button></div></div>
   </div>
   <div id="fon" hidden>
     <div id="flist"></div>
-    <p class="lead" id="fnone">Nobody has joined yet. Send the link to your friend. They can't see you until you say yes.</p>
+    <p class="note tight" id="fown" hidden></p>
+    <p class="lead" id="fnone"><b>Your friend has to open this link.</b> The normal app link won't connect you. Send it, come back here and keep the app open. When they join, tap <b>Share with</b> and their name.</p>
+    <p class="note" id="fmore" hidden>To add someone else, send them this link:</p>
     <div id="finv"><p class="linkbox" id="flink"></p><div class="fbtns"><button class="yes" id="fsend">Send link</button><button id="fcopy">Copy link</button></div></div>
     <button class="wide" id="fstop">Stop sharing</button>
     <p class="note" id="funtil"></p>
@@ -763,7 +768,7 @@ function trailLines(t){
    The invite link holds a random secret and the inviter's key. It only lets you ask: a position is encrypted for one person at a time,
    and only after both of you said yes to each other. */
 const RELAYS=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://nostr.bitcoiner.social'],SKIND=26178,FRIENDS=7;
-const LIVE=45000;
+const LIVE=45000,ROUGH=150,VER=15;   // ROUGH: from this many metres off, a spot is only 'roughly here'
 const bytes=s=>new TextEncoder().encode(s),hexOf=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join(''),unhex=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
 const random=n=>crypto.getRandomValues(new Uint8Array(n));
 const to36=h=>BigInt('0x1'+h).toString(36);   // the 1 in front keeps leading zeros
@@ -782,7 +787,7 @@ function readInvite(text){
 class Share{
   /* o: secp (signing library), socket (WebSocket class), now(), change() */
   constructor(o){this.o=o;this.reset()}
-  reset(){this.on=false;this.name='';this.until=0;this.exp=0;this.host=false;this.peers=new Map();this.links=[];this.seen=new Set();this.sent=null;this.helloAt=0;this.seq=0;this.away=false;this.sk=this.secret=null;this.pub='';this.run=null;this.unsure=0}
+  reset(){this.on=false;this.name='';this.until=0;this.exp=0;this.host=false;this.peers=new Map();this.links=[];this.seen=new Set();this.sent=null;this.helloAt=0;this.seq=0;this.away=false;this.sk=this.secret=null;this.pub='';this.run=null;this.unsure=0;this.clock=false;this.loc=1;this.catchUp=false;this.tickAt=0;this.from=null}
   get list(){return[...this.peers.values()]}
   /* friends who both said yes */
   get linked(){return this.list.filter(p=>p.mine==='yes'&&p.theirs)}
@@ -795,17 +800,18 @@ class Share{
     this.reset();const s=this.o.secp,run=this.run={};
     this.sk=saved?unhex(saved.sk):s.schnorr.keygen().secretKey;this.pub=hexOf(s.schnorr.getPublicKey(this.sk));
     this.secret=saved?unhex(saved.secret):invite?invite.secret:random(16);
+    this.from=saved?saved.from||null:invite?{pub:invite.pub,name:invite.name}:null;
     this.exp=saved?saved.exp:invite?invite.exp:Math.round(until/60000)*60000;this.host=saved?saved.host:!invite;
     this.until=Math.min(until,this.exp);this.name=cleanName(name)||'Friend';this.on=true;
     this.base=await crypto.subtle.importKey('raw',this.secret,'HKDF',false,['deriveKey','deriveBits']);
     this.roomKey=await this.derive(this.base,'room');this.room=await this.topic('room');this.inbox=await this.topic(this.pub);
     for(const p of saved?saved.peers:invite?[{pub:invite.pub,name:invite.name}]:[])await this.meet(p.pub,p.name,'yes');
     if(this.run!==run)return;
-    for(const url of this.o.relays||RELAYS)this.dial({url,ws:null,wait:0,at:0});
+    for(const url of this.o.relays||RELAYS)this.dial({url,ws:null,old:null,wait:0,at:0,ask:0,mute:0});
     this.o.change();
   }
   /* what it takes to turn it back on after the app was closed. Stays on this phone */
-  save(){return{sk:hexOf(this.sk),secret:hexOf(this.secret),exp:this.exp,until:this.until,host:this.host,name:this.name,peers:this.list.filter(p=>p.mine==='yes').map(p=>({pub:p.pub,name:p.name}))}}
+  save(){return{sk:hexOf(this.sk),secret:hexOf(this.secret),exp:this.exp,until:this.until,host:this.host,name:this.name,from:this.from,peers:this.list.filter(p=>p.mine==='yes').map(p=>({pub:p.pub,name:p.name}))}}
   code(){return inviteCode({secret:this.secret,pub:this.pub,exp:this.exp,name:this.name})}
   /* the end time is part of every key, so a link with a changed end time opens nothing */
   how(info){return{name:'HKDF',hash:'SHA-256',salt:bytes('gps-speedo '+this.exp/60000),info:bytes(info)}}
@@ -813,7 +819,7 @@ class Share{
   async topic(info){return hexOf(new Uint8Array(await crypto.subtle.deriveBits(this.how('topic '+info),this.base,256)))}
   async meet(pub,name,mine){
     const both=this.o.secp.getSharedSecret(this.sk,unhex('02'+pub)).slice(1,33),k=await crypto.subtle.importKey('raw',new Uint8Array([...both,...this.secret]),'HKDF',false,['deriveKey']);
-    const p={pub,name:cleanName(name)||'Friend',mine,theirs:false,key:await this.derive(k,'pair'),inbox:await this.topic(pub),pos:null,way:null,seenAt:0,heard:this.o.now(),seq:0,lag:null,away:false,refused:false,okAt:0,spot:0};
+    const p={pub,name:cleanName(name)||'Friend',mine,theirs:false,key:await this.derive(k,'pair'),inbox:await this.topic(pub),pos:null,way:null,seenAt:0,heard:this.o.now(),hi:0,loc:null,v:0,acc:0,told:null,seq:0,lag:null,away:false,refused:false,okAt:0,spot:0};
     const used=this.list.map(q=>q.spot);while(used.includes(p.spot))p.spot++;
     if(this.on&&!this.peers.has(pub))this.peers.set(pub,p);return this.peers.get(pub);
   }
@@ -832,30 +838,36 @@ class Share{
     if(!this.sk)return;const sk=this.sk,t=Math.floor(this.o.now()/1000),e={pubkey:this.pub,created_at:t,kind:SKIND,tags:[['x',topic],['expiration',String(t+120)]],content},id=await this.eventId(e);
     e.id=hexOf(id);e.sig=hexOf(await this.o.secp.schnorr.signAsync(id,sk));
     if(this.online)this.unsure=this.unsure||this.o.now();
-    const m=JSON.stringify(['EVENT',e]);for(const l of this.links)if(l.ws&&l.ws.readyState===1)try{l.ws.send(m)}catch(x){}
+    const m=JSON.stringify(['EVENT',e]);for(const l of this.links)if(l.ws&&l.ws.readyState===1)try{l.ws.send(m);l.ask=l.ask||this.o.now()}catch(x){}
   }
   async hello(){this.helloAt=this.o.now();await this.post(this.room,await this.seal(this.roomKey,{k:'hi',n:this.name},'room'))}
   async tell(p,o){this.seq=Math.max(this.seq+1,this.o.now());await this.post(p.inbox,await this.seal(p.key,Object.assign({s:this.seq},o),p.pub))}
+  /* a phone that was asleep or changed network can hold a line that says it's open and is dead. The old one stays until the new one works, so nothing gets lost */
+  fresh(l){
+    const w=l.ws,shut=x=>{try{x&&x.close()}catch(e){}};l.ws=null;if(w&&w.readyState===1){shut(l.old);l.old=w}else shut(w);l.again=true;this.dial(l);
+  }
+  redial(){const now=this.o.now();for(const l of this.links)if(!(l.ws&&l.ws.readyState===0&&now-l.at<4000)){l.wait=0;l.mute=0;this.fresh(l)}}
   dial(l){
-    if(!this.links.includes(l))this.links.push(l);l.at=this.o.now();let w;
+    if(!this.links.includes(l))this.links.push(l);l.at=this.o.now();l.ask=0;let w;
     try{w=l.ws=new this.o.socket(l.url)}catch(e){l.ws=null;return}
-    w.onopen=()=>{if(l.ws!==w||!this.on)return;l.wait=0;w.send(JSON.stringify(['REQ','s',{kinds:[SKIND],'#x':[this.room,this.inbox],limit:0}]));this.helloAt=0;this.o.change()};
-    w.onmessage=m=>{if(l.ws===w&&this.on)this.hear(m.data)};
+    w.onopen=()=>{if(l.ws!==w||!this.on)return;l.wait=0;l.ask=this.o.now();const old=l.old;l.old=null;if(old)try{old.close()}catch(e){}if(l.again){l.again=false;this.catchUp=true}w.send(JSON.stringify(['REQ','s',{kinds:[SKIND],'#x':[this.room,this.inbox],limit:0}]));this.helloAt=0;this.o.change()};
+    w.onmessage=m=>{if(l.ws===w){l.ask=0;l.mute=0}else if(l.old!==w)return;if(this.on)this.hear(m.data)};
     w.onclose=()=>{if(l.ws!==w)return;l.ws=null;l.at=this.o.now();l.wait=Math.min(60000,(l.wait||1000)*2);this.o.change()};
     w.onerror=()=>{};
   }
   async hear(data){
     let j;try{j=JSON.parse(data)}catch(e){return}
-    if(j[0]==='OK'){if(j[2]===true)this.unsure=0;return}
+    if(j[0]==='OK'){if(j[2]===true){this.unsure=0;this.clock=false}else if(/creat|future|past|expir|clock|time|old|late/i.test(j[3]||''))this.clock=true;return}
     const e=j[0]==='EVENT'&&j[2];if(!e||e.kind!==SKIND||!/^[0-9a-f]{64}$/.test(e.pubkey)||e.pubkey===this.pub||this.seen.has(e.id)||typeof e.content!=='string'||e.content.length>4000||!Array.isArray(e.tags))return;
     this.seen.add(e.id);if(this.seen.size>600)this.seen=new Set([...this.seen].slice(300));
     const to=(e.tags.find(t=>t[0]==='x')||[])[1];
     if(to===this.room){
       const m=await this.unseal(this.roomKey,e.content,e.pubkey,'room');if(!m||m.k!=='hi'||!this.on)return;
       const id=await this.eventId(e);let real=false;try{real=await this.o.secp.schnorr.verifyAsync(unhex(e.sig),id,unhex(e.pubkey))}catch(x){}
-      if(!real||!this.on)return;let p=this.peers.get(e.pubkey);if(p)p.heard=this.o.now();
-      if(!p){if(this.peers.size>=FRIENDS)return;p=await this.meet(e.pubkey,m.n,'ask');if(this.o.now()-this.helloAt>4000)this.hello();this.o.change()}
-      else if(p.mine==='yes'&&!p.theirs)this.agree(p);
+      if(!real||!this.on)return;let p=this.peers.get(e.pubkey);if(p)p.heard=p.hi=this.o.now();
+      const back=()=>this.o.now()-this.helloAt>4000&&this.hello();   // so they know we're here too, without waiting for the next round
+      if(!p){if(this.peers.size>=FRIENDS)return;p=await this.meet(e.pubkey,m.n,'ask');p.hi=this.o.now();this.hello();this.o.change({asks:p.name})}
+      else if(p.mine==='yes'&&!p.theirs){this.agree(p);back()}
       return;
     }
     const p=this.peers.get(e.pubkey);if(to!==this.inbox||!p)return;
@@ -864,55 +876,66 @@ class Share{
     if(m.k==='bye'){this.peers.delete(p.pub);const no=!!m.no&&!p.theirs;
       if(!this.host&&!this.list.some(q=>q.mine!=='no'))return this.stop(no?'no':'left',p.name);
       this.o.change(p.mine==='yes'&&(p.theirs||no)?{left:p.name,no}:null);return}
-    if(m.n)p.name=cleanName(m.n)||p.name;
-    const first=!p.theirs;p.theirs=true;if(first&&p.mine==='yes'){this.sent=null;p.okAt=now;this.tell(p,{k:'ok',n:this.name})}
-    else if(m.q&&p.mine==='yes'){this.sent=null;this.agree(p)}   // they closed the app and are back
+    if(m.n)p.name=cleanName(m.n)||p.name;if(m.v>0)p.v=+m.v;
+    const first=!p.theirs;p.theirs=true;if(first&&p.mine==='yes'){this.sent=null;p.told=null;p.okAt=now;this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc})}
+    else if(m.q&&p.mine==='yes'){this.sent=null;p.told=null;this.agree(p)}   // they closed the app and are back
     /* a message held back somewhere on the way counts as old, not as new. The two clocks may differ, so go by the quickest one so far */
     const lag=now-m.s;p.lag=p.lag===null?Math.min(lag,60000):Math.min(p.lag,lag);
     if(m.k==='away')p.away=true;
+    if(m.k==='st')p.away=false;
+    if(m.l===0||m.l===1||m.l===2){if(m.l===2&&p.loc!==2)this.sent=null;p.loc=m.l}   // 0 = their phone blocks location, 1 = no GPS yet, 2 = has a spot
     if(m.k==='at'&&p.mine==='yes'){
-      const w=m.w;p.away=false;
-      if(Math.abs(m.la)<=90&&Math.abs(m.lo)<=180&&m.g>=0){p.pos={lat:m.la,lon:m.lo,h:m.h>=0&&m.h<=360?m.h:null};p.seenAt=now-m.g*1000-(lag-p.lag);p.demo=!!m.d}
+      const w=m.w;p.away=false;if(p.loc!==2){this.sent=null;p.loc=2}
+      if(Math.abs(m.la)<=90&&Math.abs(m.lo)<=180&&m.g>=0){p.pos={lat:m.la,lon:m.lo,h:m.h>=0&&m.h<=360?m.h:null};p.seenAt=now-m.g*1000-(lag-p.lag);p.demo=!!m.d;p.acc=m.a>0?+m.a:0}
       p.way=Array.isArray(w)&&Math.abs(w[0])<=90&&Math.abs(w[1])<=180?{lat:w[0],lon:w[1],name:w[2]?String(w[2]).slice(0,60):''}:null;
     }
     this.o.change(first&&p.mine==='yes'?{joined:p.name}:null);
   }
-  async agree(p){if(this.o.now()-p.okAt<3000)return;p.okAt=this.o.now();await this.tell(p,{k:'ok',n:this.name,q:p.theirs?0:1})}
+  async agree(p){if(this.o.now()-p.okAt<3000)return;p.okAt=this.o.now();await this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc,q:p.theirs?0:1})}
   /* ---- your side ---- */
   async answer(p,yes){
-    if(yes){p.mine='yes';this.sent=null;await this.agree(p)}
+    if(yes){p.mine='yes';this.sent=null;p.told=null;p.okAt=0;await this.agree(p)}
     else{p.mine='no';p.pos=p.way=null;await this.tell(p,{k:'bye',no:1})}
     this.o.change();
   }
-  /* me: {lat, lon, h, age in ms, demo} or null when there's no fresh GPS. way: {lat, lon, name} or null. Call it every second */
-  async tick(me,way){
-    if(!this.on)return;const now=this.o.now();
+  /* me: {lat, lon, h, acc, age in ms, demo} or null when this phone doesn't know. way: {lat, lon, name} or null. blocked: location is refused here. Call it every second */
+  async tick(me,way,blocked){
+    if(!this.on)return;const now=this.o.now(),slept=this.tickAt&&now-this.tickAt>8000;this.tickAt=now;this.loc=me?2:blocked?0:1;
     if(now>=this.until)return this.stop('time');
-    for(const l of this.links)if(!l.ws&&!this.away&&now-l.at>=l.wait)this.dial(l);
-    if(!this.online||this.away)return;
+    if(this.away)return;
+    if(slept)this.redial();
+    for(const l of this.links){
+      if(!l.ws){if(now-l.at>=l.wait)this.dial(l);continue}
+      const t=l.ws.readyState===1?l.ask:l.at;   // asked something and got no answer, or still not open
+      if(t&&now-t>10000*2**Math.min(l.mute,3)){l.mute++;this.fresh(l)}
+    }
+    if(!this.online)return;
     for(const p of this.asking)if(now-p.heard>150000){this.peers.delete(p.pub);this.o.change()}   // asked, then left
-    const to=this.linked,late=this.list.some(p=>p.mine==='yes'&&!p.theirs);
+    const to=this.linked,late=this.list.some(p=>p.mine==='ask'||p.mine==='yes'&&!p.theirs);
     if(now-this.helloAt>=(this.helloAt===0?0:late||!to.length?15000:60000))this.hello();
     for(const p of this.list)if(p.mine==='yes'&&!p.theirs&&now-p.okAt>=15000)this.agree(p);
-    if(!to.length||!me)return;
-    const w=way?[+way.lat.toFixed(5),+way.lon.toFixed(5),way.name?way.name.slice(0,60):0]:0,wk=JSON.stringify(w),l=this.sent,gap=l?now-l.t:1e12;
-    if(!(gap>=25000||l&&wk!==l.wk&&gap>=1000||gap>=5000&&(metres(l,me)>10||me.h!=null&&(l.h==null||Math.abs(turn(l.h,me.h))>30))))return;
-    this.sent={t:now,lat:me.lat,lon:me.lon,h:me.h,wk};
-    const m={k:'at',la:+me.lat.toFixed(5),lo:+me.lon.toFixed(5),h:me.h==null?-1:Math.round(me.h),g:Math.max(0,Math.round(me.age/1000)),w};if(me.demo)m.d=1;
-    await Promise.all(to.map(p=>this.tell(p,m)));
+    if(this.catchUp){this.catchUp=false;this.sent=null;for(const p of to){p.told=null;this.tell(p,{k:'ok',n:this.name,v:VER,l:this.loc,q:1})}}   // a new line after a dead one: ask what we missed
+    /* a spot only goes to someone whose phone has one too, so it's always both ways. Until then they hear what's missing */
+    const gets=p=>me&&(p.loc===2||p.loc===null&&!p.v)&&(p.v||!(me.acc>ROUGH));   // apps from before version 15 would show a rough spot as exact
+    for(const p of to)if(!gets(p)&&!(p.told&&p.told.l===this.loc&&now-p.told.t<25000)){p.told={l:this.loc,t:now};this.tell(p,{k:'st',l:this.loc,v:VER})}
+    const go=to.filter(gets);if(!go.length)return;
+    const w=way?[+way.lat.toFixed(5),+way.lon.toFixed(5),way.name?way.name.slice(0,60):0]:0,wk=JSON.stringify(w),l=this.sent,gap=l?now-l.t:1e12,rough=me.acc>ROUGH;
+    if(!(gap>=25000||l&&wk!==l.wk&&gap>=1000||gap>=5000&&(rough!==l.rough||metres(l,me)>(rough?me.acc/2:10)||me.h!=null&&(l.h==null||Math.abs(turn(l.h,me.h))>30))))return;
+    this.sent={t:now,lat:me.lat,lon:me.lon,h:me.h,wk,rough};
+    const m={k:'at',la:+me.lat.toFixed(5),lo:+me.lon.toFixed(5),h:me.h==null?-1:Math.round(me.h),g:Math.max(0,Math.round(me.age/1000)),w};if(me.demo)m.d=1;if(rough)m.a=Math.round(me.acc);
+    await Promise.all(go.map(p=>{p.told=null;return this.tell(p,m)}));
   }
   /* app went to the back, or came back */
   async pause(a){
-    if(!this.on||a===this.away)return;
-    if(!a&&this.o.now()>=this.until)return this.stop('time');
-    if(a){await Promise.all(this.linked.map(p=>this.tell(p,{k:'away'})));this.away=true}
-    else{this.away=false;this.sent=null;this.helloAt=0;for(const l of this.links){l.wait=0;if(!l.ws||l.ws.readyState!==1){const w=l.ws;l.ws=null;try{w&&w.close()}catch(e){}this.dial(l)}}}
+    if(!this.on)return;
+    if(a){if(this.away)return;this.away=true;await Promise.all(this.linked.map(p=>this.tell(p,{k:'away',v:VER})))}   // away first: the phone may freeze before the rest is done
+    else{if(this.o.now()>=this.until)return this.stop('time');this.away=false;this.sent=null;this.helloAt=0;this.tickAt=this.o.now();for(const p of this.list)p.told=null;this.redial()}
     this.o.change();
   }
   async stop(why,who){
     if(!this.on)return;const links=this.links,to=this.list.filter(p=>p.mine!=='no');this.on=false;
     await Promise.race([Promise.all(to.map(p=>this.tell(p,{k:'bye'}))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
-    for(const l of links){const w=l.ws;l.ws=null;if(w)setTimeout(()=>{try{w.close()}catch(e){}},400)}
+    for(const l of links){const w=[l.ws,l.old];l.ws=l.old=null;setTimeout(()=>w.forEach(x=>{try{x&&x.close()}catch(e){}}),400)}
     this.reset();this.o.change({stopped:why||'you',who});
   }
   async drop(p){await this.answer(p,false)}
@@ -924,9 +947,17 @@ const isLive=(p,now)=>!!p.pos&&!p.away&&now-p.seenAt<=LIVE;
 function friendText(p,me,now,unit){
   if(p.mine==='ask')return 'Wants to join';
   if(!p.theirs)return 'Waiting for them to agree';
-  if(!p.pos)return p.away?'Their app isn\'t open in front':'Connected, waiting for their position';
-  const far=me?fmtDist(metres(me,p.pos),unit)+' away':'',old=isLive(p,now)?'live':'last seen '+(agoText(now-p.seenAt)||'just now');
-  return [p.demo?'demo position':'',far,old].filter(Boolean).join(', ')+(p.away?'. Their app isn\'t open in front':'');
+  const why=friendWhy(p,now);
+  if(!p.pos)return why||'Connected, waiting for their position';
+  const rough=p.acc>ROUGH,far=me?(rough?'roughly ':'')+fmtDist(metres(me,p.pos),unit)+' away':'',old=isLive(p,now)?'live':'last seen '+(agoText(now-p.seenAt)||'just now');
+  return [p.demo?'demo position':'',far,rough?'their spot is only good to '+fmtDist(p.acc,unit):'',old].filter(Boolean).join(', ')+(why&&!isLive(p,now)?'. '+why:'');
+}
+/* why a friend who said yes isn't on the map, or not live. '' = nothing wrong that we know of */
+function friendWhy(p,now){
+  if(p.away||now-p.heard>90000)return 'Their app isn\'t open in front';
+  if(p.loc===0)return 'Their phone is blocking location';
+  if(p.loc===1)return p.pos?'Their phone has lost its GPS':'Their phone has no GPS yet';
+  return '';
 }
 /* the browsers inside chat apps often can't give a page your GPS */
 const inApp=(ua,standalone)=>/; wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|Snapchat|Telegram/.test(ua)||/iPhone|iPad|iPod/.test(ua)&&/AppleWebKit/.test(ua)&&!/Safari\//.test(ua)&&!standalone;
@@ -940,7 +971,7 @@ const store={get(k,d){try{const v=localStorage.getItem('gs.'+k);return v==null?d
   set(k,v){try{localStorage.setItem('gs.'+k,JSON.stringify(v))}catch(e){}}};
 const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',toll:'on',hours:'1',name:'',used:false},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',cfg);
-let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, lock=null, audio=null, over=false, lastBeep=0;
+let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, fixAt=0, lock=null, audio=null, over=false, lastBeep=0;
 const U=()=>UNITS[cfg.unit];
 
 /* ---------- dial ---------- */
@@ -1327,9 +1358,9 @@ $('key').onclick=()=>{
 };
 
 /* ---------- friends ---------- */
-/* share = the running session, invite = a link that was opened and not answered yet, joining = agreed, waiting for this phone's GPS,
+/* share = the running session, invite = a link that was opened and not answered yet,
    was = what was on when the app got closed (never turns itself back on) */
-let share=null,secp=null,invite=null,joining=null,opening=false,was=store.get('share',null),notice=null,listKey='',begunAt=0,openedAt=0,fails=0;
+let share=null,secp=null,invite=null,opening=false,was=store.get('share',null),notice=null,listKey='',begunAt=0,openedAt=0,fails=0;
 const home=location.origin+location.pathname,PHONE=phoneKind(navigator.userAgent||''),ICON=!!navigator.standalone,INAPP=inApp(navigator.userAgent||'',ICON);
 /* iPhone browsers other than Safari have a location switch of their own */
 const OTHER=PHONE==='iphone'&&((navigator.userAgent||'').match(/(CriOS|FxiOS|EdgiOS|DuckDuckGo|OPT)\//)||[]).slice(1).map(b=>({CriOS:'Chrome',FxiOS:'Firefox',EdgiOS:'Edge',OPT:'Opera'})[b]||b)[0]||'';
@@ -1347,11 +1378,18 @@ const oclock=t=>new Date(t).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2
 const sharing=()=>!!share&&share.on;
 /* where I am, if this phone really knows it right now */
 function myPos(){
-  const l=trip.last,age=Date.now()-lastFix;
-  return running&&l&&lastFix&&age<30000&&l.acc<=150?{lat:l.lat,lon:l.lon,h:trip.heading,age,demo:!!demo}:null;
+  const l=trip.last,age=Date.now()-fixAt;   // the real age of the spot, also when the phone handed out an older one
+  return running&&l&&fixAt&&age<600000&&l.acc<=30000?{lat:l.lat,lon:l.lon,h:age<15000?trip.heading:null,acc:l.acc,age,demo:!!demo}:null;
 }
-/* why it doesn't: rough positions usually mean Precise Location is off for the browser */
-const noFix=()=>trip.last&&Date.now()-lastFix<30000&&trip.last.acc>150?'Your location is only good to '+fmtDist(trip.last.acc,cfg.unit)+'. Turn on Precise Location for your browser, or go outside.':'';
+/* what still keeps us from seeing each other, in one line. '' = nothing */
+const mineOff=()=>noGo?'Your phone is blocking location, so you can\'t see each other.':!myPos()?'Your phone has no GPS yet. Go near a window or outside.':'';
+function missing(l,now){
+  const own=mineOff();if(own)return own;
+  if(l.some(p=>p.pos))return '';
+  const p=l[0],why=friendWhy(p,now);
+  if(why)return why.replace(/^Their/,p.name+'\'s')+'.'+(p.away||p.loc===null?'':' You\'ll see each other once that\'s fixed.');
+  return p.v?'Waiting for their first position.':'Their app is an older version. Ask them to close the page and open it again.';
+}
 const myWay=()=>nav.wp?{lat:nav.wp.lat,lon:nav.wp.lon,name:nav.wp.name||''}:null;
 async function lib(){if(!secp)try{secp=await import('./noble-secp256k1-3.3.0.js')}catch(e){}return secp}
 
@@ -1374,24 +1412,22 @@ function shareChange(e){
       left:[w+' stopped sharing','So yours has stopped too.'],gps:['Sharing stopped','Your location got blocked.']}[e.stopped];
     if(t)notice={a:t[0],b:t[1],t:Date.now()};
   }else if(e&&e.left)notice={a:e.left+(e.no?' said no':' stopped sharing'),b:'They can\'t see you any more.',t:Date.now()};
+  /* someone asks: a sound, and the question itself comes up when you're standing still. While driving it waits in the bar */
+  if(e&&(e.asks||e.joined)&&cfg.beep==='on')beep([880,1175]);
+  if(e&&e.asks&&running&&!(trip.speed>2)&&$('start').hidden&&['limit','settings','route','legend'].every(i=>$(i).hidden)&&$('friends').hidden)openFriends();
   const s=JSON.stringify(share.on&&!demo?share.save():null);if(s!==savedAs){savedAs=s;store.set('share',JSON.parse(s))}
   drawFriends();friends();bar();
 }
 function shareTick(){
-  if(joining&&!opening&&myPos()){
-    const j=joining;openShare({name:j.name,until:Date.now()+j.hours*36e5,invite:j.invite}).then(ok=>{
-      if(joining!==j)return;
-      if(ok){joining=null;invite=null;cleanAddress()}
-      else if(!sharing()){joining=null;notice={a:'Couldn\'t join',b:'Check your connection, then tap the friends button.',t:Date.now()}}
-      friends();bar();
-    });
-  }
-  if(sharing())share.tick(myPos(),myWay());
+  if(sharing())share.tick(myPos(),myWay(),noGo);
   drawFriends();bar();if(!$('friends').hidden)friends();
 }
-async function stopShare(){joining=null;if(sharing())await share.stop('you');friends();bar()}
+async function stopShare(){if(sharing())await share.stop('you');friends();bar()}
 function turnOn(){const w=was;if(w)openShare({name:w.name,until:w.until,saved:w})}
-function endWas(){was=null;store.set('share',null);friends();bar()}
+function endWas(){was=null;store.set('share',null);startText();friends();bar()}
+/* the phone came back from somewhere: another app, another network */
+const wake=()=>{if(sharing()&&document.visibilityState==='visible')share.pause(false)};
+window.addEventListener('online',wake);window.addEventListener('pageshow',e=>{if(e.persisted)wake()});
 
 /* ---- invites ---- */
 const cleanAddress=()=>{try{history.replaceState(null,'',location.pathname+(location.search||''))}catch(e){}};
@@ -1402,10 +1438,13 @@ function takeInvite(text){
   if(i.bad)return no('That invite link is damaged or cut off. Ask for it again and copy the whole link.');
   if(i.exp<=Date.now())return no('That invite has run out. Ask '+i.name+' for a new one.');
   const key=hexOf(i.secret),mine=sharing()?share.save():was;
-  if(mine&&mine.secret===key)return no(mine.host?'That\'s your own invite. Send it to a friend, they open it on their phone.':sharing()?'You\'re already sharing with '+i.name+'.':'You already said yes to this one. Tap Turn on to go again.');
-  invite=i;joining=null;openFriends();startText();return true;
+  if(mine&&mine.secret===key&&!mine.host&&!sharing()){invite=null;cleanAddress();if(running)openFriends();else startText();return true}   // opened the same link again: one tap turns it back on
+  if(mine&&mine.secret===key)return no(mine.host?'That\'s your own invite. Send it to a friend, they open it on their phone.':'You\'re already in this one with '+i.name+'.');
+  invite=i;openFriends();startText();return true;
 }
 const inviteLink=()=>home+'#'+share.code();
+/* the link this phone came in with, to open it again somewhere else */
+const wayIn=()=>invite?home+'#'+inviteCode(invite):sharing()&&share.from?home+'#'+inviteCode({secret:share.secret,pub:share.from.pub,exp:share.exp,name:share.from.name}):home;
 async function copy(text,b){
   let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
   if(!ok){   // older browsers, and the ones inside chat apps
@@ -1423,18 +1462,22 @@ function bar(){
   if(notice&&now-notice.t>(s?9000:120000))notice=null;
   if(s){
     const l=s.linked,q=s.asking;btn='Stop';act=stopShare;
-    if(q.length){ask=true;a=names(q)+(q.length>1?' want to join':' wants to join');b='Tap here to answer'+(l.length?'. Sharing with '+names(l)+'.':'. They can\'t see you yet.')}
+    if(q.length){ask=true;a=names(q)+(q.length>1?' want to join':' wants to join');b='Tap here, then Share with '+q[0].name+'. '+(l.length?'Sharing with '+names(l)+'.':'Until then you can\'t see each other.');if(!l.length){btn='Answer';act=openFriends}}
     else if(notice){a=notice.a;b=notice.b+(l.length?' Still sharing with '+names(l)+'.':'')}
     else if(!s.online){const soon=now-openedAt<8000;a=soon?'Connecting…':'No connection to friends';b=soon?'Nobody can see you yet.':'Nothing is being sent. Trying again…'}
-    else if(s.stuck){a='Sharing isn\'t getting through';b='Check that your phone\'s date and time are right.'}
+    else if(s.stuck){a='Sharing isn\'t getting through';b=s.clock?'Check that your phone\'s date and time are right.':'Your connection isn\'t answering. Trying again…'}
     else if(l.length){
-      const me=myPos();a='Sharing with '+names(l);
-      b=!me?noFix()||'No good GPS here, so they see your last spot.':l.length===1?friendText(l[0],me,now,cfg.unit):l.map(p=>p.name+' '+(p.pos?fmtDist(metres(me,p.pos),cfg.unit)+' '+(isLive(p,now)?'live':agoText(now-p.seenAt)||'just now'):'connecting')).join(', ');
-      b=b.replace(/\.$/,'')+'. Until '+oclock(s.until);
-    }else if(s.host){a='Waiting for a friend to join';b='Nobody can see you yet.'}
-    else{const h=s.list.find(p=>p.mine==='yes');a='Waiting for '+(h?h.name:'your friend')+' to say yes';b='They need the app open. Nobody can see you yet.'}
+      const me=myPos(),no=missing(l,now);a=(l.some(p=>p.pos)||s.sent?'Sharing with ':'Connected to ')+names(l);
+      b=no?no:l.length===1?friendText(l[0],me,now,cfg.unit):l.map(p=>p.name+' '+(p.pos?fmtDist(metres(me,p.pos),cfg.unit)+' '+(isLive(p,now)?'live':agoText(now-p.seenAt)||'just now'):'connecting')).join(', ');
+      if(!no)b=b.replace(/\.$/,'')+(me.acc>ROUGH?'. They see you roughly, within '+fmtDist(me.acc,cfg.unit):'')+'. Until '+oclock(s.until);
+    }else if(s.host){a='Waiting for a friend to join';b='They have to open the link you made. The normal app link won\'t connect you.'}
+    else{   // is the other phone there at all? It says hello every 15 seconds while someone waits
+      const h=s.list.find(p=>p.mine==='yes'),n=h?h.name:'your friend',there=h&&h.hi&&now-h.hi<45000;
+      if(there){a='Waiting for '+n+' to say yes';b=n+' has to tap Share with '+s.name+' on their phone.'}
+      else if(now-openedAt<12000){a='Looking for '+n+'…';b='You\'re in. Nobody can see you yet.'}
+      else{a='Waiting for '+n;b=n+'\'s app isn\'t open, or sharing is off there. Ask '+n+' to open it.'}
+    }
   }
-  else if(joining){a='Joining '+joining.invite.name;b=noFix()||'Waiting for your GPS. Nobody can see you yet.';btn='Cancel';act=stopShare}
   else if(notice){a=notice.a;b=notice.b;btn='OK';act=()=>{notice=null;bar()}}
   else if(invite){a=invite.name+' invited you to share';b='Tap to see what they\'d see.';btn='Look';act=openFriends}
   else if(was){a='Sharing is off';b=(was.peers.length?'You were sharing with '+names(was.peers):'Your invite link works')+' until '+oclock(was.until)+'.';btn='Turn on';act=turnOn}
@@ -1452,12 +1495,11 @@ function openFriends(){
 }
 function friends(){
   const s=sharing()&&!invite?share:null,i=invite,now=Date.now();
-  $('fform').hidden=!!s||!!joining;$('fon').hidden=!s;$('fwait').hidden=!joining;
-  if(joining)$('fwait').textContent='Waiting for your GPS, then you\'ll join '+joining.invite.name+'. Nobody can see you yet.';
-  $('ftitle').textContent=i&&!joining?i.name+' wants to share locations':s?'Sharing is on':'Share with friends';
-  if(!s&&!joining){
+  $('fform').hidden=!!s;$('fon').hidden=!s;
+  $('ftitle').textContent=i?i.name+' wants to share locations':!s?'Share with friends':s.asking.length?s.asking[0].name+' wants to join':s.linked.length?s.linked.some(p=>p.pos)||s.sent?'Sharing is on':'Connected':s.host?'Now send your link':'Waiting for '+(s.from?s.from.name:'your friend');
+  if(!s){
     $('fwas').hidden=!was||!!i;if(was)$('fwast').textContent='Sharing turned off when the app closed. '+(was.peers.length?'You were sharing with '+names(was.peers):'Your invite link works')+' until '+oclock(was.until)+'. If you turn it on, they can see you live again.';
-    $('flead').textContent=i?'You\'d see each other live on the map, and each other\'s waypoints. Nothing is sent unless you tap Agree.'+(sharing()?' This ends the sharing you have on now.':''):'See each other live on the map, and each other\'s waypoints. You both have to agree first.';
+    $('flead').textContent=i?'You\'d see each other live on the map, and each other\'s waypoints. Nothing is sent unless you tap Agree.'+(sharing()?' This ends the sharing you have on now.':''):'See each other live on the map, and each other\'s waypoints. One of you makes a link, the other one opens it. You both have to agree first.';
     $('fwho').textContent=i?i.name+' only. If someone else joins, you\'re asked about them first.':'Only people you say yes to. You\'re asked about each one, even if the link gets passed on.';
     $('fends').textContent=i?i.name+'\'s link ends at '+oclock(i.exp)+', so it stops then at the latest.':'';$('fends').hidden=!i;
     $('fdemo').hidden=!demo;
@@ -1476,13 +1518,14 @@ function friends(){
       else{if(p.theirs&&p.pos)btn('Show on map',()=>showFriend(p));btn(p.theirs?'Remove':'Cancel',()=>share.drop(p))}
       return d;
     }));
-    $('fnone').hidden=!!l.length;
+    $('fnone').hidden=!s.host||!!l.length;$('fmore').hidden=!s.host||!l.length;$('finv').className=l.length?'':'first';
   }
   for(const d of $('flist').children){
     const p=d.p,t=p.mine==='ask'?'Wants to join. They\'d see you live, your direction and your waypoint, and you\'d see theirs.':friendText(p,myPos(),now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'');
     if(d.x.textContent!==t)d.x.textContent=t;
   }
   $('finv').hidden=!s.host;if(s.host)$('flink').textContent=inviteLink().replace(/^https:\/\//,'');
+  const me=myPos(),no=s.linked.length?mineOff():'';$('fown').textContent=no||(me&&me.acc>ROUGH?'Your own spot is only good to '+fmtDist(me.acc,cfg.unit)+', so that\'s what friends see. Turn on Precise Location for your browser, or go outside.':'');$('fown').hidden=!$('fown').textContent;
   $('funtil').textContent='Stops by itself at '+oclock(s.until)+', or when you close the app. It pauses when your phone locks or another app is in front.';
 }
 $('fbtn').onclick=$('fset').onclick=()=>openFriends();
@@ -1492,8 +1535,10 @@ $('fgo').onclick=async()=>{
   cfg.name=name;saveCfg();tell('');
   if(invite){
     if(invite.exp<=Date.now()){const n=invite.name;invite=null;cleanAddress();friends();tell('That invite has run out. Ask '+n+' for a new one.');return}
-    joining={name,hours:+cfg.hours,invite};$('friends').hidden=true;
-    if(!running)start();friends();shareTick();return;
+    const i=invite;$('fgo').textContent='One moment…';if(!running)start();   // GPS and the friend at the same time, neither waits for the other
+    if(await openShare({name,until:Date.now()+cfg.hours*36e5,invite:i})){invite=null;cleanAddress();$('friends').hidden=true;friends();bar();if(noGo)blockedText()}
+    else{openFriends();tell('Couldn\'t join. Check your connection and try again.')}
+    return;
   }
   $('fgo').textContent='One moment…';
   if(!await openShare({name,until:Date.now()+cfg.hours*36e5}))tell('Sharing couldn\'t start. Check your connection and try again.');
@@ -1501,8 +1546,9 @@ $('fgo').onclick=async()=>{
 $('fno').onclick=()=>{invite=null;cleanAddress();$('friends').hidden=true;bar();startText()};
 $('fwason').onclick=()=>{turnOn()};$('fwasoff').onclick=endWas;$('fstop').onclick=stopShare;
 $('fcopy').onclick=()=>sharing()&&copy(inviteLink(),$('fcopy'));
-$('fsend').hidden=!navigator.share;
-$('fsend').onclick=()=>sharing()&&navigator.share({text:'Share locations with me on GPS Speedo until '+oclock(share.exp)+'. Open the link, read what\'s shared, then tap Agree.',url:inviteLink()}).catch(()=>{});
+$('fsend').hidden=!navigator.share;$('fcopy').className=navigator.share?'':'yes';
+/* the link goes inside the text: some apps drop one of the two when they get them apart */
+$('fsend').onclick=()=>sharing()&&navigator.share({text:'Share locations with me on GPS Speedo until '+oclock(share.exp)+'. Open this link, read what\'s shared, then tap Agree:\n'+inviteLink()}).catch(()=>{});
 $('fpastego').onclick=()=>{const t=$('fpaste').value;$('fpaste').value='';if(!takeInvite(t))tell('There\'s no invite in that. Copy the whole message or link your friend sent.')};
 window.addEventListener('hashchange',()=>takeInvite(location.hash));
 
@@ -1518,7 +1564,7 @@ function drawFriends(){
       f={p,at:[p.pos.lat,p.pos.lon],e:el('div','fr'),we:el('div','fr fway'),edge:el('div','fedge'),wm:null,key:'',wkey:'',turn:null};friendMarks.set(p.pub,f);
       f.m=new maplibregl.Marker({element:f.e,subpixelPositioning:true}).setLngLat([p.pos.lon,p.pos.lat]).addTo(map);$('fedges').append(f.edge);
     }
-    f.p=p;const old=!isLive(p,now),ago=old?agoText(now-p.seenAt)||'just now':'',tag=p.name+(p.demo?' (demo)':'')+(old?', '+ago:''),key=[tag,p.spot].join('|');
+    f.p=p;const old=!isLive(p,now),ago=old?agoText(now-p.seenAt)||'just now':'',tag=p.name+(p.demo?' (demo)':'')+(p.acc>ROUGH?', within '+fmtDist(p.acc,cfg.unit):'')+(old?', '+ago:''),key=[tag,p.spot].join('|');
     if(key!==f.key){f.key=key;f.turn=null;f.e.innerHTML=badge(p,old)+'<b>'+esc(tag)+'</b>';f.edge.innerHTML=badge(p,old);f.e.classList.toggle('old',old);f.we.classList.toggle('old',old)}
     const w=p.way,wkey=w?[w.lat,w.lon,w.name,p.name].join('|'):'';
     if(wkey!==f.wkey){
@@ -1559,42 +1605,61 @@ function showFriend(p){
 /* ---- start screen: invites and blocked location ---- */
 function startText(){
   if($('hint').className==='err')return;
-  $('hint').textContent=invite?invite.name+' invited you to share locations. Tap the button to see what they\'d see.':'Tap Start, then allow location when your phone asks. Set your waypoint before you drive off.';
-  $('go').textContent=invite?'See the invite':'Start';
+  const w=was&&!invite&&!sharing()?was:null,t=w&&oclock(w.until);$('gono').hidden=!w;
+  $('hint').textContent=w?'Sharing turned off when this page closed. '+(w.peers.length?'Start it again and '+names(w.peers)+' can see you live until '+t+'.':'Your invite link only works while sharing is on. Start it again so your friend can join, until '+t+'.'):
+    invite?invite.name+' invited you to share locations. Tap the button to see what they\'d see.':'Tap Start, then allow location when your phone asks. Set your waypoint before you drive off.';
+  $('go').textContent=invite?'See the invite':w?'Start and share again':'Start';
 }
-for(const i of['hcopy','hcopy2'])$(i).onclick=()=>copy(invite?home+'#'+inviteCode(invite):home,$(i));
+$('gono').onclick=()=>start();
+for(const i of['hcopy','hcopy2'])$(i).onclick=()=>copy(wayIn(),$(i));
 /* an iPhone keeps saying no until the page is loaded again */
 const stuckOn=()=>fails>1||fails&&PHONE==='iphone';
+function blockedText(){
+  const l=sharing()?share.linked:[],h=sharing()&&!share.host&&share.from;
+  $('hint').textContent='Location is blocked for this page. '+(l.length?'You\'re connected to '+names(l)+', but you can\'t see each other until it\'s on.':h?'You\'ve asked '+h.name+' to share. You\'ll see each other once it\'s on.':'Here\'s how to turn it on.');
+}
 function blocked(){
-  fails++;if(sharing())share.stop('gps');
-  fail('Location is blocked for this page.'+(joining?' Fix that and you\'ll join '+joining.invite.name+'.':' Here\'s how to turn it on.'));
+  fails++;noGo=true;fail('');blockedText();if(sharing())share.tick(null,null,true);   // friends get told why, sharing itself stays on
   $('start').className='start helping';$('help').hidden=false;$('hiphone').hidden=PHONE==='android';$('handroid').hidden=PHONE==='iphone';$('inapp').hidden=true;
   /* already in the real browser: phone settings first, the link last */
   $('hchat').hidden=$('hcopy').hidden=!INAPP;$('hlast').hidden=$('hcopy2').hidden=INAPP;$('hbrow').textContent=PHONE==='android'?'Chrome':'Safari';
   const saf=!OTHER;$('hwho').textContent=saf?'Safari Websites':OTHER;$('hsaf').hidden=!saf;$('hmenu').hidden=!saf||ICON;
-  $('go').textContent=stuckOn()?'Reload the page':'Try again';
+  $('go').textContent=stuckOn()?'Reload the page':'Try again';$('gono').hidden=true;
 }
 if(INAPP){$('inapp').hidden=$('hcopy').hidden=false;$('inapp').textContent='This looks like a browser inside another app. Location often doesn\'t work in those. Tap Copy link, then open '+(PHONE==='iphone'?'Safari':'Chrome')+' and paste it in.'}
 
 
 /* ---------- GPS ---------- */
-function fix(f){lastFix=Date.now();trip.update(f);ensureMap();navTick();camTick(true);drawTrail();if(nav.wp)drawRoute();refresh()}
+/* fixAt = when the spot was really measured. Phone and GPS clocks can differ, so ages count from the quickest answer so far */
+let gpsAt=0,asks=0,clockGap=null,noGo=false;
+function fix(f,age=0){lastFix=Date.now()-age;trip.update(f);if(trip.last&&trip.last.t===f.t)fixAt=lastFix;ensureMap();navTick();camTick(true);drawTrail();if(nav.wp)drawRoute();refresh()}
 function gpsOn(){
   if(watch!==null)navigator.geolocation.clearWatch(watch);
-  watch=navigator.geolocation.watchPosition(p=>{const c=p.coords;
-    fix({t:p.timestamp,lat:c.latitude,lon:c.longitude,acc:c.accuracy||99,spd:c.speed,hdg:c.heading})},
-    e=>{if(e.code===1)blocked()},
-    {enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  gpsAt=Date.now();watch=navigator.geolocation.watchPosition(gotGps,noGps,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+}
+function gotGps(p){
+  if(!running||demo)return;
+  const c=p.coords,gap=Date.now()-p.timestamp;asks=0;noGo=false;if(clockGap===null||gap<clockGap||gap-clockGap>36e5)clockGap=gap;
+  fix({t:p.timestamp,lat:c.latitude,lon:c.longitude,acc:c.accuracy||99,spd:c.speed,hdg:c.heading},gap-clockGap);
+}
+function noGps(e){if(e.code===1&&running&&!demo)blocked()}
+/* A phone that lies still can go quiet. Then start the watch afresh, which makes it answer right away, and in between ask for any spot it has.
+   Before the first answer it's the other way round, to leave the GPS time to start */
+function gpsTick(){
+  if(!running||demo||document.visibilityState!=='visible')return;
+  const first=!lastFix;if(Date.now()-Math.max(lastFix,gpsAt)<(first?12000:8000))return;
+  if((asks++%2===0)!==first)gpsOn();
+  else{gpsAt=Date.now();navigator.geolocation.getCurrentPosition(gotGps,noGps,{enableHighAccuracy:false,maximumAge:60000,timeout:7000})}
 }
 function fail(m){stop();$('start').hidden=false;$('hint').textContent=m;$('hint').className='err'}
 function stop(){running=false;if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}clearInterval(demo);demo=null;refresh()}
 async function awake(){try{if('wakeLock'in navigator&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function begin(){
-  running=true;lastFix=0;begunAt=Date.now();$('start').hidden=true;$('start').className='start';$('hint').className='';$('help').hidden=true;
+  running=true;lastFix=fixAt=0;asks=0;clockGap=null;noGo=false;begunAt=Date.now();$('start').hidden=true;$('start').className='start';$('hint').className='';$('help').hidden=true;
   try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
   awake();ensureMap();refresh();
 }
-$('go').onclick=()=>{if(stuckOn())location.reload();else if(invite&&!joining)openFriends();else start()};
+$('go').onclick=()=>{if(stuckOn())location.reload();else if(invite&&!opening)openFriends();else{const back=was&&!sharing();start();if(back)turnOn()}};
 function start(){
   if(!window.isSecureContext||!navigator.geolocation)return fail('GPS only works from the app\'s https link. Open it from the link, not from a saved file.');
   const m=store.get('way',null);if(m&&Date.now()-m.t<216e5)nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area});
@@ -1652,7 +1717,7 @@ let seen=0;
   if(cfg.view!=='map')needle(fresh&&trip.speed?trip.speed*U().k:0);
   if(cfg.view!=='speed'){cam(late);glide(late)}
 })(0);
-setInterval(()=>{ensureMap();navTick();camTick();trafTick();mapNote();refresh();shareTick()},1000);
+setInterval(()=>{gpsTick();ensureMap();navTick();camTick();trafTick();mapNote();refresh();shareTick()},1000);
 loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();takeInvite(location.hash);startText();bar();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
