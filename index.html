@@ -89,7 +89,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .you .dot,.you.nohead .arrow{display:none}.you.nohead .dot{display:block}
 .pin,.wpedge{width:34px;height:34px;pointer-events:none}
 .fr,.fedge{width:44px;height:44px;pointer-events:none}.fr{z-index:2}.fr.fway{width:34px;height:34px;z-index:1}
-.fedge{position:absolute;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px}
+.fedge{z-index:3;position:absolute;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px}
 .fr svg,.fedge svg,.fbadge svg{width:100%;height:100%;display:block;overflow:visible}
 .fr text,.fedge text,.fbadge text{font:700 17px/1 var(--text);text-anchor:middle;dominant-baseline:central}
 .fr .ptr{transform:rotate(var(--h,0deg))}.fr.still .ptr,.fr.old .ptr,.fway .ptr,.fedge .ptr,.fbadge .ptr{display:none}
@@ -216,7 +216,9 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .copybox{font:500 16px var(--text);width:100%;height:48px;margin-top:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .start.helping{align-content:start;overflow:auto;padding-top:calc(24px + var(--st))}.start.helping>svg{display:none}.start.helping h1{font-size:30px}
 .help{text-align:left;max-width:460px}.help h2{font-size:18px;margin:4px 0 6px}.help ol{margin:0 0 12px;padding-left:1.35em;font-size:16px;line-height:1.45}.help li{margin:0 0 7px}
-#hcopy{width:min(300px,100%);flex:none}
+#hcopy,#hcopy2{width:min(300px,100%);flex:none}.start .hlast{font-size:15px}
+#enddemo{white-space:nowrap;padding:12px 2px}
+#fform .field{grid-template-columns:3.8em minmax(0,1fr)}#fform .paste .field{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}#fpastego{height:54px;padding:0 20px;border-radius:12px;background:var(--panel2);font-weight:600}
 .start{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;align-content:center;justify-items:center;text-align:center;padding:30px 26px calc(30px + var(--sb));gap:14px}
 .start svg{width:148px;height:148px}
 .start h1{font:700 42px/1 var(--dial);margin:4px 0 0}
@@ -296,19 +298,23 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <p id="hint">Tap Start, then allow location when your phone asks. Set your waypoint before you drive off.</p>
   <p class="err" id="inapp" hidden></p>
   <div class="help" id="help" hidden>
-    <div id="hiphone"><h2>On an iPhone</h2><ol>
-      <li>Opened it from a chat? Tap Copy link below, open Safari and paste it in.</li>
-      <li>In Safari, tap the Page Menu button at the left of the address, then Website Settings, Location, Allow.</li>
-      <li>Still blocked? Open the phone's Settings, Privacy &amp; Security, Location Services. Turn it on, and in the list below check that your browser isn't set to Never.</li>
+    <div id="hiphone"><h2>On an iPhone, in this order</h2><ol>
+      <li id="hchat" hidden>You're inside another app. Tap <b>Copy link</b> below, open <b>Safari</b> and paste it in. If it's still blocked there, do the steps below.</li>
+      <li>Open <b>Settings</b> &gt; <b>Privacy &amp; Security</b> &gt; <b>Location Services</b>. Turn it on. In the list below it, tap <b id="hwho">Safari Websites</b> and pick <b>While Using the App</b>, with <b>Precise Location</b> on.</li>
+      <li id="hsaf">Open <b>Settings</b> &gt; <b>Apps</b> &gt; <b>Safari</b> &gt; <b>Location</b> and pick <b>Allow</b>.</li>
+      <li id="hmenu">Back in Safari, tap the page menu icon left of the web address, then <b>Website Settings</b> &gt; <b>Location</b> &gt; <b>Allow</b>. It may be behind the <b>•••</b> in that menu.</li>
+      <li>Tap <b>Reload the page</b> here, then <b>Start</b>.</li>
     </ol></div>
-    <div id="handroid"><h2>On an Android phone</h2><ol>
-      <li>Opened it from a chat? Tap Copy link below, open Chrome and paste it in.</li>
-      <li>In Chrome, tap the three dots, Site controls, Permissions, Location, and allow it. Pick Precise if it asks.</li>
-      <li>Still blocked? Open the phone's Settings, Location. Turn on Use location, then under App location permissions allow Chrome.</li>
+    <div id="handroid"><h2>On an Android phone, in this order</h2><ol>
+      <li>Open the phone's <b>Settings</b> &gt; <b>Location</b>. Turn on <b>Use location</b>, then under <b>App location permissions</b> allow <b>Chrome</b>.</li>
+      <li>Back in Chrome, tap the three dots, <b>Site controls</b> &gt; <b>Permissions</b> &gt; <b>Location</b> and allow it. Pick <b>Precise</b> if it asks.</li>
+      <li>Tap the button here again.</li>
     </ol></div>
   </div>
   <button class="wide" id="hcopy" hidden>Copy link</button>
   <button class="go" id="go">Start</button>
+  <p class="hlast" id="hlast" hidden>Opened this from a chat? You can also copy the link and paste it into <span id="hbrow">Safari</span> itself.</p>
+  <button class="wide" id="hcopy2" hidden>Copy link</button>
   <button class="demo" id="demo">Try a demo drive</button>
 </div>
 
@@ -917,8 +923,8 @@ const isLive=(p,now)=>!!p.pos&&!p.away&&now-p.seenAt<=LIVE;
 function friendText(p,me,now,unit){
   if(p.mine==='ask')return 'Wants to join';
   if(!p.theirs)return 'Waiting for them to agree';
-  if(!p.pos)return p.away?'Their app isn\'t open in front':'Connected, waiting for their GPS';
-  const far=me?fmtDist(metres(me,p.pos),unit)+' away':'',old=isLive(p,now)?'live':'last seen '+(agoText(Math.max(LIVE+1,now-p.seenAt)));
+  if(!p.pos)return p.away?'Their app isn\'t open in front':'Connected, waiting for their position';
+  const far=me?fmtDist(metres(me,p.pos),unit)+' away':'',old=isLive(p,now)?'live':'last seen '+(agoText(now-p.seenAt)||'just now');
   return [p.demo?'demo position':'',far,old].filter(Boolean).join(', ')+(p.away?'. Their app isn\'t open in front':'');
 }
 /* the browsers inside chat apps often can't give a page your GPS */
@@ -1321,8 +1327,10 @@ $('key').onclick=()=>{
 /* ---------- friends ---------- */
 /* share = the running session, invite = a link that was opened and not answered yet, joining = agreed, waiting for this phone's GPS,
    was = what was on when the app got closed (never turns itself back on) */
-let share=null,secp=null,invite=null,joining=null,opening=false,was=store.get('share',null),notice=null,listKey='',begunAt=0,fails=0;
-const home=location.origin+location.pathname,PHONE=phoneKind(navigator.userAgent||''),INAPP=inApp(navigator.userAgent||'',!!navigator.standalone);
+let share=null,secp=null,invite=null,joining=null,opening=false,was=store.get('share',null),notice=null,listKey='',begunAt=0,openedAt=0,fails=0;
+const home=location.origin+location.pathname,PHONE=phoneKind(navigator.userAgent||''),ICON=!!navigator.standalone,INAPP=inApp(navigator.userAgent||'',ICON);
+/* iPhone browsers other than Safari have a location switch of their own */
+const OTHER=PHONE==='iphone'&&((navigator.userAgent||'').match(/(CriOS|FxiOS|EdgiOS|DuckDuckGo|OPT)\//)||[]).slice(1).map(b=>({CriOS:'Chrome',FxiOS:'Firefox',EdgiOS:'Edge',OPT:'Opera'})[b]||b)[0]||'';
 if(was&&!(was.until>Date.now())){was=null;store.set('share',null)}
 /* a shape of its own for each friend, so nobody has to go by colour */
 const SHAPES=['M-13-13H13V13H-13Z','M0-17L17 0L0 17L-17 0Z','M-8-15H8L17 0L8 15H-8L-17 0Z','M0-18L18 14H-18Z','M-6-16H6V-6H16V6H6V16H-6V6H-16V-6H-6Z','M-14-14H14V2C14 10 6 15 0 18C-6 15-14 10-14 2Z','M0-17L17-4L11 15H-11L-17-4Z'];
@@ -1330,7 +1338,7 @@ const FILLS=['#59b7ff','#ffe14d','#ffffff','#ffb35c','#b8f0c0','#ffb3da','#d6d6d
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),initial=s=>esc((Array.from(s)[0]||'?').toUpperCase());
 function badge(p,old,way){
   const i=p.spot%SHAPES.length,f=FILLS[i],hollow=old||way;
-  return `<svg viewBox="-24 -24 48 48"><path class="ptr" d="M0-24L7-15H-7Z" fill="${f}" stroke="#0b0a09" stroke-width="2.500" paint-order="stroke"/><path d="${SHAPES[i]}" fill="${hollow?'#0b0a09':f}" stroke="#0b0a09" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>${hollow?`<path d="${SHAPES[i]}" fill="none" stroke="${f}" stroke-width="3" stroke-linejoin="round"${old?' stroke-dasharray="5 4"':''}/>`:''}${way?`<circle r="5" fill="${f}"/>`:`<text y="${i===3?5:1}" fill="${hollow?f:'#0b0a09'}">${initial(p.name)}</text>`}</svg>`;
+  return `<svg viewBox="-24 -24 48 48"><path class="ptr" d="M0-33L10-17H-10Z" fill="${f}" stroke="#0b0a09" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/><path d="${SHAPES[i]}" fill="${hollow?'#0b0a09':f}" stroke="#0b0a09" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>${hollow?`<path d="${SHAPES[i]}" fill="none" stroke="${f}" stroke-width="3" stroke-linejoin="round"${old?' stroke-dasharray="5 4"':''}/>`:''}${way?`<circle r="5" fill="${f}"/>`:`<text y="${i===3?5:1}" fill="${hollow?f:'#0b0a09'}">${initial(p.name)}</text>`}</svg>`;
 }
 const names=l=>l.length<3?l.map(p=>p.name).join(' and '):l[0].name+' and '+(l.length-1)+' others';
 const oclock=t=>new Date(t).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
@@ -1351,7 +1359,7 @@ async function openShare(o){
   try{
     if(await lib()){
       if(sharing())await share.stop('swap');
-      share=new Share({secp,socket:WebSocket,now:()=>Date.now(),change:shareChange});notice=null;was=null;
+      share=new Share({secp,socket:WebSocket,now:()=>Date.now(),change:shareChange});notice=null;was=null;openedAt=Date.now();
       await share.open(o);ok=share.on;
     }
   }catch(e){}
@@ -1393,7 +1401,7 @@ function takeInvite(text){
   if(i.exp<=Date.now())return no('That invite has run out. Ask '+i.name+' for a new one.');
   const key=hexOf(i.secret),mine=sharing()?share.save():was;
   if(mine&&mine.secret===key)return no(mine.host?'That\'s your own invite. Send it to a friend, they open it on their phone.':sharing()?'You\'re already sharing with '+i.name+'.':'You already said yes to this one. Tap Turn on to go again.');
-  invite=i;joining=null;openFriends();return true;
+  invite=i;joining=null;openFriends();startText();return true;
 }
 const inviteLink=()=>home+'#'+share.code();
 async function copy(text,b){
@@ -1415,11 +1423,12 @@ function bar(){
     const l=s.linked,q=s.asking;btn='Stop';act=stopShare;
     if(q.length){ask=true;a=names(q)+(q.length>1?' want to join':' wants to join');b='Tap here to answer'+(l.length?'. Sharing with '+names(l)+'.':'. They can\'t see you yet.')}
     else if(notice){a=notice.a;b=notice.b+(l.length?' Still sharing with '+names(l)+'.':'')}
-    else if(!s.online){a='No connection to friends';b='Nothing is being sent. Trying again…'}
+    else if(!s.online){const soon=now-openedAt<8000;a=soon?'Connecting…':'No connection to friends';b=soon?'Nobody can see you yet.':'Nothing is being sent. Trying again…'}
     else if(s.stuck){a='Sharing isn\'t getting through';b='Check that your phone\'s date and time are right.'}
     else if(l.length){
-      const me=myPos();a='Sharing with '+names(l)+' until '+oclock(s.until);
+      const me=myPos();a='Sharing with '+names(l);
       b=!me?noFix()||'No good GPS here, so they see your last spot.':l.length===1?friendText(l[0],me,now,cfg.unit):l.map(p=>p.name+': '+friendText(p,me,now,cfg.unit)).join('. ');
+      b=b.replace(/\.$/,'')+'. Until '+oclock(s.until);
     }else if(s.host){a='Waiting for a friend to join';b='Nobody can see you yet.'}
     else{const h=s.list.find(p=>p.mine==='yes');a='Waiting for '+(h?h.name:'your friend')+' to say yes';b='They need the app open. Nobody can see you yet.'}
   }
@@ -1507,7 +1516,7 @@ function drawFriends(){
       f={p,at:[p.pos.lat,p.pos.lon],e:el('div','fr'),we:el('div','fr fway'),edge:el('div','fedge'),wm:null,key:'',wkey:'',turn:null};friendMarks.set(p.pub,f);
       f.m=new maplibregl.Marker({element:f.e,subpixelPositioning:true}).setLngLat([p.pos.lon,p.pos.lat]).addTo(map);$('fedges').append(f.edge);
     }
-    f.p=p;const old=!isLive(p,now),ago=old?agoText(Math.max(LIVE+1,now-p.seenAt)):'',tag=p.name+(p.demo?' (demo)':'')+(old?', '+ago:''),key=[tag,p.spot].join('|');
+    f.p=p;const old=!isLive(p,now),ago=old?agoText(now-p.seenAt)||'just now':'',tag=p.name+(p.demo?' (demo)':'')+(old?', '+ago:''),key=[tag,p.spot].join('|');
     if(key!==f.key){f.key=key;f.turn=null;f.e.innerHTML=badge(p,old)+'<b>'+esc(tag)+'</b>';f.edge.innerHTML=badge(p,old);f.e.classList.toggle('old',old);f.we.classList.toggle('old',old)}
     const w=p.way,wkey=w?[w.lat,w.lon,w.name,p.name].join('|'):'';
     if(wkey!==f.wkey){
@@ -1551,12 +1560,17 @@ function startText(){
   $('hint').textContent=invite?invite.name+' invited you to share locations. Tap the button to see what they\'d see.':'Tap Start, then allow location when your phone asks. Set your waypoint before you drive off.';
   $('go').textContent=invite?'See the invite':'Start';
 }
-$('hcopy').onclick=()=>copy(invite?home+'#'+inviteCode(invite):home,$('hcopy'));
+for(const i of['hcopy','hcopy2'])$(i).onclick=()=>copy(invite?home+'#'+inviteCode(invite):home,$(i));
+/* an iPhone keeps saying no until the page is loaded again */
+const stuckOn=()=>fails>1||fails&&PHONE==='iphone';
 function blocked(){
   fails++;if(sharing())share.stop('gps');
   fail('Location is blocked for this page.'+(joining?' Fix that and you\'ll join '+joining.invite.name+'.':' Here\'s how to turn it on.'));
-  $('start').className='start helping';$('help').hidden=false;$('hiphone').hidden=PHONE==='android';$('handroid').hidden=PHONE==='iphone';$('inapp').hidden=true;$('hcopy').hidden=false;
-  $('go').textContent=fails>1?'Reload and try again':'Try again';
+  $('start').className='start helping';$('help').hidden=false;$('hiphone').hidden=PHONE==='android';$('handroid').hidden=PHONE==='iphone';$('inapp').hidden=true;
+  /* already in the real browser: phone settings first, the link last */
+  $('hchat').hidden=$('hcopy').hidden=!INAPP;$('hlast').hidden=$('hcopy2').hidden=INAPP;$('hbrow').textContent=PHONE==='android'?'Chrome':'Safari';
+  const saf=!OTHER;$('hwho').textContent=saf?'Safari Websites':OTHER;$('hsaf').hidden=!saf;$('hmenu').hidden=!saf||ICON;
+  $('go').textContent=stuckOn()?'Reload the page':'Try again';
 }
 if(INAPP){$('inapp').hidden=$('hcopy').hidden=false;$('inapp').textContent='This looks like a browser inside another app. Location often doesn\'t work in those. Tap Copy link, then open '+(PHONE==='iphone'?'Safari':'Chrome')+' and paste it in.'}
 
@@ -1578,7 +1592,7 @@ function begin(){
   try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
   awake();ensureMap();refresh();
 }
-$('go').onclick=()=>{if(fails>1)location.reload();else if(invite&&!joining)openFriends();else start()};
+$('go').onclick=()=>{if(stuckOn())location.reload();else if(invite&&!joining)openFriends();else start()};
 function start(){
   if(!window.isSecureContext||!navigator.geolocation)return fail('GPS only works from the app\'s https link. Open it from the link, not from a saved file.');
   const m=store.get('way',null);if(m&&Date.now()-m.t<216e5)nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area});
