@@ -153,7 +153,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .stats b{display:block;font:700 25px/1.05 var(--dial);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stats span{font-size:13px;color:var(--dim)}
 
-.tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-top:1px solid var(--line)}
+.tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;background:var(--panel);border-top:1px solid var(--line)}
 .tabs button{height:52px;font-size:16px;font-weight:600;color:var(--dim);border-top:3px solid transparent}
 .tabs button[aria-pressed=true]{color:var(--ink);border-top-color:var(--amber)}
 
@@ -254,6 +254,15 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .demo{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:16px;padding:12px}
 .err{color:var(--ink)!important;border:2px solid var(--amber);border-radius:14px;padding:12px 14px}
 @media (orientation:landscape) and (max-height:620px){.start svg{display:none}}
+.hud{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
+.hudflip{display:grid;justify-items:center;transform:scaleY(-1)}.hud.side .hudflip{transform:scaleX(-1)}
+#hudn{font:800 min(68vw,74vh)/.95 var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.hud.three #hudn{font-size:min(46vw,74vh)}
+#hudu{font:800 min(13vw,12vh)/1.1 var(--text)}
+.hud.over{box-shadow:inset 0 0 0 5vmin #fff}
+.hudbar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(16px + var(--sb));background:#1d1915;border-top:2px solid #fff;display:grid;grid-template-columns:1fr 1fr;gap:10px;cursor:default}
+.hudbar button{height:58px;border-radius:14px;border:2px solid #fff;font-weight:700;font-size:19px}.hudbar #hudx{background:#fff;color:#14110e}
+.hudbar p{grid-column:1/-1;margin:0;font-size:16px;line-height:1.4}
+@media (prefers-reduced-motion:no-preference){.hud.over{animation:frame .5s infinite alternate steps(2,jump-none)}@keyframes frame{to{box-shadow:inset 0 0 0 1.500vmin #fff}}}
 @media (prefers-reduced-motion:no-preference){.over .sign circle{animation:pulse .7s infinite alternate}@keyframes pulse{to{stroke-width:14}}}
 </style>
 </head>
@@ -318,7 +327,13 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
     <button data-v="speed" aria-pressed="false">Speed</button>
     <button data-v="both" aria-pressed="true">Both</button>
     <button data-v="map" aria-pressed="false">Map</button>
+    <button id="hudbtn">Windscreen</button>
   </nav>
+</div>
+
+<div class="hud" id="hud" hidden>
+  <div class="hudflip"><b id="hudn">--</b><span id="hudu">km/h</span></div>
+  <div class="hudbar" id="hudbar"><p id="hudnote">Lay the phone flat on the dash, top edge towards the windscreen. Works best at night. Turn your screen brightness right up yourself, the app can't. Set it up before you drive off, and use a proper mount or a grippy mat so the phone can't slide. On P plates your phone has to be in a proper mount. Tap the screen any time to get these buttons back.</p><button id="hudf">Flip</button><button id="hudx">Exit</button></div>
 </div>
 
 <div class="start" id="start">
@@ -364,6 +379,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Your car, for the fuel estimate</p><div class="pair"><label class="field"><input id="burn" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="8"><span>L per 100 km</span></label><label class="field"><input id="price" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="Optional"><span>$ per litre</span></label></div><p class="note" id="burnnote"></p></div>
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
   <div class="row"><p>Friends</p><button class="wide" id="fset">Group, timed link, Ghost Mode</button><p class="note" id="fnote">A group shows you to its members whenever this app is open, until you turn on Ghost Mode or leave. A timed link stops by itself. Nothing is sent while your phone is locked, another app is in front or this one is closed. No history is kept.</p></div>
+  <div class="row"><p>Windscreen mode</p><button class="wide" id="hudset">Show only the speed, mirrored</button><p class="note">For a phone lying flat on the dash, top edge towards the windscreen, so you read the speed in the glass. Tap the screen for Exit and Flip. Works best at night. Turn your screen brightness right up yourself, the app can't. Set it up before you drive off, and use a proper mount or a grippy mat so the phone can't slide. On P plates your phone has to be in a proper mount.</p></div>
   <button class="wide" id="reset">Reset trip</button>
   <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip and the route you planned stay on this phone. The route goes when you arrive or clear it.</p>
   <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.vic.gov.au/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). While a route is on, the app checks it against these lists and your group's reports every minute, and looks here for a newer list. That's not a live feed: a camera nobody has listed or reported won't show. Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
@@ -1594,6 +1610,7 @@ function refresh(){
   $('bars').dataset.n=n;$('gps').textContent=t;
   const l=cfg.limit[cfg.unit],was=over;over=!!l&&v!==null&&v>l;
   $('app').classList.toggle('over',over);
+  hudTick(v);
   if(over&&cfg.beep==='on'&&(!was||now-lastBeep>6000)){lastBeep=now;beep()}
 }
 function beep(notes=[1046,1046]){
@@ -2609,6 +2626,33 @@ function reported(r){
   const b=[agoText(Date.now()-r.t),d,on?'on your route':''].filter(Boolean).join(', ');notice={a:r.by+' reported a camera',b:b?b+'.':'',t:Date.now()};if(cfg.beep==='on'&&cfg.cams==='on')beep([660,880,1175]);
 }
 
+/* ---------- windscreen mode ---------- */
+/* Only the speed, mirrored, for a phone lying flat on the dash. Seen in the glass, the far edge of the phone is at the bottom, so with its top towards the windscreen
+   it has to be upside down mirrored (scaleY). Flip is for the phone lying the other way round (scaleX). Not remembered over a reload: that always comes back to the normal screen */
+let hudBarAt=0;
+const hudUp=()=>!$('hud').hidden;
+function hudOn(){
+  if(!running)return;
+  $('settings').hidden=true;$('hud').hidden=false;$('hudnote').hidden=!!cfg.hudSeen;hudBarAt=cfg.hudSeen?Date.now():Infinity;cfg.hudSeen=1;saveCfg();
+  awake();try{const p=document.documentElement&&document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  refresh();
+}
+function hudOff(){
+  if(!hudUp())return;$('hud').hidden=true;
+  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+}
+/* v = the speed on the dial, null when there is no fresh GPS */
+function hudTick(v){
+  if(!hudUp())return;if(!running)return hudOff();
+  const t=v===null?'--':String(v);$('hudn').textContent=t;$('hudu').textContent=U().name;
+  $('hud').classList.toggle('three',t.length>2);$('hud').classList.toggle('over',over);$('hud').classList.toggle('side',!!cfg.hudFlip);
+  if(Date.now()-hudBarAt>6000)hudBarAt=0;$('hudbar').hidden=!hudBarAt;
+}
+$('hud').onclick=()=>{hudBarAt=hudBarAt?0:Date.now();if(!hudBarAt)$('hudnote').hidden=true;refresh()};
+$('hudx').onclick=e=>{e.stopPropagation();hudOff()};
+$('hudf').onclick=e=>{e.stopPropagation();cfg.hudFlip=!cfg.hudFlip;saveCfg();if(hudBarAt!==Infinity)hudBarAt=Date.now();refresh()};
+$('hudset').onclick=hudOn;
+
 
 /* ---------- GPS ---------- */
 /* fixAt = when the spot was really measured. Phone and GPS clocks can differ, so ages count from the quickest answer so far */
@@ -2677,7 +2721,7 @@ setInterval(keep,5000);window.addEventListener('pagehide',keep);
 
 /* ---------- controls ---------- */
 function view(v){cfg.view=v;saveCfg();$('app').dataset.view=v;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));ensureMap();applyView();navTick();mapNote()}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.v?view(b.dataset.v):hudOn()};
 function segs(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',cfg[s.dataset.set]===b.dataset.o)))}
 document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   const k=s.dataset.set,was=cfg[k];cfg[k]=b.dataset.o;saveCfg();segs();theme();applyView();drawFace();if(k==='toll'&&was!==cfg[k])tolls();else if(k==='aim'&&was!==cfg[k])aimed();else navTick();refresh()});
