@@ -378,7 +378,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       <div class="field stop" id="rw3" hidden><span id="rl3">Stop 3</span><input id="rs3" type="text" aria-labelledby="rl3" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ru3" aria-label="Move stop 3 up">↑</button><button type="button" id="rx3" aria-label="Remove stop 3">×</button></div>
       <div class="field stop" id="rw4" hidden><span id="rl4">Stop 4</span><input id="rs4" type="text" aria-labelledby="rl4" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ru4" aria-label="Move stop 4 up">↑</button><button type="button" id="rx4" aria-label="Remove stop 4">×</button></div>
     </div>
-    <label class="field" id="rtow"><span>To</span><input id="rto" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ruto" aria-label="Move the destination up" hidden>↑</button></label>
+    <label class="field" id="rtow"><span>To</span><input id="rto" aria-label="To" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Suburb, address or place"><button type="button" id="ruto" aria-label="Move the destination up" hidden>↑</button></label>
     <div class="pair two"><button class="wide" type="button" id="radd">+ Add stop</button><button class="wide" type="button" id="rbest" hidden>Best order</button></div>
     <div class="seg" data-set="aim"><button type="button" data-o="fast">Fastest</button><button type="button" data-o="fuel">Least fuel</button></div>
     <div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div>
@@ -953,10 +953,10 @@ function leastFuel(base,others,burn,avoid){
 function tradeText(t,burn,price){
   if(!t)return'';
   if(t.s==='busy')return'Comparing routes for fuel…';
-  if(t.s==='same')return'The fastest way also uses the least fuel';
-  if(t.s==='tie')return'Other ways save next to nothing, so this is the fastest';
-  if(t.s==='none')return'Couldn\'t compare routes for fuel, so this is the fastest';
-  if(t.s==='past')return'Too late to switch to a thriftier way from here';
+  if(t.s==='same')return'The fastest way already uses the least fuel';
+  if(t.s==='tie')return'Other ways save next to nothing, so it stays on the fastest';
+  if(t.s==='none')return'Couldn\'t compare routes for fuel, so it stays on the fastest';
+  if(t.s==='past')return'You\'re past the turn for the way that uses less';
   const m=Math.round(t.more/60),l=t.save*burn,c=money(l,price);
   return'Saves '+(l<.095?'':'about ')+fmtL(l)+(c?' ('+c+')':'')+', '+(m>=1?minText(m)+' longer':m<=-1?minText(-m)+' quicker':'about the same time')+(t.best.toll&&t.base.toll===false?', but it has tolls':t.base.toll&&t.best.toll===false?', and no tolls':'');
 }
@@ -1880,8 +1880,9 @@ function aimed(){
 /* one line about fuel: what choosing Least fuel does, else what the rest of the trip takes */
 function fuelLine(plan){
   const u=nav.fuelLeft(),t=cfg.aim==='fuel'?nav.trade:null;
-  if(t&&(t.s==='busy'||plan))return t.s==='save'?'Least fuel: '+tradeText(t,burn(),cfg.price).replace(/^S/,'s'):tradeText(t,burn(),cfg.price);
-  return u?'Fuel to go: '+fuelText(u,burn(),cfg.price):'';
+  const l=u?fuelText(u,burn(),cfg.price):'';
+  if(t&&(t.s==='busy'||plan))return(l&&t.s!=='busy'?l[0].toUpperCase()+l.slice(1)+'. ':'')+tradeText(t,burn(),cfg.price);
+  return l?'Fuel to go: '+l:'';
 }
 let stopSaid=null;
 const stopName=s=>'stop '+s.n+(s.name?', '+s.name:'');
@@ -1931,6 +1932,7 @@ const MAXSTOPS=4,found={},picked={},kept={},asked=new Map();let searching=false,
 const stopKeys=()=>Array.from({length:nStops},(_,i)=>'s'+(i+1)),fieldKeys=()=>['from',...stopKeys(),'to'],box=k=>$('r'+k),typed=k=>box(k).value.trim();
 const rowName=k=>k==='from'?'Start':k==='to'?'Destination':'Stop '+k[1],samePlace=(a,b)=>a.lat===b.lat&&a.lon===b.lon;
 async function search(q){
+  q=q.replace(/\s+cbd$/i,'');   // "Melbourne CBD" is Melbourne, not the hotel of that name
   const k=norm(q);if(asked.has(k))return asked.get(k);
   const near=trip.last&&!demo?trip.last:{lat:-37.7,lon:144.9},stopper=new AbortController(),late=setTimeout(()=>stopper.abort(),12000);
   const ask=async u=>{const r=await fetch(u,{signal:stopper.signal});if(!r.ok)throw new Error(r.status);return(await r.json()).features};
