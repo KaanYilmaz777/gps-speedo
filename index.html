@@ -410,14 +410,14 @@ function snap(L,C,p,lo,hi,from){
 }
 class Nav{
   constructor(){this.id=0;this.lastReq=-1e12;this.clear()}
-  clear(){this.id++;this.wp=null;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false}
+  clear(){this.id++;this.wp=null;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false;this.gap=0}
   set(wp){this.clear();this.wp=wp;this.state='need'}
   start(now){this.state='busy';this.lastReq=now;this.tries++;return ++this.id}
   got(id,line,dur,loose){
     if(id!==this.id||!line||line.length<2)return false;
     this.line=line;this.cum=[0];
     for(let i=1;i<line.length;i++)this.cum.push(this.cum[i-1]+metres({lat:line[i-1][1],lon:line[i-1][0]},{lat:line[i][1],lon:line[i][0]}));
-    this.total=this.cum[line.length-1];this.dur=dur;this.loose=!!loose;this.at=null;this.state='ok';this.tries=0;this.offSince=0;return true;
+    const z=line[line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.wp);this.total=this.cum[line.length-1];this.dur=dur;this.loose=!!loose;this.at=null;this.state='ok';this.tries=0;this.offSince=0;return true;
   }
   fail(id){if(id===this.id)this.state=this.line?'ok':'fail'}
   track(p,acc,now){
@@ -431,7 +431,8 @@ class Nav{
       if(s.off>wide)this.offSince=this.offSince||now;else this.offSince=0;
     }
     const left=this.line?this.total-this.at.along+(this.offSince?this.at.off:0):this.straight;
-    return {left,mode:this.line?'route':this.state==='fail'?'straight':'wait',
+    /* gap: how far the pin is from where the road ends, 0 when it's close enough not to matter */
+    return {left,gap:this.line&&this.gap>150&&this.straight>150?this.gap:0,mode:this.line?'route':this.state==='fail'?'straight':'wait',
       min:this.line&&this.total?Math.max(1,Math.round(this.dur*(this.total-this.at.along)/this.total/60)):null,
       arrived:this.straight<=Math.max(30,Math.min(acc,60))||(!!this.line&&left<20)};
   }
@@ -538,7 +539,7 @@ function beep(){
 /* ---------- map ---------- */
 const nav=new Nav(),G=$('gl'),touches=new Set();
 let map=null,ready=false,noMap='',follow=true,smooth=null,face=0,camZ=15.5,rot=0,pit=0,camKey='',w=0,h=0,you=null,pin=null;
-let okAt=0,badAt=0,retryAt=0,busyUntil=0,gestDirty=true,trailN=-1,demoRoute=false,arrivedAt=0;
+let okAt=0,badAt=0,retryAt=0,busyUntil=0,gestDirty=true,trailN=-1,demoRoute=false,arrivedAt=0,arrivedGap=0;
 const full=()=>cfg.view==='map';
 const el=(tag,cl,html)=>{const e=document.createElement(tag);e.className=cl;e.innerHTML=html||'';return e};
 /* dark outline first, then the light shape on top, so blips read on any road */
@@ -681,12 +682,12 @@ async function askRoute(){
 }
 function navTick(){
   const now=Date.now(),p=trip.last,r=p&&nav.wp?nav.track(p,p.acc,now):null;
-  if(r&&r.arrived&&!demoRoute){nav.clear();store.set('way',null);arrivedAt=now;drawRoute()}
+  if(r&&r.arrived&&!demoRoute){nav.clear();store.set('way',null);arrivedAt=now;arrivedGap=r.gap;drawRoute()}
   else if(r&&running&&nav.need(now))askRoute();
   const there=now-arrivedAt<6000;
   $('way').hidden=!nav.wp&&!there;$('wayx').hidden=!nav.wp;
-  $('wayd').textContent=there&&!nav.wp?'You\'re there':r?fmtDist(r.left,cfg.unit):'Waypoint set';
-  $('ways').textContent=there&&!nav.wp?'Waypoint cleared':!r?'Waiting for GPS':r.mode==='route'?'about '+(r.min<60?r.min+' min':Math.floor(r.min/60)+' h '+r.min%60+' min'):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
+  $('wayd').textContent=there&&!nav.wp?(arrivedGap?'Nearest road':'You\'re there'):r?fmtDist(r.left,cfg.unit):'Waypoint set';
+  $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':r.mode==='route'?r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':'about '+(r.min<60?r.min+' min':Math.floor(r.min/60)+' h '+r.min%60+' min'):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
   $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);
 }
 G.addEventListener('pointerdown',e=>{
