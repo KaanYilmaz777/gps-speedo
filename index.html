@@ -157,6 +157,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
 .legend div{display:flex;align-items:center;gap:10px;font-size:15px;min-height:42px}
 .legend canvas{width:34px;height:34px;flex:none;background:#3a3c3f;border-radius:9px;padding:3px}
+.trow{margin:20px 0 8px}.note.tight{margin:0}.tkey{width:44px;height:14px;flex:none}
 .note a{color:var(--ink)}
 .wide{width:100%;height:50px;border-radius:12px;background:var(--panel2);font-weight:600;font-size:16px}
 #route{align-items:start}
@@ -268,7 +269,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
   <button class="wide" id="reset">Reset trip</button>
   <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip stays on this phone.</p>
-  <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it. Positions © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). <a href="cameras.json" target="_blank">The list</a> is free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
+  <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.camerassavelives.vic.gov.au/camera-locations/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
   <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed) and the waypoint go to a public route server to work out the way. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>, hosted by FOSSGIS. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
 </section></div>
 
@@ -289,6 +290,13 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <h2>Map icons <button data-close>Done</button></h2>
   <div class="row"><div class="seg" data-set="blips"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
   <div class="legend" id="lgrid"></div>
+  <div class="row trow"><p>Streets approved for mobile cameras</p><div class="seg" data-set="mob"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
+  <p class="note tight">Dotted streets with the car icon are on the Victorian Government's approved list of 17 April 2026. It doesn't mean a camera is there now, and there's no beep for them. About 1 in 10 streets on the list couldn't be placed, so they're missing.</p>
+  <div id="trafbox" hidden>
+    <div class="row trow"><p>Live traffic</p><div class="seg" data-set="traffic"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
+    <div class="legend"><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="13"/><path d="M1 7H43" stroke="#d3122a" stroke-width="9"/></svg>Heavy</div><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="11"/><path d="M3 7H43" stroke="#ffb62e" stroke-width="6" stroke-dasharray="7 7"/></svg>Slow</div><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="11"/><path d="M4 7H43" stroke="#fff" stroke-width="6" stroke-dasharray="3 9"/></svg>Closed</div></div>
+    <p class="note" id="trafnote"></p>
+  </div>
   <p class="note">Restaurants and parking only show when you zoom in on the full map. Places come from OpenStreetMap, so some will be missing or out of date. Hiding the icons doesn't stop camera warnings; that switch is in Settings.</p>
 </section></div>
 
@@ -364,6 +372,7 @@ const W1='#ffffff',FOOD='#ffd98a',SHOP='#bfe3ff';
 const KINDS=[
   {id:'cam',label:'Speed camera',c:'#ffb14d',cam:1,p:[['M2 5.5H15V14.5H2ZM8.5 7.4A2.6 2.6 0 1 1 8.49 7.4Z'],['M16.5 8.5L22 5.5V14.5L16.5 11.5Z'],['M6.8 15.9H10.2V22.5H6.8Z']]},
   {id:'camlight',label:'Camera at traffic lights',c:'#ffb14d',cam:1,p:[['M3 1.5H12V17H3ZM7.5 3A1.5 1.5 0 1 1 7.49 3ZM7.5 7.75A1.5 1.5 0 1 1 7.49 7.75ZM7.5 12.5A1.5 1.5 0 1 1 7.49 12.5Z'],['M13.8 8L21.5 4.5V14.5L13.8 11Z'],['M5.8 18.4H9.2V22.5H5.8Z']]},
+  {id:'mob',label:'Mobile cameras allowed',c:'#ffe3bd',cam:1,p:[['M1.5 17V12.5L4.3 8.2H14L18 12.5H22.5V17ZM5.6 10L4.3 12.4H8.4V10ZM10 10V12.4H15.2L13 10Z'],['M6.5 15.2A2.6 2.6 0 1 1 6.49 15.2Z'],['M17.2 15.2A2.6 2.6 0 1 1 17.19 15.2Z'],['M6 2H11.5V6.4H6Z'],['M12.3 4.2L16 2V6.4Z']]},
   {id:'police',label:'Police station',c:W1,t:cls('police'),p:[['M12 2L20 5V11.5C20 16.5 16.6 20.3 12 22C7.4 20.3 4 16.5 4 11.5V5ZM12 6.6L13.3 10.3L17.2 10.4L14.1 12.8L15.2 16.5L12 14.3L8.8 16.5L9.9 12.8L6.8 10.4L10.7 10.3Z']]},
   {id:'hospital',label:'Hospital',c:W1,t:sub('hospital'),p:[['M4.5 3H9.2V9.7H14.8V3H19.5V21H14.8V14H9.2V21H4.5Z']]},
   {id:'fuel',label:'Petrol',c:W1,t:sub('fuel'),p:[['M4 3H14V21H4ZM6.3 5.5H11.7V10H6.3Z'],['M14 12.5H16V17.2A1.9 1.9 0 0 0 19.8 17.2V8.5L16.8 5.3',2]]},
@@ -381,9 +390,9 @@ const KINDS=[
 ];
 const PAL={
   night:{land:'#2a2b2d',wood:'#29352c',park:'#2f3f32',sand:'#45413a',build:'#343639',water:'#48606f',rail:'#5d6064',edge:'#131415',
-    minor:'#85888c',mid:'#b4b7ba',main:'#d0d2d4',big:'#e8e9eb',air:'#6e7175',text:'#ffffff',halo:'#131415',route:'#b35cff',routeEdge:'#22073a',trail:'#6cc4ff'},
+    minor:'#85888c',mid:'#b4b7ba',main:'#d0d2d4',big:'#e8e9eb',air:'#6e7175',text:'#ffffff',halo:'#131415',route:'#b35cff',routeEdge:'#22073a',trail:'#6cc4ff',mob:'#0b0a09',slow:'#ffb62e',jam:'#d3122a',shut:'#ffffff',trafEdge:'#0b0a09'},
   day:{land:'#d7d6d2',wood:'#bccbb3',park:'#c3d4b8',sand:'#e6dcc0',build:'#c6c4bf',water:'#8fb2c8',rail:'#9a9893',edge:'#77787a',
-    minor:'#f6f6f4',mid:'#ffffff',main:'#ffffff',big:'#ffffff',air:'#a9aaab',text:'#17181a',halo:'#ffffff',route:'#7a1fd1',routeEdge:'#ffffff',trail:'#0a63c2'}
+    minor:'#f6f6f4',mid:'#ffffff',main:'#ffffff',big:'#ffffff',air:'#a9aaab',text:'#17181a',halo:'#ffffff',route:'#7a1fd1',routeEdge:'#ffffff',trail:'#0a63c2',mob:'#17181a',slow:'#ffb62e',jam:'#c00d24',shut:'#ffffff',trafEdge:'#0b0a09'}
 };
 const ROADS=['motorway','trunk','primary','secondary','tertiary','minor','service','busway','raceway','track'];
 const LABELS=['road-names','suburbs','towns'];
@@ -412,7 +421,7 @@ function mapStyle(p){
   const empty=()=>({type:'geojson',data:{type:'FeatureCollection',features:[]}});
   const hi=KINDS.filter(k=>!k.low&&!k.air&&!k.cam),lo=KINDS.filter(k=>k.low);
   return {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
-    sources:{omt:{type:'vector',url:PLANET},trail:empty(),route:empty(),cams:empty()},
+    sources:{omt:{type:'vector',url:PLANET},trail:empty(),route:empty(),cams:empty(),mob:empty(),traffic:empty()},
     layers:[
       {id:'land',type:'background',paint:{'background-color':p.land}},
       V('wood','fill','landcover',['all',poly,cls('wood')],{'fill-color':p.wood}),
@@ -426,10 +435,14 @@ function mapStyle(p){
       V('rail','line','transportation',['all',line,['==',['get','class'],'rail'],['!=',['get','brunnel'],'tunnel']],{'line-color':p.rail,'line-width':['interpolate',['linear'],['zoom'],11,1,17,4],'line-dasharray':[2,1.5]},{minzoom:11}),
       V('road-edge','line','transportation',road,{'line-color':p.edge,'line-width':roadWidth(3.2),'line-opacity':dim},{layout:Object.assign({'line-sort-key':order},round)}),
       V('roads','line','transportation',road,{'line-color':colour,'line-width':roadWidth(0),'line-opacity':dim},{layout:Object.assign({'line-sort-key':order},round)}),
+      {id:'mob-line',type:'line',source:'mob',minzoom:11,layout:Object.assign({visibility:'none'},round),paint:{'line-color':p.mob,'line-width':['interpolate',['linear'],['zoom'],11,1.6,14,2.8,17,5],'line-dasharray':[.1,2.6]}},
       {id:'trail',type:'line',source:'trail',layout:round,paint:{'line-color':p.trail,'line-width':4.5,'line-dasharray':[.1,1.9]}},
       {id:'route-edge',type:'line',source:'route',filter:['!=',['get','straight'],1],layout:round,paint:{'line-color':p.routeEdge,'line-width':['interpolate',['linear'],['zoom'],10,8,16,17]}},
       {id:'route',type:'line',source:'route',filter:['!=',['get','straight'],1],layout:round,paint:{'line-color':p.route,'line-width':['interpolate',['linear'],['zoom'],10,5,16,12]}},
       {id:'route-straight',type:'line',source:'route',filter:['==',['get','straight'],1],layout:{'line-join':'round'},paint:{'line-color':p.route,'line-width':5,'line-dasharray':[2,2]}},
+      ...[['traffic-edge',['>',['get','l'],1],p.trafEdge,[4.5,8,13]],['traffic-slow',['==',['get','l'],2],p.slow,[2.4,4,6.5],[1.1,1.1]],['traffic-jam',['==',['get','l'],3],p.jam,[3,6,10]],['traffic-shut',['==',['get','l'],4],p.shut,[2.4,4,6.5],[.5,1.5]]].map(([id,filter,c,n,dash])=>
+        ({id,type:'line',source:'traffic',filter,layout:{'line-join':'round','line-cap':dash?'butt':'round',visibility:'none'},paint:Object.assign({'line-color':c,'line-width':['interpolate',['linear'],['zoom'],10,n[0],13,n[1],16,n[2]],
+          'line-offset':['interpolate',['linear'],['zoom'],10,-1.5,13,-3,16,-6]},dash?{'line-dasharray':dash}:{})})),   // kept to the left, the side you drive on
       V('road-names','symbol','transportation_name',['all',line,cls('motorway','trunk','primary','secondary')],ink,{minzoom:13,layout:Object.assign(txt(13),{'symbol-placement':'line','symbol-spacing':420})}),
       V('suburbs','symbol','place',cls('suburb','quarter','village','hamlet'),ink,{minzoom:11,maxzoom:16,layout:txt(15)}),
       V('towns','symbol','place',cls('city','town'),ink,{maxzoom:14,layout:txt(18)}),
@@ -437,6 +450,7 @@ function mapStyle(p){
       blipLayer('blips-mini',hi,16,.92,13.5),
       blipLayer('blips-full',hi,10,1,13.5),
       {id:'airports',type:'symbol',source:'omt','source-layer':'aerodrome_label',minzoom:8,filter:['has','iata'],layout:{'icon-image':'b-airport','icon-padding':10,visibility:'none'}},
+      {id:'mob-icon',type:'symbol',source:'mob',minzoom:12.5,layout:{'symbol-placement':'line','symbol-spacing':300,'icon-image':'b-mob','icon-size':.8,'icon-rotation-alignment':'viewport','icon-pitch-alignment':'viewport','icon-padding':6,visibility:'none'}},
       {id:'cams',type:'symbol',source:'cams',minzoom:10,layout:{'icon-image':['match',['get','k'],'r','b-camlight','b-cam'],'icon-size':['interpolate',['linear'],['zoom'],10,.5,14,1.05],'icon-allow-overlap':true,'icon-padding':2,visibility:'none'}}
     ]};
 }
@@ -453,6 +467,13 @@ function snap(L,C,p,lo,hi,from){
   }
   return b;
 }
+/* a suburb has no exact address, so don't drive past it and back to reach its middle on the far side of a divided road:
+   stop where the route first comes within 80 m of its own end */
+function shorten(L){
+  const z=L[L.length-1],e={lat:z[1],lon:z[0]},C=[0];for(let i=1;i<L.length;i++)C.push(C[i-1]+metres({lat:L[i-1][1],lon:L[i-1][0]},{lat:L[i][1],lon:L[i][0]}));
+  for(let i=1;i<L.length;i++){const s=snap(L.slice(i-1,i+1),[0,C[i]-C[i-1]],e,-1,1e12);if(s.off<=80)return C[i-1]+s.along>200?[...L.slice(0,i),s.at]:L}
+  return L;
+}
 class Nav{
   constructor(){this.id=0;this.lastReq=-1e12;this.clear()}
   clear(){this.id++;this.wp=null;this.line=null;this.state='none';this.tries=0;this.at=null;this.offSince=0;this.straight=0;this.loose=false;this.gap=0;this.from=null;this.moving=0}
@@ -461,6 +482,10 @@ class Nav{
   start(now){this.state='busy';this.lastReq=now;this.tries++;return ++this.id}
   got(id,line,dur,loose){
     if(id!==this.id||!line||line.length<2)return false;
+    const long=l=>l.reduce((a,c,i)=>i?a+metres({lat:l[i-1][1],lon:l[i-1][0]},{lat:c[1],lon:c[0]}):0,0),was=long(line);
+    if(this.wp.area)line=shorten(line);
+    if(this.from&&this.from.area)line=shorten(line.slice().reverse()).reverse();
+    if(was)dur*=long(line)/was;
     this.line=line;this.cum=[0];
     for(let i=1;i<line.length;i++)this.cum.push(this.cum[i-1]+metres({lat:line[i-1][1],lon:line[i-1][0]},{lat:line[i][1],lon:line[i][0]}));
     const z=line[line.length-1];this.gap=metres({lat:z[1],lon:z[0]},this.wp);
@@ -563,6 +588,22 @@ class Cams{
     return {d:b.d,k:b.c[2],demo:!!b.c[4],fresh:last===undefined||now-last>120000};
   }
 }
+/* ---------- streets where mobile cameras are approved ---------- */
+/* street shapes are packed in the usual encoded-polyline way, 5 decimals */
+function unpack(s){
+  const o=[];let i=0,y=0,x=0;const n=()=>{let r=0,b=0,c;do{c=s.charCodeAt(i++)-63;r|=(c&31)<<b;b+=5}while(c>=32);return r&1?~(r>>1):r>>1};
+  while(i<s.length){y+=n();x+=n();o.push([x/1e5,y/1e5])}return o;
+}
+/* ---------- live traffic ---------- */
+/* Address of our own small file of slow roads: {t: seconds, s: [[2 slow | 3 heavy | 4 closed, [[lon,lat],...]], ...]}.
+   Empty = no feed yet: nothing is shown and the switch stays out of sight. */
+const TRAFFIC='';
+const TRAFFICLAYERS=['traffic-edge','traffic-slow','traffic-jam','traffic-shut'];
+/* null when it is too old to trust */
+function trafficShapes(j,now){
+  if(!j||!Array.isArray(j.s)||!(now/1000-j.t<1500))return null;
+  return {type:'FeatureCollection',features:j.s.filter(s=>s[0]>=2&&s[0]<=4&&Array.isArray(s[1])&&s[1].length>1).map(s=>({type:'Feature',properties:{l:s[0]},geometry:{type:'LineString',coordinates:s[1]}}))};
+}
 /* documented at developers.google.com/waze/deeplinks */
 const wazeUrl=w=>`https://waze.com/ul?ll=${w.lat.toFixed(6)},${w.lon.toFixed(6)}&navigate=yes`;
 function fmtDist(m,unit){
@@ -591,7 +632,7 @@ const DEMO=[[-38.54214,143.9763],[-38.54221,143.97611],[-38.54205,143.976],[-38.
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('gs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('gs.'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},zoom:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',used:false},store.get('cfg',{}));
+const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},zoom:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',used:false},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',cfg);
 let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, lock=null, audio=null, over=false, lastBeep=0;
 const U=()=>UNITS[cfg.unit];
@@ -681,7 +722,7 @@ function ensureMap(){
   you=new maplibregl.Marker({element:el('div','you',YOU),rotationAlignment:'map',pitchAlignment:'map',subpixelPositioning:true}).setLngLat([p.lon,p.lat]).addTo(map);
   map.once('style.load',()=>{
     KINDS.forEach(k=>{if(!map.hasImage('b-'+k.id))map.addImage('b-'+k.id,paintIcon(k,84).getContext('2d').getImageData(0,0,84,84),{pixelRatio:3})});
-    ready=true;trailN=-1;applyView();drawTrail();drawRoute();drawCams();
+    ready=true;trailN=-1;applyView();drawTrail();drawRoute();drawCams();drawTraffic();
   });
   map.on('data',e=>{if(e.sourceId==='omt'&&e.tile)okAt=Date.now()});
   map.on('error',e=>{if(e.sourceId==='omt')badAt=Date.now()});
@@ -700,7 +741,7 @@ function gestures(){
 function applyView(){
   camKey='';if(!ready)return;
   const f=full(),on=cfg.blips==='on',vis=(id,v)=>map.setLayoutProperty(id,'visibility',v?'visible':'none');
-  vis('blips-mini',on&&!f);vis('blips-full',on&&f);vis('blips-low',on&&f);vis('airports',on);vis('cams',on);LABELS.forEach(l=>vis(l,f));
+  vis('blips-mini',on&&!f);vis('blips-full',on&&f);vis('blips-low',on&&f);vis('airports',on);vis('cams',on);for(const l of['mob-line','mob-icon'])vis(l,on&&cfg.mob==='on');loadMob();TRAFFICLAYERS.forEach(l=>vis(l,TRAFFIC&&cfg.traffic==='on'));LABELS.forEach(l=>vis(l,f));
   if(!f&&!follow)setFollow(true);
   gestures();overlays();
 }
@@ -790,7 +831,27 @@ function camTick(newFix){
   const i=camUp.k==='r'?'camlight':'cam';if(i!==camIcon){camIcon=i;$('cami').innerHTML='';$('cami').append(paintIcon(KINDS.find(k=>k.id===i),84))}
   $('camd').textContent=fmtDist(camUp.d,cfg.unit);$('camn').textContent=camUp.demo?'Demo camera':CAMNAME[camUp.k];
 }
-window.addEventListener('online',()=>{if(!camList.length)loadCams()});
+window.addEventListener('online',()=>{if(!camList.length)loadCams();loadMob()});
+/* ---------- streets where mobile cameras are approved ---------- */
+let mobState=0;
+async function loadMob(){
+  if(mobState||!ready||cfg.mob!=='on')return;mobState=1;
+  try{
+    const j=await(await fetch('mobile.json')).json();
+    map.getSource('mob').setData({type:'FeatureCollection',features:j.roads.map(r=>({type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:r.map(unpack)}}))});
+  }catch(e){mobState=0}
+}
+/* ---------- traffic ---------- */
+let trafAt=0,traf=null;
+function drawTraffic(){
+  const s=trafficShapes(traf,Date.now());if(ready)map.getSource('traffic').setData(s||{type:'FeatureCollection',features:[]});
+  $('trafnote').textContent=s?'As of '+new Date(traf.t*1000).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})+'. Roads with no mark are either clear or not measured.':'No live traffic right now.';
+}
+async function trafTick(){
+  if(!TRAFFIC||cfg.traffic!=='on'||!running||cfg.view==='speed'||document.visibilityState!=='visible'||Date.now()-trafAt<120000)return;
+  trafAt=Date.now();try{const r=await fetch(TRAFFIC,{cache:'no-cache'});if(r.ok)traf=await r.json()}catch(e){}
+  drawTraffic();
+}
 function mapNote(){
   const now=Date.now(),bad=badAt&&badAt>=okAt;let t='';
   if(noMap)t=noMap;
@@ -916,7 +977,7 @@ $('north').onclick=()=>{cfg.headUp=!cfg.headUp;reface()};
 $('tilt').onclick=()=>{cfg.tilt=!cfg.tilt;reface()};
 $('key').onclick=()=>{
   if(!$('lgrid').children.length)KINDS.forEach(k=>{const d=el('div','');d.append(paintIcon(k,84),el('span','',k.label));$('lgrid').append(d)});
-  segs();$('legend').hidden=false;
+  $('trafbox').hidden=!TRAFFIC;segs();$('legend').hidden=false;
 };
 
 
@@ -993,7 +1054,7 @@ let seen=0;
   if(cfg.view!=='map')needle(fresh&&trip.speed?trip.speed*U().k:0);
   if(cfg.view!=='speed')cam();
 })(0);
-setInterval(()=>{ensureMap();navTick();camTick();mapNote();refresh()},1000);
+setInterval(()=>{ensureMap();navTick();camTick();trafTick();mapNote();refresh()},1000);
 loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

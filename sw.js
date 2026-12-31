@@ -1,4 +1,4 @@
-const V='gs-7',LIB=['maplibre-gl-5.24.2.js','maplibre-gl-5.24.2.css'],F=['./','index.html','manifest.webmanifest','icon-192.png','icon-180.png','cameras.json',...LIB];
+const V='gs-8',LIB=['maplibre-gl-5.24.2.js','maplibre-gl-5.24.2.css'],F=['./','index.html','manifest.webmanifest','icon-192.png','icon-180.png','cameras.json','mobile.json',...LIB];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gs-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
