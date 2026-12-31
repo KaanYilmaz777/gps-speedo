@@ -254,6 +254,10 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .demo{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:16px;padding:12px}
 .err{color:var(--ink)!important;border:2px solid var(--amber);border-radius:14px;padding:12px 14px}
 @media (orientation:landscape) and (max-height:620px){.start svg{display:none}}
+.logsum{margin:0 0 16px;background:var(--panel2);border-radius:14px;padding:12px 14px}.logsum b{display:block;font-size:19px}.logsum span{font-size:17px;line-height:1.4}
+#logold p{margin:0 0 6px;font-size:15px;line-height:1.4;color:var(--dim)}#logold:not(:empty){margin-bottom:16px}
+.drv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.drv b{display:block;font-size:16px}.drv span{font-size:15px;line-height:1.35;color:#d3c7b7}
+.drv button{height:44px;padding:0 13px;border-radius:11px;background:var(--panel2);font-weight:600;font-size:15px}#logwipe{margin-top:14px}
 .hud{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
 .hudflip{display:grid;justify-items:center;transform:scaleY(-1)}.hud.side .hudflip{transform:scaleX(-1)}
 #hudn{font:800 min(68vw,74vh)/.95 var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.hud.three #hudn{font-size:min(46vw,74vh)}
@@ -378,10 +382,11 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Routes</p><div class="seg" data-set="aim"><button type="button" data-o="fast">Fastest</button><button type="button" data-o="fuel">Least fuel</button></div><div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div></div>
   <div class="row"><p>Your car, for the fuel estimate</p><div class="pair"><label class="field"><input id="burn" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="8"><span>L per 100 km</span></label><label class="field"><input id="price" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="Optional"><span>$ per litre</span></label></div><p class="note" id="burnnote"></p></div>
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
-  <div class="row"><p>Friends</p><button class="wide" id="fset">Group, timed link, Ghost Mode</button><p class="note" id="fnote">A group shows you to its members whenever this app is open, until you turn on Ghost Mode or leave. A timed link stops by itself. Nothing is sent while your phone is locked, another app is in front or this one is closed. No history is kept.</p></div>
+  <div class="row"><p>Friends</p><button class="wide" id="fset">Group, timed link, Ghost Mode</button><p class="note" id="fnote">A group shows you to its members whenever this app is open, until you turn on Ghost Mode or leave. A timed link stops by itself. Nothing is sent while your phone is locked, another app is in front or this one is closed. Friends never get a history or your trip log.</p></div>
+  <div class="row"><p>Trip log</p><div class="seg" data-set="log"><button data-o="on">On</button><button data-o="off">Off</button></div><button class="wide" id="logbtn" style="margin-top:9px">Open trip log</button><p class="note">Every drive's distance, time and fuel, with a total per month. Only while this app is open on your screen.</p></div>
   <div class="row"><p>Windscreen mode</p><button class="wide" id="hudset">Show only the speed, mirrored</button><p class="note">For a phone lying flat on the dash, top edge towards the windscreen, so you read the speed in the glass. Tap the screen for Exit and Flip. Works best at night. Turn your screen brightness right up yourself, the app can't. Set it up before you drive off, and use a proper mount or a grippy mat so the phone can't slide. On P plates your phone has to be in a proper mount.</p></div>
   <button class="wide" id="reset">Reset trip</button>
-  <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip and the route you planned stay on this phone. The route goes when you arrive or clear it.</p>
+  <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip with the line you've driven, the route you planned and the trip log stay on this phone. The route goes when you arrive or clear it, the line when you tap Reset trip.</p>
   <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.vic.gov.au/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). While a route is on, the app checks it against these lists and your group's reports every minute, and looks here for a newer list. That's not a live feed: a camera nobody has listed or reported won't show. Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
   <p class="note">Fastest skips detours of several km that save only a minute or two. Least fuel compares a handful of other ways, leg by leg, and switches when one clearly uses less. The fuel figure is an estimate, not a measurement: distance, the speed expected on each stretch (with slowing down for turns and junctions) and hills. It doesn't know about traffic, red lights, wind, air con, a load or how you drive, so the real figure can easily be a third higher in town. How speed changes it is based on <a href="https://tedb.ornl.gov/fotw/982/" target="_blank" rel="noopener">74 cars measured by Oak Ridge National Laboratory</a> and on what car fuel labels say about town and open road.</p>
   <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed), any stops and the waypoint go to a public route server to work out the way, and again if you leave the route. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla</a>, hosted by FOSSGIS in Germany. If it doesn't answer, they go to <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> instead, which can't check for tolls. Which roads have tolls comes from OpenStreetMap, so watch the signs too. No tolls is passed on when you open Waze; otherwise Waze uses its own toll setting. Waze takes one place at a time, so with stops it opens the next one. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
@@ -429,7 +434,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       <dt>Who</dt><dd id="gwho"></dd>
       <dt>Ghost Mode</dt><dd>One switch, for you only. Nobody sees you and you see nobody. It stays on until you turn it off.</dd>
       <dt>Camera here</dt><dd>Only when you tap it: that spot, your name and the time go to the group for 2 hours, also to people who open the app later.</dd>
-      <dt>Not sent</dt><dd>Your speed, your trip and where you've been. And nothing at all while your phone is locked, another app is in front or this one is closed.</dd>
+      <dt>Not sent</dt><dd>Your speed, your trip, your trip log and where you've been. And nothing at all while your phone is locked, another app is in front or this one is closed.</dd>
       <dt>How it travels</dt><dd>Scrambled on your phone, so only people in the group can read it. It goes through free public relays run by volunteers, which also keep the scrambled member list, and camera reports for 2 hours. They can see your internet address and when messages pass, not your name or where you are. Others with the link can see the name you typed, nothing more.</dd>
     </dl>
     <p class="note tight" id="gswap" hidden></p>
@@ -470,7 +475,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
     <dl class="terms">
       <dt>They see</dt><dd>Where you are live, which way you're heading, your waypoint and its name, and the name you typed. If your phone only knows roughly where you are, they see that it's rough.</dd>
       <dt>Both ways</dt><dd>You only see each other when both phones have location on. If one hasn't, the other is told.</dd>
-      <dt>Not sent</dt><dd>Your speed, your trip and where you've been.</dd>
+      <dt>Not sent</dt><dd>Your speed, your trip, your trip log and where you've been.</dd>
       <dt>Who</dt><dd><span id="fwho"></span> Others with the link can see the name you typed, nothing more.</dd>
       <dt>It stops</dt><dd>At the time you picked, when you tap Stop, or when you close the app. <span id="fends"></span></dd>
       <dt>It pauses</dt><dd>When your phone locks or another app is in front. Friends then see your last spot and how old it is.</dd>
@@ -489,6 +494,21 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <p class="rmsg" id="spmsg" role="status" hidden></p>
   <button class="go rgo" id="spgo" hidden>Share this spot</button>
   <button class="go rgo" id="spgone" hidden>Gone</button>
+</section></div>
+
+<div class="sheet" id="log" hidden><section role="dialog" aria-label="Trip log">
+  <h2>Trip log <button data-close>Close</button></h2>
+  <div class="logsum"><b id="logmon"></b><span id="logsum"></span></div>
+  <p class="lead" id="lognow" hidden></p>
+  <p class="lead" id="logoff" hidden>The log is off, so new drives aren't added. You can turn it on in Settings.</p>
+  <div id="logold"></div>
+  <p class="rmsg" id="logmsg" role="status" hidden></p>
+  <div id="loglist"></div>
+  <button class="wide" id="logwipe" hidden>Delete all drives</button>
+  <p class="note">A drive is added by itself once you've parked for 10 minutes, or the next time you open the app. Short stops don't split it, and moves under 500 metres don't count.</p>
+  <p class="note">It only sees what happens while this app is open on your screen. If your phone locks or another app is in front for a while, the gap is filled with a straight line, so the drive says "about". It can't tell your car from a bus, a train or a mate's car.</p>
+  <p class="note">Fuel is an estimate from distance and speed with your own figure from Settings. It leaves out hills, traffic, air con and how you drive.</p>
+  <p class="note">The log holds numbers only, no places, and stays on this phone. Nobody in your group can see it. In Safari it can get wiped if you use Safari for 7 days without opening this app, so the Home Screen icon is the safer place. Safari and the icon each keep a log of their own.</p>
 </section></div>
 
 <div class="sheet" id="legend" hidden><section role="dialog" aria-label="Map icons">
@@ -1553,13 +1573,102 @@ function camText(r,unit,now,short){
 }
 const names2=l=>l.length<3?l.join(' and '):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
 
+/* ---------- drives: for the trip log and the parked car ---------- */
+/* Works out from the GPS when a drive starts and ends and where the car stopped. Distance comes from the trip counter, only gaps are filled in here.
+   ROLL = faster than a walk. It has to last 6 seconds, because one jump of a weak GPS looks fast for up to 4.5. FAST = on the road for sure, LOT = more than a jog.
+   PARK = this long without driving ends a drive, so lights and petrol don't. LONG = after this a closed app never picks a drive up again. SURE = watched standing this long = parked */
+const ROLL=2.5,LOT=3.5,FAST=5,PARK=6e5,LONG=72e5,SURE=18e4;
+class Drives{
+  /* d = the open drive, numbers only. car = {lat, lon, acc, t, k: 'seen' | 'park' | 'hand'} */
+  constructor(d,car){
+    this.d=d||null;this.car=car||null;this.held=!!car&&car.k!=='seen';this.froze=!!car;this.watch=-1e12;this.live=false;
+    this.m=d?d.m:0;this.u=d?d.u:0;this.cm=this.cs=this.sat=this.quiet=0;this.good=this.run=this.still=this.slow=this.end=null;
+  }
+  tot(){return{m:this.m,u:this.u+fuelUnits([[this.cm,this.cs]])}}
+  state(){return this.d&&Object.assign({},this.d,this.tot())}
+  zero(){this.m=this.u=this.cm=this.cs=this.sat=0}
+  finish(){
+    const d=this.d,e=d.end;this.d=this.run=this.still=this.slow=this.end=null;this.live=false;this.quiet=0;this.zero();
+    return d.go&&!d.skip&&e.m>=500?{t:d.t,s:Math.round((e.t-d.t)/1000),m:Math.round(e.m),u:e.u,a:e.loose?1:0}:null;
+  }
+  /* f = {t, lat, lon, acc}, v = speed or null, step = metres the trip counter just added, back = [lat, lon] where the trip line ended before a restart. Returns a finished drive or null */
+  fix(f,v,step,back){
+    if(!(f.acc<=60))return null;   // too rough to go by. The next good spot bridges it
+    const g=this.good||(this.d?{t:this.d.at,acc:20,lat:back?back[0]:f.lat,lon:back?back[1]:f.lon}:null),gap=g?Math.max(0,(f.t-g.t)/1000):0,far=g?metres(g,f):0;
+    let out=null,add=step;this.quiet=0;this.good={t:f.t,lat:f.lat,lon:f.lon,acc:f.acc};
+    if(gap*1000>PARK&&!(gap*1000<=LONG&&far/gap>=FAST)){if(this.d)out=this.finish();add=0;this.run=this.still=this.slow=null;this.zero()}
+    else if(gap>10&&far>Math.max(30,f.acc+g.acc)&&far/gap<=70){add=Math.max(step,far);if(this.d&&far>100)this.d.loose=1}
+    /* time standing counts for fuel up to 2 minutes, then the engine is probably off */
+    const idle=v===0||gap>30&&far/gap<1;let sec=gap;if(idle){this.sat+=gap;sec=Math.max(0,Math.min(gap,120-this.sat+gap))}else this.sat=0;
+    if(!out&&gap*1000<=LONG){this.m+=add;this.cm+=add;this.cs+=sec}
+    if(this.cm>=500){this.u+=fuelUnits([[this.cm,this.cs]]);this.cm=this.cs=0}
+    const at={t:f.t,lat:f.lat,lon:f.lon,acc:f.acc};
+    if(v!==null&&v>=ROLL)this.rolling(at,v);else if(v!==null)this.slowly(at,v,gap);
+    const d=this.d;if(d){d.at=f.t;if(f.t-d.end.t>=PARK)out=this.finish()||out}
+    return out;
+  }
+  rolling(at,v){
+    this.still=null;const s=this.slow;
+    const r=this.run||(this.run=Object.assign({},s&&at.t-s.t<15e3?s:Object.assign({},at,this.tot()),{on:at.t,fast:0,top:0}));
+    r.top=Math.max(r.top,v);r.fast=v>=FAST?r.fast+1:0;const gone=metres(r,at);
+    if(at.t-r.on<6000||gone<30+r.acc/2)return;
+    let d=this.d;const sure=r.fast>=3&&gone>=60;
+    if(!d)d=this.d={t:r.t,go:0,stood:0,loose:0};
+    else if(d.stood){
+      /* back on the road from the same spot: a walk or GPS wobble in between isn't driving */
+      const e=this.end,w=e&&metres(e,r)<80?r.m-e.m-metres(e,r):0;if(w>0){this.m-=w;r.m-=w}
+      d.stood=0;
+    }
+    if(sure)d.go=1;this.live=this.live||!!d.go;this.stop(at,this.tot());
+    if(!d.go)return;
+    if(this.held?sure:!this.froze||r.top>=LOT){this.held=this.froze=false;this.watch=0;this.car={lat:at.lat,lon:at.lon,acc:at.acc,t:at.t,k:'seen'}}
+    else if(!this.held)this.watch=-1e12;   // something moved, so it can't be sure any more that the car is where it stood
+  }
+  stop(p,n){this.end=Object.assign({},p,n);this.d.end={t:p.t,m:n.m,u:n.u,loose:this.d.loose}}
+  slowly(at,v,gap){
+    this.run=null;const d=this.d;if(!d)this.zero();
+    this.slow=Object.assign({},at,this.tot());
+    if(v===0)this.still=this.still||this.slow;else this.still=null;
+    if(!d)return;const s=this.still;
+    if(s&&!d.stood&&at.t-s.t>=1e4&&s.t-d.end.t<18e4){
+      d.stood=1;this.stop({t:s.t,lat:s.lat,lon:s.lon,acc:s.acc},{m:s.m,u:s.u});
+      if(d.go&&!this.held&&!this.froze){this.froze=true;this.watch=at.t-s.t;this.car={lat:s.lat,lon:s.lon,acc:s.acc,t:s.t,k:'seen'};return}
+    }
+    if(d.go&&this.froze&&!this.held&&this.car){this.watch=gap<=30?this.watch+gap*1000:-1e12;if(this.watch>=SURE){this.car=Object.assign({},this.car,{k:'park'});this.held=true}}
+  }
+  /* ms = how long the app has been open since the last call. No GPS all that time, as in a garage, ends the drive too */
+  tick(ms){if(!this.d)return null;this.quiet+=ms;return this.quiet>=PARK?this.finish():null}
+  /* set by hand, or cleared. Stays like that until the next real drive */
+  put(car){this.car=car;this.held=true}
+}
+/* a finished drive the way it's kept: t = start, s = seconds, m = metres, l = litres, b = L per 100 km and p = price that applied then, c = cost, a = distance partly bridged */
+function logEntry(d,burn,price){
+  const l=d.u*burn,o={t:d.t,s:d.s,m:d.m,l:Math.round(l*100)/100,b:burn};
+  if(price){o.p=price;o.c=Math.round(l*price*100)/100}if(d.a)o.a=1;return o;
+}
+const monthOf=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()},monthName=k=>new Date(Math.floor(k/12),k%12,15).toLocaleDateString('en-AU',{month:'long',year:'numeric'});
+/* newest first: [{k, n, m, l, c, priced, a}] */
+function logMonths(list){
+  const o=new Map();for(const d of list){const k=monthOf(d.t),x=o.get(k)||{k,n:0,m:0,l:0,c:0,priced:0,a:0};x.n++;x.m+=d.m;x.l+=d.l;if(d.c!=null){x.c+=d.c;x.priced++}if(d.a)x.a=1;o.set(k,x)}
+  return[...o.values()].sort((a,b)=>b.k-a.k);
+}
+const litres=l=>(l<.095?'under 0.1 L':'about '+fmtL(l)),dollars=c=>'$'+c.toFixed(2);
+const sumText=(x,unit)=>x.n+' drive'+(x.n===1?'':'s')+', '+(x.a?'about ':'')+fmtDist(x.m,unit)+', '+litres(x.l)+(x.priced?', '+dollars(x.c)+(x.priced<x.n?' for the '+x.priced+' with a petrol price':''):'');
+const driveText=(d,unit)=>(d.a?'about ':'')+fmtDist(d.m,unit)+', '+minText(Math.max(1,Math.round(d.s/60)))+', '+litres(d.l)+(d.c!=null?', '+dollars(d.c):'');
+const dayOf=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+function dayName(t,now){const n=Math.round((dayOf(now)-dayOf(t))/864e5),d=new Date(t);return n===0?'today':n===1?'yesterday':d.toLocaleDateString('en-AU',Object.assign({weekday:'short',day:'numeric',month:'short'},d.getFullYear()!==new Date(now).getFullYear()?{year:'numeric'}:{}))}
+/* ---------- the way back to the car ---------- */
+const WINDS=['north','north-east','east','south-east','south','south-west','west','north-west'],windOf=b=>WINDS[Math.round(b/45)%8];
+/* walking directions only leave the phone when you tap this */
+const walkUrl=(c,phone)=>phone==='iphone'?`https://maps.apple.com/?daddr=${c.lat.toFixed(6)},${c.lon.toFixed(6)}&dirflg=w`:`https://www.google.com/maps/dir/?api=1&destination=${c.lat.toFixed(6)},${c.lon.toFixed(6)}&travelmode=walking`;
+
 /*CORE-END*/
 
 const DEMO=[[-38.54214,143.9763],[-38.54221,143.97611],[-38.54205,143.976],[-38.54154,143.97581],[-38.5417,143.97571],[-38.54195,143.97576],[-38.54219,143.97587],[-38.54239,143.97587],[-38.54257,143.97581],[-38.54277,143.97599],[-38.54306,143.97624],[-38.54326,143.97651],[-38.54337,143.97678],[-38.54355,143.97786],[-38.54361,143.97814],[-38.5438,143.9786],[-38.54397,143.97893],[-38.54418,143.97945],[-38.54466,143.98063],[-38.54484,143.98094],[-38.54508,143.9812],[-38.54523,143.98141],[-38.54534,143.98156],[-38.54548,143.9818],[-38.54572,143.9823],[-38.54588,143.98258],[-38.54629,143.98316],[-38.54649,143.98348],[-38.54685,143.98406],[-38.54704,143.98441],[-38.5472,143.9847],[-38.54728,143.98492],[-38.5474,143.98521],[-38.54755,143.98553],[-38.5477,143.98563],[-38.54795,143.98564],[-38.54888,143.98549],[-38.54948,143.98538],[-38.54969,143.98534],[-38.54989,143.9853],[-38.55074,143.98512],[-38.551,143.98502],[-38.55121,143.98487],[-38.55145,143.98461],[-38.55168,143.98434],[-38.5518,143.9842],[-38.55206,143.98399],[-38.5523,143.98386],[-38.55255,143.98377],[-38.5528,143.98373],[-38.55296,143.98371],[-38.55315,143.98368],[-38.55331,143.98358],[-38.55346,143.98337],[-38.55364,143.98317],[-38.5538,143.98302],[-38.55392,143.98289],[-38.55405,143.98265],[-38.55416,143.98239],[-38.55425,143.98221],[-38.55454,143.98197],[-38.5547,143.98177],[-38.55483,143.98157],[-38.5549,143.98131],[-38.55497,143.98069],[-38.55501,143.98037],[-38.55506,143.98013],[-38.5552,143.97967],[-38.55526,143.97946],[-38.55533,143.97921],[-38.55541,143.97898],[-38.55544,143.97874],[-38.55546,143.97848],[-38.55552,143.97768],[-38.5555,143.97741],[-38.55535,143.97718],[-38.55506,143.97714],[-38.55484,143.97715],[-38.55461,143.97716],[-38.55443,143.97714],[-38.55421,143.97707],[-38.55404,143.97687],[-38.55396,143.97666],[-38.55401,143.97634],[-38.55413,143.97615],[-38.55428,143.97606],[-38.55478,143.97596],[-38.55498,143.97593],[-38.55521,143.97576],[-38.55542,143.97545],[-38.55558,143.97525],[-38.55573,143.97512],[-38.55593,143.97506],[-38.55615,143.97508],[-38.55633,143.9751],[-38.55659,143.97525],[-38.55671,143.97539],[-38.55685,143.97562],[-38.55696,143.97583],[-38.55703,143.97606],[-38.55715,143.97632],[-38.55734,143.9764],[-38.55758,143.97632],[-38.55774,143.97628],[-38.55797,143.9763],[-38.55816,143.9763],[-38.55838,143.97618],[-38.55853,143.97607],[-38.55875,143.97599],[-38.55915,143.97587],[-38.55938,143.97587],[-38.55955,143.9759],[-38.55984,143.97596],[-38.56004,143.97599],[-38.56026,143.97606],[-38.56052,143.97621],[-38.56068,143.97628],[-38.56086,143.97629],[-38.56104,143.97631],[-38.56121,143.97622],[-38.5614,143.97591],[-38.56156,143.97576],[-38.56183,143.97561],[-38.5621,143.97547],[-38.56256,143.97516],[-38.56291,143.97493],[-38.56309,143.97476],[-38.56333,143.97451],[-38.56371,143.97424],[-38.56396,143.97411],[-38.56416,143.97406],[-38.56449,143.97404],[-38.56472,143.97399],[-38.5649,143.9738],[-38.56511,143.97363],[-38.56533,143.97353],[-38.56562,143.97343],[-38.56579,143.97327],[-38.56593,143.97304],[-38.56625,143.97246],[-38.56637,143.97212],[-38.56649,143.97153],[-38.56665,143.97113],[-38.56676,143.97074],[-38.56684,143.97025],[-38.56686,143.97002],[-38.56692,143.96964],[-38.56703,143.96936],[-38.56714,143.96912],[-38.56722,143.96872],[-38.56725,143.96836],[-38.56723,143.96805],[-38.5671,143.96775],[-38.56678,143.96741],[-38.56664,143.96714],[-38.56661,143.96684],[-38.56669,143.96657],[-38.56683,143.96641],[-38.56702,143.96636],[-38.56723,143.9663],[-38.56741,143.96615],[-38.56759,143.96587],[-38.5678,143.96566],[-38.56809,143.96558],[-38.56831,143.96548],[-38.56861,143.96523],[-38.56876,143.96516],[-38.56918,143.96503],[-38.56948,143.965],[-38.56988,143.96497],[-38.57005,143.96497],[-38.57028,143.965],[-38.5705,143.96497],[-38.57069,143.96485],[-38.5709,143.96453],[-38.57111,143.96419],[-38.57128,143.96402],[-38.57158,143.96393],[-38.5718,143.96378],[-38.57196,143.96357],[-38.5721,143.96338],[-38.57223,143.96322],[-38.57256,143.96296],[-38.57272,143.96281],[-38.57288,143.96257],[-38.57313,143.96211],[-38.57326,143.96197],[-38.57347,143.96181],[-38.57364,143.96173],[-38.57397,143.96146],[-38.57428,143.96099],[-38.57443,143.96077],[-38.57462,143.96056],[-38.57488,143.96033],[-38.57503,143.9602],[-38.57523,143.95997],[-38.57534,143.95959],[-38.57538,143.95918],[-38.57535,143.95882],[-38.57523,143.95846],[-38.57516,143.95822],[-38.57507,143.95756],[-38.57503,143.9571],[-38.57505,143.95689],[-38.57512,143.95658],[-38.57552,143.95563],[-38.57566,143.95546],[-38.57584,143.95537],[-38.576,143.95531],[-38.57619,143.95523],[-38.5763,143.95505],[-38.57638,143.95472],[-38.57635,143.95441],[-38.57612,143.95392],[-38.57603,143.95357],[-38.57599,143.95311],[-38.57598,143.95274],[-38.57599,143.95236],[-38.57603,143.95203],[-38.57612,143.9517],[-38.57623,143.95135],[-38.57625,143.95101],[-38.57614,143.95061],[-38.57605,143.9504],[-38.57588,143.95012],[-38.57564,143.94988],[-38.57533,143.94972],[-38.57512,143.94951],[-38.57503,143.94928],[-38.57499,143.94902],[-38.57502,143.94873],[-38.57515,143.94842],[-38.57529,143.94825],[-38.57556,143.94809],[-38.57606,143.94806],[-38.57632,143.94806],[-38.57653,143.94809],[-38.57677,143.94811],[-38.577,143.94811],[-38.57715,143.94788],[-38.57728,143.94754],[-38.57746,143.94735],[-38.57763,143.94723],[-38.57776,143.9471],[-38.57793,143.94689],[-38.57809,143.94677],[-38.57826,143.94663],[-38.57843,143.94648],[-38.57874,143.94631],[-38.57888,143.94614],[-38.57895,143.94595],[-38.57911,143.94561],[-38.57938,143.94526],[-38.57958,143.94518],[-38.58002,143.94515],[-38.58021,143.94504],[-38.58039,143.94481],[-38.58054,143.94447],[-38.58069,143.94389],[-38.58085,143.94345],[-38.581,143.94314],[-38.58127,143.94276],[-38.58152,143.94248],[-38.58164,143.94223],[-38.58183,143.94171],[-38.58188,143.9414],[-38.58197,143.941],[-38.58197,143.94078],[-38.58205,143.94043],[-38.58221,143.94006],[-38.58227,143.9398],[-38.58223,143.93941],[-38.58224,143.93919],[-38.58228,143.93898],[-38.58241,143.93874],[-38.58252,143.93852],[-38.58261,143.93831],[-38.58264,143.93809],[-38.58267,143.93767],[-38.58276,143.93747],[-38.583,143.93745],[-38.5832,143.93743],[-38.5836,143.93732],[-38.5838,143.93721],[-38.58427,143.93619],[-38.58446,143.93595],[-38.58494,143.93559],[-38.5855,143.93525]];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('gs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('gs.'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',toll:'on',aim:'fast',burn:null,price:null,hours:'1',name:'',used:false},store.get('cfg',{}));
+const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',toll:'on',aim:'fast',log:'on',burn:null,price:null,hours:'1',name:'',used:false},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',cfg);
 let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, fixAt=0, lock=null, audio=null, over=false, lastBeep=0;
 const U=()=>UNITS[cfg.unit];
@@ -2653,11 +2762,55 @@ $('hudx').onclick=e=>{e.stopPropagation();hudOff()};
 $('hudf').onclick=e=>{e.stopPropagation();cfg.hudFlip=!cfg.hudFlip;saveCfg();if(hudBarAt!==Infinity)hudBarAt=Date.now();refresh()};
 $('hudset').onclick=hudOn;
 
+/* ---------- trip log ---------- */
+/* gs.log = finished drives, numbers only, no places. gs.drive = the one under way. Neither ever leaves this phone. Demo drives don't count */
+const drives=new Drives(cfg.log==='on'?store.get('drive',null):null,null),LOGROWS=100;
+const trailEnd=()=>{const e=trip.trail[trip.trail.length-1];return e?[e[0],e[1]]:null};
+let unsaved=[],logTickAt=Date.now(),wipe=false;
+const readLog=()=>{const l=store.get('log',[]);return Array.isArray(l)?l:[]};
+const writeLog=l=>{try{localStorage.setItem('gs.log',JSON.stringify(l));return true}catch(e){return false}};
+/* a full phone: keep the drive in memory and try again later, never throw older ones away */
+function flushLog(){if(unsaved.length&&writeLog([...readLog(),...unsaved]))unsaved=[]}
+function logged(d){
+  if(d&&cfg.log==='on'){const e=logEntry(d,burn(),cfg.price);if(![...readLog(),...unsaved].some(x=>x.t===e.t))unsaved.push(e);flushLog()}
+  if(!$('log').hidden)drawLog();
+}
+function keepDrive(){store.set('drive',cfg.log==='on'&&drives.d&&!drives.d.skip?drives.state():null);flushLog()}
+/* step = metres the trip counter added for this spot, end = where the trip line stopped before a restart */
+function driven(f,step,end){
+  if(demo||demoCam||!trip.last||trip.last.t!==f.t)return;
+  const was=drives.d,d=drives.fix({t:lastFix,lat:f.lat,lon:f.lon,acc:f.acc},trip.speed,step,end);
+  if(d)logged(d);if(was&&was!==drives.d)keepDrive();
+}
+function logTick(){
+  const n=Date.now(),ms=n-logTickAt;logTickAt=n;if(!running||demo)return;
+  const was=drives.d,d=drives.tick(ms<5000?ms:0);if(d)logged(d);if(was&&!drives.d)keepDrive();
+}
+function logSwitched(){if(cfg.log!=='on'&&drives.d)drives.d.skip=1;keepDrive()}
+if(drives.d&&Date.now()-drives.d.at>LONG){logged(drives.finish());keepDrive()}
+
+const line=(t,c)=>{const e=el('p',c||'');e.textContent=t;return e};
+function drawLog(){
+  const now=Date.now(),all=[...readLog(),...unsaved].sort((a,b)=>b.t-a.t),o=drives.d&&drives.d.go&&!drives.d.skip?drives.state():null,m=logMonths(all),k=monthOf(now),here=m.find(x=>x.k===k);
+  $('logmon').textContent=monthName(k);$('logsum').textContent=here?sumText(here,cfg.unit):'No drives yet this month.';
+  $('lognow').hidden=!o;if(o)$('lognow').textContent='Under way since '+oclock(o.t)+': '+fmtDist(o.m,cfg.unit)+', '+litres(o.u*burn())+' so far. It\'s added once you\'ve parked for 10 minutes.';
+  $('logold').replaceChildren(...m.filter(x=>x.k!==k).map(x=>line(monthName(x.k)+': '+sumText(x,cfg.unit))));
+  $('loglist').replaceChildren(...all.slice(0,LOGROWS).map(d=>{
+    const r=el('div','drv'),t=el('div',''),b=el('b',''),s=el('span',''),x=el('button','');const day=dayName(d.t,now);b.textContent=day[0].toUpperCase()+day.slice(1)+', '+oclock(d.t);s.textContent=driveText(d,cfg.unit);x.textContent='Delete';
+    let sure=false;x.onclick=()=>{if(!sure){sure=true;x.textContent='Sure?';return}unsaved=unsaved.filter(q=>q.t!==d.t);writeLog(readLog().filter(q=>q.t!==d.t));drawLog()};
+    t.append(b,s);r.append(t,x);return r;
+  }));
+  $('logmsg').hidden=!unsaved.length&&all.length<=LOGROWS;$('logmsg').textContent=unsaved.length?'Your phone has no room left for this app, so the last drive isn\'t saved yet. Delete some drives, or it\'s gone when you close the app.':'Showing the latest '+LOGROWS+' of '+all.length+' drives. The totals count all of them.';
+  $('logwipe').hidden=!all.length;wipe=false;$('logwipe').textContent='Delete all drives';$('logoff').hidden=cfg.log==='on';
+}
+$('logbtn').onclick=()=>{$('settings').hidden=true;drawLog();$('log').hidden=false};
+$('logwipe').onclick=()=>{if(!wipe){wipe=true;$('logwipe').textContent='Tap again to delete every drive';return}unsaved=[];writeLog([]);drawLog()};
+
 
 /* ---------- GPS ---------- */
 /* fixAt = when the spot was really measured. Phone and GPS clocks can differ, so ages count from the quickest answer so far */
 let gpsAt=0,asks=0,clockGap=null,noGo=false;
-function fix(f,age=0){lastFix=Date.now()-age;trip.update(f);if(trip.last&&trip.last.t===f.t)fixAt=lastFix;ensureMap();navTick();camTick(true);drawTrail();if(nav.wp)drawRoute();refresh()}
+function fix(f,age=0){lastFix=Date.now()-age;const had=trip.dist,end=drives.good?null:trailEnd();trip.update(f);driven(f,trip.dist-had,end);if(trip.last&&trip.last.t===f.t)fixAt=lastFix;ensureMap();navTick();camTick(true);drawTrail();if(nav.wp)drawRoute();refresh()}
 function gpsOn(){
   if(watch!==null)navigator.geolocation.clearWatch(watch);
   gpsAt=Date.now();watch=navigator.geolocation.watchPosition(gotGps,noGps,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
@@ -2716,7 +2869,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 /* started by itself: sound and staying awake need a tap first on some phones */
 document.addEventListener('pointerdown',()=>{if(!running)return;if(audio&&audio.state!=='running')audio.resume();awake()});
-const keep=()=>{if(running&&!demo)store.set('trip',trip.save())};
+const keep=()=>{if(running&&!demo){store.set('trip',trip.save());keepDrive()}};
 setInterval(keep,5000);window.addEventListener('pagehide',keep);
 
 /* ---------- controls ---------- */
@@ -2724,7 +2877,7 @@ function view(v){cfg.view=v;saveCfg();$('app').dataset.view=v;document.querySele
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.v?view(b.dataset.v):hudOn()};
 function segs(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',cfg[s.dataset.set]===b.dataset.o)))}
 document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  const k=s.dataset.set,was=cfg[k];cfg[k]=b.dataset.o;saveCfg();segs();theme();applyView();drawFace();if(k==='toll'&&was!==cfg[k])tolls();else if(k==='aim'&&was!==cfg[k])aimed();else navTick();refresh()});
+  const k=s.dataset.set,was=cfg[k];cfg[k]=b.dataset.o;saveCfg();segs();theme();applyView();drawFace();if(k==='toll'&&was!==cfg[k])tolls();else if(k==='aim'&&was!==cfg[k])aimed();else if(k==='log')logSwitched();else navTick();refresh()});
 function chips(){
   $('chips').innerHTML=['Off',...U().lim].map(l=>`<button data-l="${l}" aria-pressed="${(cfg.limit[cfg.unit]||'Off')==l}">${l}</button>`).join('');
 }
@@ -2753,7 +2906,7 @@ let seen=0;
   if(cfg.view!=='map')needle(fresh&&trip.speed?trip.speed*U().k:0);
   if(cfg.view!=='speed'){cam(late);glide(late)}
 })(0);
-setInterval(()=>{gpsTick();ensureMap();navTick();camTick();trafTick();listTick();mapNote();refresh();shareTick()},1000);
+setInterval(()=>{gpsTick();ensureMap();navTick();camTick();trafTick();listTick();mapNote();logTick();refresh();shareTick()},1000);
 loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();takeInvite(location.hash);startText();if(group)startCrew();goLive();bar();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
