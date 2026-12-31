@@ -121,7 +121,9 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 #wayi svg,.wpedge svg{width:100%;height:100%;display:block}
 [data-view=map] .way .waytext #ways{-webkit-line-clamp:4}
 #wayc{grid-column:1/-1;text-align:left;font-size:14px;line-height:1.3;font-weight:600;padding:5px 8px 5px 2px;margin-top:3px;border-top:1px solid var(--line)}
-#camhere{width:66px;font-size:13px;font-weight:600;line-height:1.15;text-align:center}.btns>*{grid-column:2}.btns #camhere{grid-column:1;grid-row:1}
+#camhere,#whole{width:66px;font-size:13px;font-weight:600;line-height:1.15;text-align:center}.btns>*{grid-column:2}.btns #camhere{grid-column:1;grid-row:1}.btns #whole{grid-column:1;grid-row:2}
+#wayp{grid-column:1/-1;font-size:14px;line-height:1.3;font-weight:600;padding:5px 8px 4px 2px;margin-top:3px;border-top:1px solid var(--line)}
+[data-view=both] #wayp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:3px 6px 3px 2px;margin-top:1px}
 [data-view=both] #wayc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:4px 6px 4px 2px;margin-top:1px}
 .rep{width:44px;height:48px;z-index:2;font:inherit}.rep svg{width:100%;height:100%;display:block}
 .rep b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:2px 8px;border-radius:8px;background:#0b0a09;color:#fff;font:600 13px/1.3 var(--text);white-space:nowrap}
@@ -164,7 +166,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   .tabs button[aria-pressed=true]{border-bottom-color:var(--amber)}
   .top{padding:4px 14px}
   [data-view=both] .map{margin:3px 14px 9px 0}
-  .btns{grid-auto-flow:column}.btns>*,.btns #camhere{grid-column:auto;grid-row:auto}
+  .btns{grid-auto-flow:column}.btns>*,.btns #camhere,.btns #whole{grid-column:auto;grid-row:auto}
   .stats div{display:flex;justify-content:center;align-items:baseline;gap:7px;padding:5px 4px}
   .stats b{font-size:21px}
 }
@@ -290,6 +292,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
         <button class="mbtn" id="zin" aria-label="Zoom in">+</button>
         <button class="mbtn" id="zout" aria-label="Zoom out">−</button>
         <button class="mbtn" id="camhere" hidden>Camera here</button>
+        <button class="mbtn" id="whole" hidden>Whole route</button>
         <button class="mbtn full" id="north"><svg id="comp" viewBox="0 0 24 24"><path d="M12 2l4 10H8z" fill="#ff9d2e"/><path d="M12 22l4-10H8z" fill="#fbf4ea"/></svg></button>
         <button class="mbtn full" id="tilt">3D</button>
         <button class="mbtn full" id="key" aria-label="Map icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="4"/></svg></button>
@@ -298,7 +301,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
         <button id="recentre" hidden>Back to me</button>
         <p class="tip" id="tip" hidden>Or hold your finger on the map to set a waypoint</p>
         <button id="whereto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Where to?</button>
-        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span><span id="wayt" hidden></span><span id="wayf" hidden></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button><button id="wayc" hidden></button></div>
+        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span><span id="wayt" hidden></span><span id="wayf" hidden></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button><span id="wayp" hidden></span><button id="wayc" hidden></button></div>
       </div>
       <div class="credit"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     </div>
@@ -362,7 +365,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
   <div class="row"><p>Friends</p><button class="wide" id="fset">Group, timed link, Ghost Mode</button><p class="note" id="fnote">A group shows you to its members whenever this app is open, until you turn on Ghost Mode or leave. A timed link stops by itself. Nothing is sent while your phone is locked, another app is in front or this one is closed. No history is kept.</p></div>
   <button class="wide" id="reset">Reset trip</button>
-  <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip stays on this phone.</p>
+  <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip and the route you planned stay on this phone. The route goes when you arrive or clear it.</p>
   <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.vic.gov.au/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). While a route is on, the app checks it against these lists and your group's reports every minute, and looks here for a newer list. That's not a live feed: a camera nobody has listed or reported won't show. Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
   <p class="note">Fastest skips detours of several km that save only a minute or two. Least fuel compares a handful of other ways, leg by leg, and switches when one clearly uses less. The fuel figure is an estimate, not a measurement: distance, the speed expected on each stretch (with slowing down for turns and junctions) and hills. It doesn't know about traffic, red lights, wind, air con, a load or how you drive, so the real figure can easily be a third higher in town. How speed changes it is based on <a href="https://tedb.ornl.gov/fotw/982/" target="_blank" rel="noopener">74 cars measured by Oak Ridge National Laboratory</a> and on what car fuel labels say about town and open road.</p>
   <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed), any stops and the waypoint go to a public route server to work out the way, and again if you leave the route. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla</a>, hosted by FOSSGIS in Germany. If it doesn't answer, they go to <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> instead, which can't check for tolls. Which roads have tolls comes from OpenStreetMap, so watch the signs too. No tolls is passed on when you open Waze; otherwise Waze uses its own toll setting. Waze takes one place at a time, so with stops it opens the next one. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
@@ -385,6 +388,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
     <button class="wide" id="rfind" type="submit">Search</button>
   </form>
   <p class="rmsg" id="rnow" role="status" hidden></p>
+  <p class="rmsg" id="rplan" hidden></p>
   <p class="rmsg" id="rfuel" role="status" hidden></p>
   <button class="wide skip" type="button" id="rskip" hidden>Skip this stop</button>
   <p class="rmsg" id="rcam" hidden></p>
@@ -475,6 +479,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <h2>Map icons <button data-close>Done</button></h2>
   <div class="row"><div class="seg" data-set="blips"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
   <div class="legend" id="lgrid"></div>
+  <div class="legend"><div><svg class="tkey" viewBox="0 0 44 14"><path d="M4 7H40" stroke="#22073a" stroke-width="13" stroke-linecap="round"/><path d="M4 7H40" stroke="#b35cff" stroke-width="8" stroke-linecap="round"/></svg>Route ahead</div><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="13"/><path d="M3 7H43" stroke="#fff" stroke-width="6" stroke-dasharray="9 7"/></svg>Route as planned</div></div>
   <div class="row trow"><p>Streets approved for mobile cameras</p><div class="seg" data-set="mob"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
   <p class="note tight" id="mobnote">Dotted streets with the car icon are on the Victorian Government's approved list. It doesn't mean a camera is there now, and there's no beep for them. Some streets on the list couldn't be placed, so they're missing.</p>
   <div id="trafbox" hidden>
@@ -607,7 +612,7 @@ function mapStyle(p){
   const empty=()=>({type:'geojson',data:{type:'FeatureCollection',features:[]}});
   const hi=KINDS.filter(k=>!k.low&&!k.air&&!k.cam),lo=KINDS.filter(k=>k.low);
   return {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
-    sources:{omt:{type:'vector',url:PLANET},trail:empty(),route:empty(),cams:empty(),mob:empty(),traffic:empty()},
+    sources:{omt:{type:'vector',url:PLANET},trail:empty(),plan:empty(),route:empty(),cams:empty(),mob:empty(),traffic:empty()},
     layers:[
       {id:'land',type:'background',paint:{'background-color':p.land}},
       V('wood','fill','landcover',['all',poly,cls('wood')],{'fill-color':p.wood}),
@@ -623,6 +628,9 @@ function mapStyle(p){
       V('roads','line','transportation',road,{'line-color':colour,'line-width':roadWidth(0),'line-opacity':dim},{layout:Object.assign({'line-sort-key':order},round)}),
       {id:'mob-line',type:'line',source:'mob',minzoom:11,layout:Object.assign({visibility:'none'},round),paint:{'line-color':p.mob,'line-width':['interpolate',['linear'],['zoom'],11,1.6,14,2.8,17,5],'line-dasharray':[.1,2.6]}},
       {id:'trail',type:'line',source:'trail',layout:round,paint:{'line-color':p.trail,'line-width':4.5,'line-dasharray':[.1,1.9]}},
+      /* the whole planned way, white dashes on black, under the purple line for what's still ahead */
+      {id:'plan-edge',type:'line',source:'plan',layout:round,paint:{'line-color':'#0b0a09','line-width':['interpolate',['linear'],['zoom'],10,6,16,11]}},
+      {id:'plan',type:'line',source:'plan',layout:{'line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],10,3,16,5.5],'line-dasharray':[1.8,1.6]}},
       {id:'route-edge',type:'line',source:'route',filter:['!=',['get','straight'],1],layout:round,paint:{'line-color':p.routeEdge,'line-width':['interpolate',['linear'],['zoom'],10,8,16,17]}},
       {id:'route',type:'line',source:'route',filter:['!=',['get','straight'],1],layout:round,paint:{'line-color':p.route,'line-width':['interpolate',['linear'],['zoom'],10,5,16,12]}},
       {id:'route-straight',type:'line',source:'route',filter:['==',['get','straight'],1],layout:{'line-join':'round'},paint:{'line-color':p.route,'line-width':5,'line-dasharray':[2,2]}},
@@ -891,6 +899,11 @@ function fuelUnits(parts,e){
 }
 const fmtL=l=>l<.095?'under 0.1 L':(l<9.95?l.toFixed(1):Math.round(l))+' L',money=(l,price)=>price?'$'+(l*price).toFixed(2):'';
 const fuelText=(units,burn,price)=>units>0?'about '+[fmtL(units*burn),money(units*burn,price)].filter(Boolean).join(', ').replace('about under','under'):'';
+
+/* the trip as it was planned: worked out once, from the start of the route to the last stop. p = {len, dur, units} */
+const planText=(p,unit,burn,price)=>[fmtDist(p.len,unit),minText(Math.max(1,Math.round(p.dur/60))),...(p.units>0?[fmtL(p.units*burn),money(p.units*burn,price)]:[])].filter(Boolean).join(', ');
+/* the other way round from unpackAt, 5 decimals */
+function packLine(L){let o='',y=0,x=0;const e=v=>{v=v<0?~(v<<1):v<<1;while(v>=32){o+=String.fromCharCode((32|v&31)+63);v>>=5}o+=String.fromCharCode(v+63)};for(const p of L){const Y=Math.round(p[1]*1e5),X=Math.round(p[0]*1e5);e(Y-y);e(X-x);y=Y;x=X}return o}
 
 /* ---------- route servers ---------- */
 /* Valhalla knows about tolls and heights and can steer clear of tolls. OSRM doesn't, so it is only the backup and its routes are never called toll-free.
@@ -1621,7 +1634,7 @@ function ensureMap(){
   you=new maplibregl.Marker({element:el('div','you',YOU),rotationAlignment:'map',pitchAlignment:'map',subpixelPositioning:true}).setLngLat([p.lon,p.lat]).addTo(map);
   map.once('style.load',()=>{
     KINDS.forEach(k=>{if(!map.hasImage('b-'+k.id))map.addImage('b-'+k.id,paintIcon(k,84).getContext('2d').getImageData(0,0,84,84),{pixelRatio:3})});
-    ready=true;trailN=-1;applyView();drawTrail();drawRoute();drawCams();drawTraffic();
+    ready=true;trailN=-1;applyView();drawTrail();drawPlan();drawRoute();drawCams();drawTraffic();
   });
   map.on('data',e=>{if(e.sourceId==='omt'&&e.tile)okAt=Date.now()});
   map.on('error',e=>{if(e.sourceId==='omt')badAt=Date.now()});
@@ -1707,8 +1720,22 @@ function drawRoute(){
   if(fitNext&&nav.line&&full()){fitNext=false;fitRoute()}
   overlays();
 }
-/* whole route on screen, flat and north up. Back to me goes back to following you */
-function fitRoute(){fitPoints([...nav.line,...[...nav.stops,nav.wp].map(q=>[q.lon,q.lat])])}
+/* whole route on screen, from where it was planned to the end, flat and north up. Back to me goes back to following you */
+function fitRoute(){fitPoints([...(plan?plan.line:[]),...(nav.line||[]),...[...nav.stops,nav.wp].map(q=>[q.lon,q.lat])])}
+/* ---------- the trip as planned ---------- */
+/* {len, dur, units, line, from: the name you typed or '', t, goal, n: stops}. Worked out once per route you set, then it stays the same: re-routing and skipping a stop don't touch it.
+   planOpen = the next route that comes in is the plan */
+let plan=null,planOpen=true;
+function setPlan(){
+  plan={len:nav.total,dur:nav.dur,units:nav.units?nav.units.reduce((a,b)=>a+b,0):0,line:nav.line.slice(),from:nav.from&&nav.from.name||'',t:Date.now(),goal:[nav.goal.lat,nav.goal.lon],n:nav.stops.length};
+  if(!demo)store.set('plan',Object.assign({},plan,{line:packLine(plan.line)}));drawPlan();
+}
+function noPlan(){plan=null;planOpen=true;if(!demo)store.set('plan',null);drawPlan()}
+function loadPlan(){const p=store.get('plan',null);if(p&&nav.goal&&p.goal&&p.goal[0]===nav.goal.lat&&p.goal[1]===nav.goal.lon){plan=Object.assign(p,{line:unpack(p.line)});planOpen=false;drawPlan()}}
+function drawPlan(){if(ready)map.getSource('plan').setData(plan?{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:plan.line}}:{type:'FeatureCollection',features:[]})}
+/* another kind of route before you've really left is a new plan. Further on, the plan stays what it was */
+function replan(){const z=plan&&plan.line[0];if(plan)planOpen=!!nav.from||nav.stops.length===plan.n&&!!trip.last&&metres(trip.last,{lat:z[1],lon:z[0]})<1000}
+$('whole').onclick=()=>{if(!nav.wp||!plan)return;view('map');if(ready)fitRoute();else fitNext=true};
 function fitPoints(l){
   let a=180,b=90,c=-180,d=-90;for(const q of l){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}
   map.resize();const box=G.getBoundingClientRect();w=box.width;h=box.height;   // it may have just grown to full size
@@ -1794,13 +1821,13 @@ function saveWay(){
 }
 function loadWay(){
   const m=store.get('way',null);if(!m||Date.now()-m.t>=216e5)return;
-  nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area},null,m.stops);nav.nearAt=nearWas=m.near||0;
+  nav.set({lat:m.lat,lon:m.lon,name:m.name,area:m.area},null,m.stops);nav.nearAt=nearWas=m.near||0;loadPlan();
 }
 function setWay(wp,from,stops){
-  demoRoute=false;arrivedAt=0;stopSaid=null;fitNext=false;nav.set(wp,from,stops);cfg.used=true;saveCfg();saveWay();
+  demoRoute=false;arrivedAt=0;stopSaid=null;fitNext=false;noPlan();nav.set(wp,from,stops);cfg.used=true;saveCfg();saveWay();
   navTick();drawRoute();
 }
-function clearWay(){demoRoute=fitNext=false;stopSaid=null;nav.clear();saveWay();navTick();drawRoute()}
+function clearWay(){demoRoute=fitNext=false;stopSaid=null;noPlan();nav.clear();saveWay();navTick();drawRoute()}
 function drop(x,y){
   if(!ready||Date.now()-dropAt<1500)return;
   dropAt=Date.now();dropped=true;const r=G.getBoundingClientRect(),q=map.unproject([x-r.left,y-r.top]);
@@ -1823,9 +1850,9 @@ async function plainRoute(pts,others,wait){
   const far=pts.length===2&&metres(pts[0],pts[1])>150000,u=plainUrl(pts,far,others);
   return plainAnswer(await(wait?polite(u):getJson(u)),pts.length-1,far);
 }
-const take=(id,r)=>nav.got(id,r.line,r.dur,r.loose,r.toll,r.legs),burn=()=>cfg.burn||8;
+const take=(id,r)=>{const ok=nav.got(id,r.line,r.dur,r.loose,r.toll,r.legs);if(ok&&planOpen)setPlan();return ok},burn=()=>cfg.burn||8;
 async function askRoute(check){
-  const pts=[nav.from||trip.last,...nav.ahead],pick=cfg.toll,fuel=cfg.aim==='fuel',fresh=!nav.line,id=nav.start(Date.now());if(check)nav.checks++;
+  const pts=[nav.from||trip.last,...nav.ahead],pick=cfg.toll,fuel=cfg.aim==='fuel',fresh=!nav.line,id=nav.start(Date.now());if(check)nav.checks++;if(plan&&!fresh)planOpen=false;
   let r=await tollRoute(pts,pick,null,fuel&&2);if(id!==nav.id)return;
   let own=!!r;if(!r&&!check){r=await plainRoute(pts,fuel);if(id!==nav.id)return}
   if(!r||!take(id,r))nav.fail(id);
@@ -1862,7 +1889,7 @@ async function thrift(id,pts,pick,base,own,moving){
 const nearStart=q=>!!nav.from||!!trip.last&&metres(trip.last,q.at)<150;
 /* the Tolls OK / No tolls switch */
 function tolls(){
-  if(!nav.wp||demoRoute)return;
+  if(!nav.wp||demoRoute)return;replan();
   const r=cfg.aim==='fast'&&nav.alt&&nav.alt[cfg.toll];if(full()&&!follow)fitNext=true;
   if(r&&nearStart(nav.alt)){const alt=nav.alt,t=nav.lastReq;if(take(nav.start(Date.now()),r))nav.alt=alt;else nav.redo();nav.lastReq=t}
   else nav.redo();
@@ -1870,7 +1897,7 @@ function tolls(){
 }
 /* the Fastest / Least fuel switch */
 function aimed(){
-  if(!nav.wp||demoRoute)return;
+  if(!nav.wp||demoRoute)return;replan();
   const b=nav.both;if(full()&&!follow)fitNext=true;
   if(b&&nearStart(b)&&nav.trade&&nav.trade.s!=='past'){
     const t=nav.trade,l=nav.lastReq;if(take(nav.start(Date.now()),b[cfg.aim])){nav.both=b;nav.trade=t}else nav.redo();nav.lastReq=l;
@@ -1888,10 +1915,10 @@ let stopSaid=null;
 const stopName=s=>'stop '+s.n+(s.name?', '+s.name:'');
 function navTick(){
   const now=Date.now(),p=trip.last,was=nav.from,r=nav.wp&&(p||was)?nav.track(p,p&&p.acc,now,trip.speed,!!demo):null;
-  if(was&&!nav.from){fitNext=false;setFollow(true)}
-  if(r&&r.reached.length){const q=r.reached[r.reached.length-1];stopSaid={t:now,n:q.n,here:q.here};saveWay();drawRoute()}
+  if(was&&!nav.from){fitNext=false;setFollow(true);if(plan&&!nav.line)planOpen=false}
+  if(r&&r.reached.length){const q=r.reached[r.reached.length-1];stopSaid={t:now,n:q.n,here:q.here};if(plan)planOpen=false;saveWay();drawRoute()}
   else if(nav.stops.length&&nav.nearAt!==nearWas)saveWay();
-  if(r&&r.arrived&&!demoRoute){nav.clear();saveWay();arrivedAt=now;arrivedGap=r.gap;stopSaid=null;drawRoute()}
+  if(r&&r.arrived&&!demoRoute){noPlan();nav.clear();saveWay();arrivedAt=now;arrivedGap=r.gap;stopSaid=null;drawRoute()}
   else if(r&&running){const n=nav.need(now);if(n)askRoute(n==='check')}
   const there=now-arrivedAt<6000,s=nav.wp&&r&&r.stop,said=stopSaid&&now-stopSaid.t<8000?'Stop '+stopSaid.n+(stopSaid.here?' reached. ':' done. '):'';
   $('way').hidden=!nav.wp&&!there;$('wayx').hidden=!nav.wp;
@@ -1900,11 +1927,14 @@ function navTick(){
   const routed=nav.wp&&r&&r.mode==='route',near=nav.from||nav.at&&nav.leg===0&&nav.at.along<1000,toll=routed?tollText(cfg.toll,nav.toll,near?nav.alt:null,cfg.unit):{s:'',l:''},fuel=routed&&!demoRoute?fuelLine(near):'';
   const to=full()&&nav.wp&&nav.wp.name?(nav.from?nav.from.name+' to ':'')+nav.wp.name+', ':'',all=s?fmtDist(r.left,cfg.unit)+(r.min?', '+minText(r.min):''):'';
   $('ways').textContent=there&&!nav.wp?(arrivedGap?'Your pin is '+fmtDist(arrivedGap,cfg.unit)+' off the road':'Waypoint cleared'):!r?'Waiting for GPS':
-    s?said+(full()?'To ':said?'Next: ':'')+(full()?stopName(s):'stop '+s.n)+(r.mode==='route'?(s.gap?' (nearest road, pin is '+fmtDist(s.gap,cfg.unit)+' off it)':'')+(full()?', about ':', ')+minText(s.min)+'. '+(full()?'Whole trip ':'Trip ')+all+(toll.s&&!full()?', '+toll.s:''):r.mode==='straight'?', in a straight line. No route found':': finding a route…'):
+    s?said+(full()?'To ':said?'Next: ':'')+(full()?stopName(s):'stop '+s.n)+(r.mode==='route'?(s.gap?' (nearest road, pin is '+fmtDist(s.gap,cfg.unit)+' off it)':'')+(full()?', about ':', ')+minText(s.min)+'. '+'To the end '+all+(toll.s&&!full()?', '+toll.s:''):r.mode==='straight'?', in a straight line. No route found':': finding a route…'):
     r.mode==='route'?said+(r.gap?'to nearest road, pin is '+fmtDist(r.gap,cfg.unit)+' off it':to+'about '+minText(r.min)+(toll.s&&!full()?', '+toll.s:'')):r.mode==='straight'?'in a straight line, no route found':'finding a route…';
   $('wayt').textContent=toll.l;$('wayt').hidden=!toll.l||!full();$('wayf').textContent=fuel;$('wayf').hidden=!fuel||!full();
+  const pl=nav.wp&&plan&&!demoRoute?planText(plan,cfg.unit,burn(),cfg.price):'',start=plan&&(plan.from||'your spot at '+oclock(plan.t));$('wayp').hidden=!pl;$('whole').hidden=!pl||!!noMap;
+  if(pl)$('wayp').textContent=full()?'Planned trip from '+start+': '+pl:'Whole trip '+pl;
   const showNow=!$('route').hidden&&nav.wp&&!demoRoute&&!Object.keys(found).length,left=nav.stops.length;$('rnow').hidden=!showNow;
   if(showNow)$('rnow').textContent=routed?'Your route now: '+fmtDist(r.left,cfg.unit)+', about '+minText(r.min)+(left?', '+left+' stop'+(left>1?'s':'')+' to go':'')+'. '+(toll.l?toll.l+'.':''):r&&r.mode==='straight'?'No route found.':'Finding a route…';
+  $('rplan').hidden=!showNow||!pl;if(showNow&&pl)$('rplan').textContent='Whole trip as planned from '+start+': '+pl+'. This stays the same while you drive.';
   $('rfuel').hidden=!showNow||!fuel;if(showNow&&fuel)$('rfuel').textContent=fuelMore(near);
   $('rskip').hidden=!showNow||!left||!!nav.from||!running;if(left)$('rskip').textContent='Skip '+stopName(nav.stops[0]);
   $('whereto').hidden=!running||!!nav.wp||there;
@@ -1948,7 +1978,7 @@ function showRows(){
 }
 function choose(k,p){picked[k]=p;kept[k]={q:typed(k),p}}
 function listPlaces(){
-  $('rnow').hidden=$('rcam').hidden=$('rfuel').hidden=$('rskip').hidden=true;
+  $('rnow').hidden=$('rplan').hidden=$('rcam').hidden=$('rfuel').hidden=$('rskip').hidden=true;
   const ks=fieldKeys().filter(k=>found[k]),many=ks.length>2,box=$('rlist');box.replaceChildren();
   for(const k of ks){
     const l=found[k],open=!many||openList===k;
@@ -2032,7 +2062,7 @@ const best=$('rbest').onclick=async()=>{
   b.order.forEach((o,i)=>{const k=ks[i];box(k).value=old[o].v;found[k]=old[o].f;picked[k]=old[o].p;kept[k]=old[o].c});
   listPlaces();say('New order: '+b.order.map(o=>old[o].p.name||'the pin').join(', then ')+'. '+(isFinite(gain)?'Saves about '+(fuel?fmtL(gain*burn()):minText(Math.round(gain/60)))+'.':''));
 };
-$('rskip').onclick=()=>{nav.skip();saveWay();$('route').hidden=true;navTick();drawRoute()};
+$('rskip').onclick=()=>{if(plan)planOpen=false;nav.skip();saveWay();$('route').hidden=true;navTick();drawRoute()};
 $('rgo').onclick=()=>{
   const pack=p=>({lat:p.lat,lon:p.lon,name:p.name,area:p.area}),to=pack(picked.to),from=found.from?pack(picked.from):null;
   $('route').hidden=true;setWay(to,from,stopKeys().map(k=>pack(picked[k])));
