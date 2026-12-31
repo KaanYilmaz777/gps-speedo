@@ -330,7 +330,7 @@ const W1='#ffffff',FOOD='#ffd98a',SHOP='#bfe3ff';
 const KINDS=[
   {id:'cam',label:'Speed camera',c:'#ffb14d',cam:1,p:[['M2 5.5H15V14.5H2ZM8.5 7.4A2.6 2.6 0 1 1 8.49 7.4Z'],['M16.5 8.5L22 5.5V14.5L16.5 11.5Z'],['M6.8 15.9H10.2V22.5H6.8Z']]},
   {id:'camlight',label:'Camera at traffic lights',c:'#ffb14d',cam:1,p:[['M3 1.5H12V17H3ZM7.5 3A1.5 1.5 0 1 1 7.49 3ZM7.5 7.75A1.5 1.5 0 1 1 7.49 7.75ZM7.5 12.5A1.5 1.5 0 1 1 7.49 12.5Z'],['M13.8 8L21.5 4.5V14.5L13.8 11Z'],['M5.8 18.4H9.2V22.5H5.8Z']]},
-  {id:'police',label:'Police',c:W1,t:cls('police'),p:[['M12 2L20 5V11.5C20 16.5 16.6 20.3 12 22C7.4 20.3 4 16.5 4 11.5V5ZM12 6.6L13.3 10.3L17.2 10.4L14.1 12.8L15.2 16.5L12 14.3L8.8 16.5L9.9 12.8L6.8 10.4L10.7 10.3Z']]},
+  {id:'police',label:'Police station',c:W1,t:cls('police'),p:[['M12 2L20 5V11.5C20 16.5 16.6 20.3 12 22C7.4 20.3 4 16.5 4 11.5V5ZM12 6.6L13.3 10.3L17.2 10.4L14.1 12.8L15.2 16.5L12 14.3L8.8 16.5L9.9 12.8L6.8 10.4L10.7 10.3Z']]},
   {id:'hospital',label:'Hospital',c:W1,t:sub('hospital'),p:[['M4.5 3H9.2V9.7H14.8V3H19.5V21H14.8V14H9.2V21H4.5Z']]},
   {id:'fuel',label:'Petrol',c:W1,t:sub('fuel'),p:[['M4 3H14V21H4ZM6.3 5.5H11.7V10H6.3Z'],['M14 12.5H16V17.2A1.9 1.9 0 0 0 19.8 17.2V8.5L16.8 5.3',2]]},
   {id:'mechanic',label:'Mechanic',c:W1,t:sub('car_repair'),p:[['M5.3 18.7L13.3 10.7',4.2],['M20.1 7.8A3.6 3.6 0 1 1 16.2 3.9',3]]},
@@ -699,7 +699,7 @@ function camTick(newFix){
   else if(newFix){camUp=cams.check(trip.last,trip.heading,trip.speed||0,Date.now());if(camUp&&camUp.fresh&&cfg.beep==='on')beep([660,880,1175])}
   $('cam').hidden=!camUp;$('gpsline').hidden=!!camUp;if(!camUp)return;
   const i=camUp.k==='r'?'camlight':'cam';if(i!==camIcon){camIcon=i;$('cami').innerHTML='';$('cami').append(paintIcon(KINDS.find(k=>k.id===i),84))}
-  $('camd').textContent=fmtDist(camUp.d,cfg.unit);$('camn').textContent=CAMNAME[camUp.k]+(camUp.demo?' (demo)':'');
+  $('camd').textContent=fmtDist(camUp.d,cfg.unit);$('camn').textContent=camUp.demo?'Demo camera':CAMNAME[camUp.k];
 }
 window.addEventListener('online',()=>{if(!camList.length)loadCams()});
 function mapNote(){
