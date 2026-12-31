@@ -107,7 +107,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 #recentre{background:var(--amber);color:#1b1006;font-weight:700;font-size:16px;padding:12px 20px;border-radius:24px}
 .tip,.mapmsg{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:15px;line-height:1.35;text-align:center}
 .mapmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 40px);pointer-events:none}
-.way{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px 4px 5px 10px;max-width:100%}
+.way{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px 4px 5px 10px;max-width:100%}
 #wayi{width:30px;height:30px;flex:none}
 .way b{display:block;font:700 23px/1 var(--dial);font-variant-numeric:tabular-nums;white-space:nowrap}
 #waze{flex:none;display:grid;place-items:center;text-align:center;height:44px;padding:0 11px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;line-height:1.15;text-decoration:none}
@@ -115,6 +115,11 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .waytext{min-width:0;text-align:left}
 .way .waytext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.25;color:var(--dim)}
 .way .waytext #wayt{display:block;color:var(--ink);font-weight:600;margin-top:2px}.way .waytext #wayt[hidden]{display:none}
+#wayc{grid-column:1/-1;text-align:left;font-size:14px;line-height:1.3;font-weight:600;padding:5px 8px 5px 2px;margin-top:3px;border-top:1px solid var(--line)}
+#camhere{width:66px;font-size:13px;font-weight:600;line-height:1.15;text-align:center}.btns>*{grid-column:2}.btns #camhere{grid-column:1;grid-row:1}
+[data-view=both] #wayc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:4px 6px 4px 2px;margin-top:1px}
+.rep{position:relative;width:44px;height:48px;z-index:2;font:inherit}.rep svg{width:100%;height:100%;display:block}
+.rep b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:2px 8px;border-radius:8px;background:#0b0a09;color:#fff;font:600 13px/1.3 var(--text);white-space:nowrap}
 #whereto{display:flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 13px;border-radius:24px;background:var(--panel);border:1px solid var(--line);font-size:17px;font-weight:600}
 #whereto svg{width:24px;height:24px}
 .startpin{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #22073a;pointer-events:none}
@@ -154,7 +159,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   .tabs button[aria-pressed=true]{border-bottom-color:var(--amber)}
   .top{padding:4px 14px}
   [data-view=both] .map{margin:3px 14px 9px 0}
-  .btns{grid-auto-flow:column}
+  .btns{grid-auto-flow:column}.btns>*,.btns #camhere{grid-column:auto;grid-row:auto}
   .stats div{display:flex;justify-content:center;align-items:baseline;gap:7px;padding:5px 4px}
   .stats b{font-size:21px}
 }
@@ -274,6 +279,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       <div class="btns">
         <button class="mbtn" id="zin" aria-label="Zoom in">+</button>
         <button class="mbtn" id="zout" aria-label="Zoom out">−</button>
+        <button class="mbtn" id="camhere" hidden>Camera here</button>
         <button class="mbtn full" id="north"><svg id="comp" viewBox="0 0 24 24"><path d="M12 2l4 10H8z" fill="#ff9d2e"/><path d="M12 22l4-10H8z" fill="#fbf4ea"/></svg></button>
         <button class="mbtn full" id="tilt">3D</button>
         <button class="mbtn full" id="key" aria-label="Map icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="4"/></svg></button>
@@ -282,7 +288,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
         <button id="recentre" hidden>Back to me</button>
         <p class="tip" id="tip" hidden>Or hold your finger on the map to set a waypoint</p>
         <button id="whereto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Where to?</button>
-        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span><span id="wayt" hidden></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button></div>
+        <div class="way" id="way" hidden><span id="wayi"></span><button class="waytext" id="waytext"><b id="wayd"></b><span id="ways"></span><span id="wayt" hidden></span></button><a id="waze" target="_blank" rel="noopener" hidden>Open in<br>Waze</a><button id="wayx" aria-label="Clear waypoint">×</button><button id="wayc" hidden></button></div>
       </div>
       <div class="credit"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     </div>
@@ -346,7 +352,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Friends</p><button class="wide" id="fset">Group, timed link, Ghost Mode</button><p class="note" id="fnote">A group shows you to its members whenever this app is open, until you turn on Ghost Mode or leave. A timed link stops by itself. Nothing is sent while your phone is locked, another app is in front or this one is closed. No history is kept.</p></div>
   <button class="wide" id="reset">Reset trip</button>
   <p class="note">GPS speed can lag a second or two, so go by your car's own speedo. Your trip stays on this phone.</p>
-  <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.camerassavelives.vic.gov.au/camera-locations/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
+  <p class="note"><span id="camnote">Loading the camera list…</span> It's incomplete and it dates, so don't count on a warning. Mobile cameras and police aren't on it, only the streets where mobile cameras are approved (<a href="https://www.vic.gov.au/approved-mobile-camera-locations" target="_blank" rel="noopener">Cameras Save Lives</a>, State of Victoria, CC BY 4.0). While a route is on, the app checks it against these lists and your group's reports every minute, and looks here for a newer list. That's not a live feed: a camera nobody has listed or reported won't show. Positions and streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, plus junctions named in the <a href="https://discover.data.vic.gov.au/dataset/road-safety-camera-network-fixed-camera-locations" target="_blank" rel="noopener">Victorian Government list of January 2023</a> (CC BY 4.0). The <a href="cameras.json" target="_blank">camera list</a> and <a href="mobile.json" target="_blank">street list</a> are free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
   <p class="note">The map needs data. When you set a waypoint, your position (or the start you typed) and the waypoint go to a public route server to work out the way, and again if you leave the route. When you search, what you typed goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, a free search run by komoot, with your area rounded to about 10 km so nearby places come first. Routes by <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla</a>, hosted by FOSSGIS in Germany. If it doesn't answer, they go to <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> instead, which can't check for tolls. Which roads have tolls comes from OpenStreetMap, so watch the signs too. No tolls is passed on when you open Waze; otherwise Waze uses its own toll setting. Something wrong on the map? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it here</a>.</p>
 </section></div>
 
@@ -359,6 +365,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
     <button class="wide" id="rfind" type="submit">Search</button>
   </form>
   <p class="rmsg" id="rnow" role="status" hidden></p>
+  <p class="rmsg" id="rcam" hidden></p>
   <p class="rmsg" id="rmsg" role="status" hidden></p>
   <div id="rlist"></div>
   <button class="go rgo" id="rgo" hidden>Show route</button>
@@ -379,8 +386,9 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       <dt>Both ways</dt><dd>You see them too. If one phone has no location, neither sees the other.</dd>
       <dt>Who</dt><dd id="gwho"></dd>
       <dt>Ghost Mode</dt><dd>One switch, for you only. Nobody sees you and you see nobody. It stays on until you turn it off.</dd>
+      <dt>Camera here</dt><dd>Only when you tap it: that spot, your name and the time go to the group for 2 hours, also to people who open the app later.</dd>
       <dt>Not sent</dt><dd>Your speed, your trip and where you've been. And nothing at all while your phone is locked, another app is in front or this one is closed.</dd>
-      <dt>How it travels</dt><dd>Scrambled on your phone, so only people in the group can read it. It goes through free public relays run by volunteers, which also keep the scrambled member list. They can see your internet address and when messages pass, not your name or where you are. Others with the link can see the name you typed, nothing more.</dd>
+      <dt>How it travels</dt><dd>Scrambled on your phone, so only people in the group can read it. It goes through free public relays run by volunteers, which also keep the scrambled member list, and camera reports for 2 hours. They can see your internet address and when messages pass, not your name or where you are. Others with the link can see the name you typed, nothing more.</dd>
     </dl>
     <p class="note tight" id="gswap" hidden></p>
     <button class="go" id="ggo">Agree and make the group</button>
@@ -432,12 +440,21 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   </div>
 </section></div>
 
+<div class="sheet" id="spot" hidden><section role="dialog" aria-label="Camera">
+  <h2><span id="spt">Camera here?</span> <button data-close>Close</button></h2>
+  <p class="lead" id="spl"></p>
+  <p class="note tight" id="spw"></p>
+  <p class="rmsg" id="spmsg" role="status" hidden></p>
+  <button class="go rgo" id="spgo" hidden>Share this spot</button>
+  <button class="go rgo" id="spgone" hidden>Gone</button>
+</section></div>
+
 <div class="sheet" id="legend" hidden><section role="dialog" aria-label="Map icons">
   <h2>Map icons <button data-close>Done</button></h2>
   <div class="row"><div class="seg" data-set="blips"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
   <div class="legend" id="lgrid"></div>
   <div class="row trow"><p>Streets approved for mobile cameras</p><div class="seg" data-set="mob"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
-  <p class="note tight">Dotted streets with the car icon are on the Victorian Government's approved list of 17 April 2026. It doesn't mean a camera is there now, and there's no beep for them. About 1 in 10 streets on the list couldn't be placed, so they're missing.</p>
+  <p class="note tight" id="mobnote">Dotted streets with the car icon are on the Victorian Government's approved list. It doesn't mean a camera is there now, and there's no beep for them. Some streets on the list couldn't be placed, so they're missing.</p>
   <div id="trafbox" hidden>
     <div class="row trow"><p>Live traffic</p><div class="seg" data-set="traffic"><button data-o="on">Show</button><button data-o="off">Hide</button></div></div>
     <div class="legend"><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="13"/><path d="M1 7H43" stroke="#d3122a" stroke-width="9"/></svg>Heavy</div><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="11"/><path d="M3 7H43" stroke="#ffb62e" stroke-width="6" stroke-dasharray="7 7"/></svg>Slow</div><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="11"/><path d="M4 7H43" stroke="#fff" stroke-width="6" stroke-dasharray="3 9"/></svg>Closed</div></div>
@@ -519,6 +536,7 @@ const KINDS=[
   {id:'cam',label:'Speed camera',c:'#ffb14d',cam:1,p:[['M2 5.5H15V14.5H2ZM8.5 7.4A2.6 2.6 0 1 1 8.49 7.4Z'],['M16.5 8.5L22 5.5V14.5L16.5 11.5Z'],['M6.8 15.9H10.2V22.5H6.8Z']]},
   {id:'camlight',label:'Camera at traffic lights',c:'#ffb14d',cam:1,p:[['M3 1.5H12V17H3ZM7.5 3A1.5 1.5 0 1 1 7.49 3ZM7.5 7.75A1.5 1.5 0 1 1 7.49 7.75ZM7.5 12.5A1.5 1.5 0 1 1 7.49 12.5Z'],['M13.8 8L21.5 4.5V14.5L13.8 11Z'],['M5.8 18.4H9.2V22.5H5.8Z']]},
   {id:'mob',label:'Mobile cameras allowed',c:'#ffe3bd',cam:1,p:[['M1.5 17V12.5L4.3 8.2H14L18 12.5H22.5V17ZM5.6 10L4.3 12.4H8.4V10ZM10 10V12.4H15.2L13 10Z'],['M6.5 15.2A2.6 2.6 0 1 1 6.49 15.2Z'],['M17.2 15.2A2.6 2.6 0 1 1 17.19 15.2Z'],['M6 2H11.5V6.4H6Z'],['M12.3 4.2L16 2V6.4Z']]},
+  {id:'rep',label:'Camera reported in your group',c:'#ffffff',cam:1,p:[['M2 2H22V17H15L12 22L9 17H2ZM5 6H14V13H5ZM15.200 8.400L19 6.200V12.800L15.200 10.600Z']]},
   {id:'police',label:'Police station',c:W1,t:cls('police'),p:[['M12 2L20 5V11.5C20 16.5 16.6 20.3 12 22C7.4 20.3 4 16.5 4 11.5V5ZM12 6.6L13.3 10.3L17.2 10.4L14.1 12.8L15.2 16.5L12 14.3L8.8 16.5L9.9 12.8L6.8 10.4L10.7 10.3Z']]},
   {id:'hospital',label:'Hospital',c:W1,t:sub('hospital'),p:[['M4.5 3H9.2V9.7H14.8V3H19.5V21H14.8V14H9.2V21H4.5Z']]},
   {id:'fuel',label:'Petrol',c:W1,t:sub('fuel'),p:[['M4 3H14V21H4ZM6.3 5.5H11.7V10H6.3Z'],['M14 12.5H16V17.2A1.9 1.9 0 0 0 19.8 17.2V8.5L16.8 5.3',2]]},
@@ -747,7 +765,7 @@ const minText=n=>n<60?n+' min':Math.floor(n/60)+' h '+n%60+' min';
 /* ---------- fixed cameras ---------- */
 /* a site is [lat, lon, kind, directions traffic drives past it]. Warn only when it is ahead, close to the line you're driving,
    and on a road that runs your way. A service road right beside it can't be told apart. */
-const CAMNAME={s:'Speed camera',a:'Average-speed camera',r:'Traffic light camera'};
+const CAMNAME={s:'Speed camera',a:'Average-speed camera',r:'Traffic light camera',g:'Reported camera'};
 class Cams{
   constructor(list){this.list=list||[];this.on=null;this.told=new Map()}
   check(p,hdg,v,now){
@@ -810,7 +828,7 @@ function trailLines(t){
    The invite link holds a random secret and the inviter's key. It only lets you ask: a position is encrypted for one person at a time,
    and only after both of you said yes to each other. */
 const RELAYS=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://nostr.bitcoiner.social'],SKIND=26178,FRIENDS=7;
-const LIVE=45000,ROUGH=150,VER=16;   // ROUGH: from this many metres off, a spot is only 'roughly here'
+const LIVE=45000,ROUGH=150,VER=18;   // ROUGH: from this many metres off, a spot is only 'roughly here'
 const bytes=s=>new TextEncoder().encode(s),hexOf=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join(''),unhex=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
 const random=n=>crypto.getRandomValues(new Uint8Array(n));
 const to36=h=>BigInt('0x1'+h).toString(36);   // the 1 in front keeps leading zeros
@@ -908,7 +926,7 @@ class Share{
   dial(l){
     if(!this.links.includes(l))this.links.push(l);l.at=this.o.now();l.ask=0;let w;
     try{w=l.ws=new this.o.socket(l.url)}catch(e){l.ws=null;return}
-    w.onopen=()=>{if(l.ws!==w||!this.on)return;l.wait=0;l.ask=this.o.now();const old=l.old;l.old=null;if(old)try{old.close()}catch(e){}if(l.again){l.again=false;this.catchUp=true}l.v=0;l.done=false;this.askFor(l);this.helloAt=0;this.o.change()};
+    w.onopen=()=>{if(l.ws!==w||!this.on)return;l.wait=0;l.ask=this.o.now();const old=l.old;l.old=null;if(old)try{old.close()}catch(e){}if(l.again){l.again=false;this.catchUp=true}l.v=l.c=0;l.done=false;this.askFor(l);this.helloAt=0;this.o.change()};
     w.onmessage=m=>{if(l.ws===w){l.ask=0;l.mute=0}else if(l.old!==w)return;if(this.on)this.hear(m.data,l)};
     w.onclose=()=>{if(l.ws!==w)return;l.ws=null;l.at=this.o.now();l.wait=Math.min(60000,(l.wait||1000)*2);this.o.change()};
     w.onerror=()=>{};
@@ -1037,8 +1055,9 @@ const phoneKind=ua=>/iPhone|iPad|iPod/.test(ua)?'iphone':/Android/.test(ua)?'and
 /* One link, once. Whoever makes the group lets each person in, and their phone signs the list of members. That list stays, scrambled, on the relays,
    so the phones don't have to be open at the same time and nobody needs a new link. Positions still go from phone to phone only, for one person at a time.
    g = what this phone keeps: {id: key of whoever made it, name, boss: their name, me: my name, sk: my key, own, inv: secret in the link,
-   ev: newest list, list: [[key, name]], state: 'ask' = waiting for a yes | 'in', gone: said no to or removed, left: went by themselves} */
-const GKIND=36178;
+   ev: newest list, list: [[key, name]], state: 'ask' = waiting for a yes | 'in', gone: said no to or removed, left: went by themselves,
+   cams: cameras you pointed out yourself {l: [[id, lat, lon, direction or -1, time]], x: [[id, time]] = "it's gone", at: when it last went out}} */
+const GKIND=36178,CAMLIFE=7200000;   // a camera someone points out counts for 2 hours
 function groupCode(g){const h=g.inv+g.id,n=hexOf(bytes(g.name+'\n'+g.boss));return 'group-'+to36(h+sum16(h+n))+'-'+to36(n)}
 /* finds a group link in a link or a pasted message. null = none in there, {bad} = damaged */
 function readGroup(text){
@@ -1054,7 +1073,7 @@ function newGroup(secp,me,name){
 }
 const joinGroup=(secp,me,q)=>({id:q.id,name:q.name,boss:q.boss,me,sk:hexOf(secp.schnorr.keygen().secretKey),own:false,inv:q.inv,ev:null,list:[],state:'ask',gone:[],left:[]});
 class Crew extends Share{
-  reset(){super.reset();this.asks=new Map();this.oks=new Set();this.sure=false;this.doneAt=0;this.h=this.linkId='';this.note=null;this.q=Promise.resolve()}
+  reset(){super.reset();this.asks=new Map();this.oks=new Set();this.sure=false;this.doneAt=0;this.h=this.linkId='';this.note=null;this.q=Promise.resolve();this.marks=new Map();this.camKey=null;this.camK=this.camTopic='';this.camDue=false}
   how(info){return{name:'HKDF',hash:'SHA-256',salt:bytes('gps-speedo group '+this.g.id),info:bytes(info)}}
   /* only the two people's own keys go in, so it stays the same when the link changes */
   async pair(pub){
@@ -1074,7 +1093,8 @@ class Crew extends Share{
     this.sk=unhex(g.sk);this.pub=hexOf(this.o.secp.schnorr.getPublicKey(this.sk));this.name=g.me;this.until=Infinity;this.on=true;
     this.bossKey=(await this.pair(g.id)).key;await this.linkKeys();await this.sync();
     if(this.run!==run)return;
-    if(g.ev)this.h=JSON.parse(g.ev.content).h;
+    if(g.ev){const c=JSON.parse(g.ev.content);this.h=c.h;if(g.state==='in')await this.unlock(await this.keyIn(c))}
+    if(this.run!==run)return;
     if(g.own&&(!g.ev||this.o.now()/1000-g.ev.created_at>30*86400))await this.issue();   // fresh once a month, so the relays don't let it run out
     if(this.run!==run)return;
     for(const url of this.o.relays||RELAYS)this.dial({url,ws:null,old:null,wait:0,at:0,ask:0,mute:0});
@@ -1084,9 +1104,10 @@ class Crew extends Share{
     this.base=await crypto.subtle.importKey('raw',unhex(this.g.inv),'HKDF',false,['deriveKey','deriveBits']);
     this.roomKey=await this.derive(this.base,'room');this.room=await this.topic('room');this.linkId=(await this.topic('link')).slice(0,16);
   }
-  /* l = the list, s = messages from members, q = who asks to join and who left */
+  /* l = the list, c = cameras members pointed out, s = messages from members, q = who asks to join and who left */
   wants(){
     const g=this.g,box=this.list.map(p=>p.box),w=[['l',{kinds:[GKIND],authors:[g.id],'#d':['list'],limit:1}]];
+    if(this.camTopic&&g.state==='in')w.push(['c',{kinds:[GKIND],'#x':[this.camTopic],limit:FRIENDS+5}]);
     if(box.length)w.push(['s',{kinds:[SKIND],'#x':box,limit:0}]);
     if(g.own)w.push(['q',{kinds:[GKIND],'#x':[this.room,...box],limit:60}]);
     return w;
@@ -1095,12 +1116,14 @@ class Crew extends Share{
   /* the people on the list, and nobody else */
   async sync(){
     const g=this.g,want=g.state==='in'?[[g.id,g.boss],...g.list].filter(([p])=>p!==this.pub&&!g.left.includes(p)):[],had=this.list.map(p=>p.pub).join();
-    for(const p of this.list)if(!want.some(([k])=>k===p.pub))this.peers.delete(p.pub);
+    for(const p of this.list)if(!want.some(([k])=>k===p.pub)){this.peers.delete(p.pub);this.marks.delete(p.pub)}
     for(const[pub,name]of want){const p=this.peers.get(pub);if(p)p.name=name;else await this.meet(pub,name,'yes')}
     if(this.list.map(p=>p.pub).join()!==had){this.helloAt=0;this.relisten()}
   }
   /* ---- the list ---- */
   listKey(k){return crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['encrypt','decrypt'])}
+  /* the list's own key, wrapped for this phone. '' = there's none in it for us */
+  async keyIn(c){for(const w of c.w.slice(0,FRIENDS+1)){const m=await this.unseal(this.bossKey,w,this.g.id,this.pub);if(m&&m.w)return m.w}return ''}
   /* a new key every time, wrapped for each member. Someone who was taken off gets no key, so can't read who's on it now */
   async issue(end){
     const g=this.g,k=btoa(String.fromCharCode(...random(32))),w=[];
@@ -1108,21 +1131,20 @@ class Crew extends Share{
     while(w.length<=FRIENDS)w.push(btoa(String.fromCharCode(...random(284))));   // the relays can't tell how many of these are real
     const c={h:this.linkId,w:w.sort(),b:await this.seal(await this.listKey(k),{n:g.name,o:g.boss,l:g.list},'list',1536)};if(end)c.e=1;
     g.ev=await this.sign(GKIND,[['d','list'],['x',await this.topic('list')]],JSON.stringify(c),31536000,g.ev?g.ev.created_at+1:0);this.h=c.h;
-    this.send(g.ev);return g.ev;
+    this.send(g.ev);if(!end)await this.unlock(k);return g.ev;
   }
   /* a list came in. Only the signature of whoever made the group counts, and never an older one */
   async take(e,l){
     const g=this.g,at=g.ev?g.ev.created_at:0;
     if(g.ev&&e.id===g.ev.id){l.v=at;return}
     if(e.created_at<=at||!await this.real(e))return;
-    l.v=e.created_at;const c=JSON.parse(e.content);let b=null;
-    for(const w of c.w.slice(0,FRIENDS+1)){const m=await this.unseal(this.bossKey,w,g.id,this.pub);if(m&&m.w){b=await this.unseal(await this.listKey(m.w),c.b,g.id,'list');break}}
+    l.v=e.created_at;const c=JSON.parse(e.content),k=await this.keyIn(c),b=k?await this.unseal(await this.listKey(k),c.b,g.id,'list'):null;
     g.ev=e;this.h=c.h;
     if(c.e||!b&&g.state==='in')return this.over(c.e?'end':'out');
     if(!b){if(this.sure&&c.h!==this.linkId)this.over('old');return}
     const first=g.state==='ask';g.state='in';g.name=cleanName(b.n)||g.name;g.boss=cleanName(b.o)||g.boss;
     g.list=b.l.filter(m=>/^[0-9a-f]{64}$/.test(m[0])).slice(0,FRIENDS).map(m=>[m[0],cleanName(m[1])||'Friend']);g.left=g.left.filter(p=>g.list.some(m=>m[0]===p));
-    await this.sync();this.o.change(first?{welcome:g.name}:null);
+    await this.unlock(k);await this.sync();this.o.change(first?{welcome:g.name}:null);
   }
   /* a relay has handed over what it keeps. If that's older than ours, it gets ours */
   async settle(l){
@@ -1135,6 +1157,7 @@ class Crew extends Share{
   async stored(e,l){
     const g=this.g,tag=k=>(e.tags.find(t=>t[0]===k)||[])[1];
     if(!/^[0-9a-f]{64}$/.test(e.pubkey)||typeof e.content!=='string'||e.content.length>20000||!(e.created_at>0))return;
+    if(tag('d')==='marks')return tag('x')===this.camTopic?this.marked(e,l):null;
     if(e.pubkey===g.id)return tag('d')==='list'?this.take(e,l):null;
     if(!g.own||this.seen.has(e.id)||!await this.real(e))return;this.seen.add(e.id);
     const p=this.peers.get(e.pubkey),to=tag('x');
@@ -1147,7 +1170,7 @@ class Crew extends Share{
   async hear(data,l){
     let j;try{j=JSON.parse(data)}catch(e){return}
     if(j[0]==='OK'&&j[2]===true)this.oks.add(j[1]);
-    if(j[0]==='EOSE')return j[1]==='l'?this.act(()=>this.settle(l)):null;
+    if(j[0]==='EOSE')return j[1]==='l'?this.act(()=>this.settle(l)):j[1]==='c'?this.act(()=>{if((l.c||0)<(this.own.at||0)&&this.active)this.camDue=true}):null;
     if(j[0]==='EVENT'&&j[2]&&j[2].kind===GKIND)return this.act(()=>this.stored(j[2],l));
     if(j[0]==='EVENT'&&!this.sure)return;   // nobody gets an answer before we know who's still in
     return super.hear(data,l);
@@ -1162,7 +1185,7 @@ class Crew extends Share{
       }
     }
     for(const p of this.list)if(p.pos&&now-p.seenAt>1800000)p.pos=p.way=null;   // no old spots left lying around
-    return this.on&&this.sure&&this.g.state==='in';
+    const go=this.on&&this.sure&&this.g.state==='in';if(go&&this.camDue&&!this.flying)this.publish();return go;
   }
   async hello(){this.helloAt=this.o.now();for(const p of this.list)if(!p.theirs||this.asleep(p))this.agree(p)}
   async pause(a){if(!this.on)return;if(!a){this.sure=false;this.doneAt=0;for(const l of this.links)l.done=false}return super.pause(a)}
@@ -1170,6 +1193,56 @@ class Crew extends Share{
     if(this.g.own)return this.act(()=>this.cut(p.pub,true));
     this.g.left.push(p.pub);this.peers.delete(p.pub);this.o.change({left:p.name});
   }
+  /* ---- cameras people point out ---- */
+  /* Each member keeps one note on the relays with the cameras they pointed out and the ones they found gone. It's scrambled with a key that comes from the member list,
+     so someone who was taken off can't read what comes after, and it runs out after 2 hours. That way people who open the app later see them too */
+  get own(){return this.g.cams||(this.g.cams={l:[],x:[],at:0})}
+  get active(){const t=this.o.now()-CAMLIFE,o=this.own;o.l=o.l.filter(c=>c[4]>t);o.x=o.x.filter(c=>c[1]>t);return o.l.length+o.x.length>0}
+  async unlock(k){
+    if(!k||k===this.camK)return;const b=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),'HKDF',false,['deriveKey','deriveBits']);
+    this.camKey=await this.derive(b,'marks');this.camTopic=await this.topic('marks',b);this.camK=k;if(this.active)this.camDue=true;this.relisten();
+  }
+  async marked(e,l){
+    const mine=e.pubkey===this.pub,now=this.o.now(),was=mine?{t:this.own.at}:this.marks.get(e.pubkey),p=this.peers.get(e.pubkey);
+    if(mine)l.c=Math.max(l.c||0,e.created_at);
+    if(!mine&&!p||was&&was.t>=e.created_at||!await this.real(e))return;
+    const m=await this.unseal(this.camKey,e.content,e.pubkey,'marks');if(!m||!Array.isArray(m.l)||!Array.isArray(m.x))return;
+    const id=v=>typeof v==='string'&&/^[0-9a-f]{12}$/.test(v),ok=t=>t>now-CAMLIFE&&t<now+600000,
+      c={t:e.created_at,l:m.l.slice(0,8).filter(q=>Array.isArray(q)&&id(q[0])&&Math.abs(q[1])<=90&&Math.abs(q[2])<=180&&ok(q[4])),x:m.x.slice(0,24).filter(q=>Array.isArray(q)&&id(q[0])&&ok(q[1]))};
+    if(mine){this.g.cams={l:c.l,x:c.x,at:c.t};this.o.change();return}   // this phone's own, from another tab
+    const had=new Set(this.marks.has(e.pubkey)?this.marks.get(e.pubkey).l.map(q=>q[0]):[]);this.marks.set(e.pubkey,c);
+    const r=this.cameras.find(r=>r.pub===e.pubkey&&!had.has(r.id)&&now-r.t<300000);this.o.change(r?{cam:r}:null);
+  }
+  /* what's up now, newest first: {id, lat, lon, h, t, by, mine, pub}. Two reports of the same one count once. Ghosts don't see any */
+  get cameras(){
+    if(!this.on||this.ghost||this.g.state!=='in')return[];
+    const now=this.o.now(),all=[[this.pub,this.own],...this.marks],gone=new Set(all.flatMap(([,m])=>m.x.map(q=>q[0]))),o=[];
+    for(const[pub,m]of all)for(const q of m.l)if(!gone.has(q[0])&&q[4]>now-CAMLIFE)o.push({id:q[0],lat:q[1],lon:q[2],h:q[3]>=0?q[3]:null,t:Math.min(q[4],now),by:pub===this.pub?this.g.me:(this.peers.get(pub)||{name:'Someone'}).name,mine:pub===this.pub,pub});
+    return o.sort((a,b)=>b.t-a.t).filter((r,i,l)=>!l.slice(0,i).some(q=>metres(q,r)<100));
+  }
+  /* point one out. false = nobody has it yet, it goes out as soon as there's a connection */
+  point(s){
+    if(!this.on||this.ghost||this.away||this.g.state!=='in')return Promise.resolve(false);
+    this.active;this.own.l=[...this.own.l,[hexOf(random(6)),+s.lat.toFixed(5),+s.lon.toFixed(5),s.h==null?-1:Math.round(s.h),this.o.now()]].slice(-8);this.camDue=true;this.o.change();return this.publish();
+  }
+  /* it isn't there any more, whoever pointed it out */
+  unpoint(r){
+    if(!this.on||this.ghost||this.away)return Promise.resolve(false);this.active;const o=this.own,now=this.o.now(),near=q=>metres({lat:q[1],lon:q[2]},r)<100;
+    const ids=[...this.marks.values()].flatMap(m=>m.l.filter(near).map(q=>q[0]));o.x=[...o.x.filter(q=>!ids.includes(q[0])),...ids.map(i=>[i,now])].slice(-24);o.l=o.l.filter(q=>!near(q));
+    this.camDue=true;this.o.change();return this.publish();
+  }
+  /* nothing goes out as a ghost, with the app in the back, or before we know who's in the group */
+  async publish(){
+    const may=()=>this.on&&this.sure&&this.online&&!this.ghost&&!this.away&&!!this.camKey&&this.g.state==='in';if(!may())return false;
+    this.flying=true;let e=null;
+    try{await this.act(async()=>{
+      if(!may())return;this.active;const o=this.own,c={l:o.l,x:o.x};e=await this.sign(GKIND,[['d','marks'],['x',this.camTopic]],await this.seal(this.camKey,c,'marks',1536),CAMLIFE/1000,(o.at||0)+1);
+      if(!may()){e=null;return}this.camDue=false;o.at=e.created_at;this.send(e);
+    });}finally{this.flying=false}
+    if(!e)return false;this.o.change();return this.through(e);
+  }
+  /* here, but with an app from before this existed */
+  get older(){return this.here.filter(p=>p.v&&p.v<18)}
   /* ---- whoever made the group ---- */
   async cut(pub,self){
     const g=this.g,m=g.list.find(m=>m[0]===pub);if(!m)return;
@@ -1206,6 +1279,96 @@ function mateText(p,me,now,unit){
   if(!p.theirs||p.away||now-p.heard>100000)return 'Their app isn\'t open'+(p.pos?', last seen '+(agoText(now-p.seenAt)||'just now'):'');
   return friendText(p,me,now,unit);
 }
+
+/* ---------- cameras on the way ---------- */
+/* a route cut into squares, to find quickly what's next to it: small ones of about 100 m for exact spots, big ones for rough ones.
+   L = [lon, lat] points, C = metres so far */
+const squares=(cell,far)=>({cell,far,m:new Map(),id(x,y){return Math.floor(x/cell)*1e6+Math.floor(y/cell)}});
+class Way{
+  constructor(L,C){
+    this.L=L;this.C=C;this.small=squares(.001,.0004);this.big=squares(.004,.0016);const far=.0016;this.box=[180,90,-180,-90];
+    for(let i=1;i<L.length;i++){
+      const a=L[i-1],b=L[i];for(const p of[a,b])this.box=[Math.min(this.box[0],p[0]-far),Math.min(this.box[1],p[1]-far),Math.max(this.box[2],p[0]+far),Math.max(this.box[3],p[1]+far)];
+      for(const s of[this.small,this.big]){
+        const n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))/(s.cell/2))||1,seen=new Set();
+        for(let k=0;k<=n;k++)for(const dx of[-s.far,s.far])for(const dy of[-s.far,s.far]){
+          const c=s.id(a[0]+(b[0]-a[0])*k/n+dx,a[1]+(b[1]-a[1])*k/n+dy);if(seen.has(c))continue;seen.add(c);const l=s.m.get(c);l?l.push(i):s.m.set(c,[i]);
+        }
+      }
+    }
+  }
+  has(b){return b[0]<=this.box[2]&&b[2]>=this.box[0]&&b[1]<=this.box[3]&&b[3]>=this.box[1]}
+  /* where the route comes within tol metres of a spot: [metres along, metres off] for each piece. h = only in that direction, give or take dh. both = or the opposite one */
+  hits(x,y,tol,h,dh,both){
+    const s=tol<=30?this.small:this.big,near=s.m.get(s.id(x,y)),o=[];if(!near)return o;const kx=111195*Math.cos(rad(y)),ky=111195;
+    for(const i of near){
+      const a=this.L[i-1],b=this.L[i],ax=(a[0]-x)*kx,ay=(a[1]-y)*ky,dx=(b[0]-a[0])*kx,dy=(b[1]-a[1])*ky,q=dx*dx+dy*dy;if(!q)continue;
+      const k=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)),off=Math.hypot(ax+k*dx,ay+k*dy);if(off>tol)continue;
+      if(h!=null){const t=Math.abs(turn(h,deg(Math.atan2(dx,dy))));if(t>dh&&!(both&&t>=180-dh))continue}
+      o.push([this.C[i-1]+k*(this.C[i]-this.C[i-1]),off]);
+    }
+    return o;
+  }
+}
+/* fixed cameras the route passes, in order: [{c, along}]. A camera with gates counts when the route goes through one of them the way the traffic does,
+   so not on a parallel road or a bridge over it. Without gates it's plain distance */
+function camsOn(way,list,loose){
+  const o=[];
+  for(const c of list){
+    const kx=111195*Math.cos(rad(c[0])),tol=loose?120:!c.g?45:c[2]==='r'?16:11,al=[];
+    if(!way.has([c[1],c[0],c[1],c[0]]))continue;
+    for(const[x,y,h]of c.g||[[0,0,null]])for(const t of way.hits(c[1]+x/kx,c[0]+y/111195,tol,h,loose?60:40))al.push(t[0]);
+    al.sort((a,b)=>a-b).forEach((a,i)=>{if(!i||a-al[i-1]>400)o.push({c,along:a})});
+  }
+  return o.sort((a,b)=>a.along-b.along);
+}
+const boxOf=ls=>{const b=[180,90,-180,-90];for(const l of ls)for(const p of l){b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1])}return b};
+/* streets [{name, lines, box}] the route really runs along for at least min metres, not the ones it only crosses: [{s, from, to}] */
+function streetsOn(way,streets,min){
+  const o=[];
+  for(const s of streets){
+    if(!way.has(s.box))continue;const on=new Set();
+    for(const l of s.lines)for(let i=1;i<l.length;i++){
+      const a=l[i-1],b=l[i];if(!way.has([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]))continue;
+      const kx=111195*Math.cos(rad(a[1])),dx=(b[0]-a[0])*kx,dy=(b[1]-a[1])*111195,n=Math.ceil(Math.hypot(dx,dy)/20)||1,h=deg(Math.atan2(dx,dy));
+      for(let k=0;k<=n;k++)for(const t of way.hits(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,18,h,25,true))on.add(Math.floor(t[0]/25));
+    }
+    if(on.size*25>=min){let a=1e12,b=0;for(const v of on){a=Math.min(a,v*25);b=Math.max(b,v*25+25)}o.push({s,from:a,to:b})}
+  }
+  return o.sort((a,b)=>a.from-b.from);
+}
+/* the check itself: at once for a new route, again whenever a list or a report changed, and every minute.
+   src = {cams, streets (null = not loaded), zones, reps, key}. key changes when one of them does */
+const RECHECK=60000;
+class WayCams{
+  constructor(){this.runs=0;this.clear()}
+  clear(){this.line=null;this.key='';this.at=0;this.way=this.st=this.zo=null;this.cams=this.reps=this.streets=this.zones=[]}
+  look(nav,src,now){
+    if(!nav.line){if(this.line)this.clear();return null}
+    if(nav.line!==this.line||src.key!==this.key||now-this.at>=RECHECK||now<this.at){
+      const fresh=nav.line!==this.line;if(fresh)this.way=new Way(nav.line,nav.cum);
+      this.line=nav.line;this.key=src.key;this.at=now;this.runs++;this.loose=nav.loose;
+      this.cams=camsOn(this.way,src.cams,nav.loose);this.reps=camsOn(this.way,src.reps.map(r=>Object.assign([r.lat,r.lon,'g',[]],{r})),nav.loose);
+      /* the backup route server draws long routes too roughly to say which streets they take */
+      if(fresh||src.streets!==this.st){this.st=src.streets;this.streets=nav.loose||!src.streets?[]:streetsOn(this.way,src.streets,120)}   // the same list on the same line stays the same
+      if(fresh||src.zones!==this.zo){this.zo=src.zones;this.zones=nav.loose?[]:streetsOn(this.way,src.zones,300)}
+    }
+    const a=nav.from||!nav.at?0:nav.at.along,left=this.cams.filter(x=>x.along>a),reps=this.reps.filter(x=>x.along>a-30),name=x=>x.s.name;
+    return {fixed:new Set(left.map(x=>x.c)).size,had:this.cams.length,next:left.length?left[0].along-a:null,demo:left.length>0&&left.every(x=>x.c[4]),loose:!!this.loose,
+      streets:[...new Set(this.streets.filter(x=>x.to>a).map(name))],zones:[...new Set(this.zones.filter(x=>x.to>a).map(name))],reps:reps.map(x=>({r:x.c.r,d:Math.max(0,x.along-a)})),at:this.at};
+  }
+}
+/* short = one line for the small map, tap it for the rest. The line on the route card. An approved street is a place where a mobile camera may be used, never "there's one now" */
+function camText(r,unit,now,short){
+  const n=r.fixed,s=r.streets.length,q=r.reps[0];
+  if(short)return q?'Camera reported '+(q.d<50?'right here':fmtDist(q.d,unit)+' ahead')+', '+(agoText(now-q.r.t)||'just now'):
+    (n?n+(r.demo?' demo':' fixed')+' camera'+(n>1?'s, next':',')+' in '+fmtDist(r.next,unit):r.had?'No more fixed cameras':'No fixed cameras listed')+(s?'. '+s+' mobile street'+(s>1?'s':''):'');
+  return [q?'Camera reported '+(q.d<50?'right here':fmtDist(q.d,unit)+' ahead')+', '+(agoText(now-q.r.t)||'just now'):'',
+    n?(r.loose?'About ':'')+n+(r.demo?' demo':' fixed')+' camera'+(n>1?'s, next':',')+' in '+fmtDist(r.next,unit):r.had?'No more fixed cameras listed':'No fixed cameras listed on the way',
+    s?'Mobile ones allowed on '+s+' street'+(s>1?'s':''):'',
+    r.zones.length?names2(r.zones)+' '+(r.zones.length>1?'have':'has')+' more, exact spots unknown':''].filter(Boolean).join('. ').replace(/(^|\. )the /g,'$1The ');
+}
+const names2=l=>l.length<3?l.join(' and '):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
 
 /*CORE-END*/
 
@@ -1275,7 +1438,7 @@ function beep(notes=[1046,1046]){
 
 /* ---------- map ---------- */
 const nav=new Nav(),G=$('gl'),touches=new Set();
-let map=null,ready=false,noMap='',follow=true,smooth=null,face=0,camZ=15.5,rot=0,pit=0,camKey='',w=0,h=0,you=null,pin=null;
+let map=null,ready=false,noMap='',follow=true,smooth=null,face=0,camZ=15.5,rot=0,pit=0,camKey='',w=0,h=0,lift=0,you=null,pin=null;
 let okAt=0,badAt=0,retryAt=0,busyUntil=0,gestDirty=true,trailN=-1,demoRoute=false,arrivedAt=0,arrivedGap=0,startPin=null,fitNext=false;
 const full=()=>cfg.view==='map';
 const el=(tag,cl,html)=>{const e=document.createElement(tag);e.className=cl;e.innerHTML=html||'';return e};
@@ -1347,10 +1510,11 @@ function cam(n){
     camZ+=((full()?cfg.near:Math.max(12,Math.min(18,miniZoom(trip.speed||0)+cfg.mini)))-camZ)*k(.12);
     rot=(rot+turn(rot,north()?0:hd==null?0:hd)*k(.08)+360)%360;pit+=(tiltTo()-pit)*k(.15);
   }
-  const key=[smooth[0].toFixed(7),smooth[1].toFixed(7),face.toFixed(1),follow&&!busy?[camZ.toFixed(3),rot.toFixed(1),pit.toFixed(1),h]:'-'].join();
+  const key=[smooth[0].toFixed(7),smooth[1].toFixed(7),face.toFixed(1),follow&&!busy?[camZ.toFixed(3),rot.toFixed(1),pit.toFixed(1),h,lift]:'-'].join();
   if(key===camKey)return;camKey=key;
+  const room=lift?h-2*(lift+50):1e9;   // small map: keep your arrow above the route card
   you.setLngLat([smooth[1],smooth[0]]);you.setRotation(face);you.getElement().classList.toggle('nohead',hd==null);
-  if(follow&&!busy)map.jumpTo({center:[smooth[1],smooth[0]],zoom:camZ,bearing:rot,pitch:pit,padding:{top:north()?0:h*.26,bottom:0,left:0,right:0}});
+  if(follow&&!busy)map.jumpTo({center:[smooth[1],smooth[0]],zoom:camZ,bearing:rot,pitch:pit,padding:north()?{top:0,bottom:0,left:0,right:0}:{top:Math.max(0,Math.min(h*.26,room)),bottom:Math.max(0,-room),left:0,right:0}});
 }
 /* the N marker, and the waypoint blip parked on the edge while it is off the map */
 function overlays(){
@@ -1400,31 +1564,41 @@ const cams=new Cams([]);
 let camList=[],demoCam=null,camUp=null,camIcon='';
 async function loadCams(){
   try{
-    const j=await(await fetch('cameras.json')).json();camList=j.sites;
+    const j=await(await fetch('cameras.json')).json(),G=j.gates||[];camList=j.sites;camsId=j.v||'';
+    camList.forEach((c,i)=>{const g=G[i];if(g&&g.length){c.g=[];for(let k=0;k<g.length;k+=3)c.g.push([g[k],g[k+1],g[k+2]])}});
+    zones=(j.zones||[]).map(z=>{const lines=z.lines.map(unpack);return{name:z.name,lines,box:boxOf(lines)}});
     $('camnote').textContent=j.count+' fixed camera spots in Victoria, as mapped on '+new Date(j.date+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})+'.';
   }catch(e){$('camnote').textContent='The camera list didn\'t load, so there are no camera warnings right now. Check your connection and open the app again.'}
   setCams();
 }
-function setCams(){cams.list=demoCam?[...camList,demoCam]:camList;drawCams()}
+function setCams(){camsV++;cams.list=[...camList,...(demoCam?[demoCam]:[]),...repSites.values()];drawCams()}
 function drawCams(){
-  if(ready)map.getSource('cams').setData({type:'FeatureCollection',features:cams.list.map(c=>({type:'Feature',properties:{k:c[2]},geometry:{type:'Point',coordinates:[c[1],c[0]]}}))});
+  if(ready)map.getSource('cams').setData({type:'FeatureCollection',features:cams.list.filter(c=>c[2]!=='g').map(c=>({type:'Feature',properties:{k:c[2]},geometry:{type:'Point',coordinates:[c[1],c[0]]}}))});
 }
 function camTick(newFix){
   if(!running||cfg.cams!=='on'||!trip.last||Date.now()-lastFix>6000)camUp=null;
   else if(newFix){camUp=cams.check(trip.last,trip.heading,trip.speed||0,Date.now());if(camUp&&camUp.fresh&&cfg.beep==='on')beep([660,880,1175])}
   $('cam').hidden=!camUp;$('gpsline').hidden=!!camUp;if(!camUp)return;
-  const i=camUp.k==='r'?'camlight':'cam';if(i!==camIcon){camIcon=i;$('cami').innerHTML='';$('cami').append(paintIcon(KINDS.find(k=>k.id===i),84))}
+  const i=camUp.k==='r'?'camlight':camUp.k==='g'?'rep':'cam';if(i!==camIcon){camIcon=i;$('cami').innerHTML='';$('cami').append(paintIcon(KINDS.find(k=>k.id===i),84))}
   $('camd').textContent=fmtDist(camUp.d,cfg.unit);$('camn').textContent=camUp.demo?'Demo camera':CAMNAME[camUp.k];
 }
-window.addEventListener('online',()=>{if(!camList.length)loadCams();loadMob()});
+window.addEventListener('online',()=>{if(!camList.length)loadCams();mobAt=0;loadMob()});
 /* ---------- streets where mobile cameras are approved ---------- */
-let mobState=0;
-async function loadMob(){
-  if(mobState||!ready||cfg.mob!=='on')return;mobState=1;
+/* mob = {list: 'December 2026', streets: [{name, lines, box}]}, for the dotted streets and for the route check. mobState 1 = asked, mobDrawn = the list that's on the map */
+let mobState=0,mobAt=0,mob=null,mobDrawn=null;
+async function getMob(){
+  if(mobState||Date.now()-mobAt<20000)return;mobState=1;mobAt=Date.now();
   try{
     const j=await(await fetch('mobile.json')).json();
-    map.getSource('mob').setData({type:'FeatureCollection',features:j.roads.map(r=>({type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:r.map(unpack)}}))});
+    mob={list:j.list||'latest',streets:j.roads.map((r,i)=>{const lines=r.map(unpack);return{name:j.names?j.names[i]:'Street '+(i+1),lines,box:boxOf(lines)}})};mobId=j.v||'';
+    $('mobnote').textContent='Dotted streets with the car icon are on the Victorian Government\'s approved list of '+mob.list+'. It doesn\'t mean a camera is there now, and there\'s no beep for them. '+(j.listed-j.count)+' of the '+j.listed+' streets on the list couldn\'t be placed, so they\'re missing.';
+    drawMob();
   }catch(e){mobState=0}
+}
+function loadMob(){if(cfg.mob==='on'&&ready){getMob();drawMob()}}
+function drawMob(){
+  if(!ready||!mob||mobDrawn===mob||cfg.mob!=='on')return;mobDrawn=mob;
+  map.getSource('mob').setData({type:'FeatureCollection',features:mob.streets.map(s=>({type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:s.lines}}))});
 }
 /* ---------- traffic ---------- */
 let trafAt=0,traf=null;
@@ -1518,7 +1692,7 @@ function navTick(){
   if(showNow)$('rnow').textContent=routed?'Your route now: '+fmtDist(r.left,cfg.unit)+', about '+minText(r.min)+'. '+(toll.l?toll.l+'.':''):r&&r.mode==='straight'?'No route found.':'Finding a route…';
   $('whereto').hidden=!running||!!nav.wp||there;
   const wz=nav.wp&&!demoRoute;$('waze').hidden=!wz;if(wz)$('waze').href=wazeUrl(nav.wp,cfg.toll);
-  $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);
+  $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);wayTick();lift=full()||$('way').hidden?0:$('way').offsetHeight||0;
 }
 G.addEventListener('pointerdown',e=>{
   touches.add(e.pointerId);clearTimeout(hold);dropped=false;down=[e.clientX,e.clientY];
@@ -1542,7 +1716,7 @@ async function search(q){
 }
 function say(t){$('rmsg').textContent=t;$('rmsg').hidden=!t}
 function listPlaces(){
-  $('rnow').hidden=true;
+  $('rnow').hidden=$('rcam').hidden=true;
   const both=!!found.from&&!!found.to,box=$('rlist');box.replaceChildren();
   for(const f of['from','to']){
     if(!found[f])continue;
@@ -1561,7 +1735,7 @@ function openRoute(){
   $('rtip').textContent=!demo&&trip.speed>3?'You\'re moving, so leave the typing to a passenger.':'Set this before you drive off.';
   segs();$('route').hidden=false;navTick();
 }
-$('whereto').onclick=$('waytext').onclick=openRoute;
+$('whereto').onclick=$('waytext').onclick=$('wayc').onclick=openRoute;
 $('rfrom').oninput=()=>forget('from');$('rto').oninput=()=>forget('to');
 $('rform').onsubmit=async e=>{
   e.preventDefault();if(searching)return;
@@ -1664,10 +1838,10 @@ function shareChange(e){
   drawFriends();friends();bar();
 }
 /* also when this phone's own location is blocked and the help is showing */
-function popUp(){if((noGo||running&&$('start').hidden&&!(trip.speed>2))&&['limit','settings','route','legend'].every(i=>$(i).hidden)&&$('friends').hidden)openFriends()}
+function popUp(){if((noGo||running&&$('start').hidden&&!(trip.speed>2))&&['limit','settings','route','legend','spot'].every(i=>$(i).hidden)&&$('friends').hidden)openFriends()}
 function shareTick(){
   const me=myPos(),way=myWay();if(sharing())share.tick(me,way,noGo);crewTick(me,way);
-  drawFriends();bar();if(!$('friends').hidden)friends();
+  drawFriends();drawReps();bar();if(!$('friends').hidden)friends();
 }
 async function stopShare(){if(sharing())await share.stop('you');friends();bar()}
 function turnOn(){const w=was;if(w)openShare({name:w.name,until:w.until,saved:w})}
@@ -1937,9 +2111,10 @@ function crewChange(e){
   }else if(e&&e.left)notice={a:e.left+' left the group',b:'They can\'t see you any more.',t:now};
   else if(e&&e.welcome){notice={a:'You\'re in '+e.welcome,b:'From now on just open the app.',t:now};goLive()}
   if(e&&(e.asks||e.joined||e.welcome)&&cfg.beep==='on')beep([880,1175]);
+  if(e&&e.cam)reported(e.cam);
   if(e&&e.asks)popUp();
   if(group)saveGroup();if(noGo)blockedText();
-  drawFriends();friends();bar();
+  drawFriends();drawReps();friends();bar();
 }
 function crewTick(me,way){
   if(demo)return;if(group&&!crewOn()&&Date.now()-crewAt>10000)startCrew();   // no signal when the app opened
@@ -2040,6 +2215,88 @@ function groupBar(now){
   return r('Group: '+names(see)+' can see you',each(l,now),see);
 }
 
+/* ---------- cameras on the route ---------- */
+const wayCams=new WayCams();let camsV=0,zones=[],listAt=0,listing=false,camsId='',mobId='',onRoute=null;
+/* looks the route over. Called every second and on every GPS fix, the work itself is only done when WayCams says so */
+function wayTick(){
+  const now=Date.now(),on=!!nav.line&&cfg.cams==='on',reps=crewOn()?crew.cameras:[];
+  if(on&&cfg.mob==='on')getMob();
+  onRoute=on?wayCams.look(nav,{cams:cams.list.filter(c=>c[2]!=='g'),streets:cfg.mob==='on'&&mob?mob.streets:null,zones,reps,key:[camsV,cfg.mob,!!mob,mobId,reps.map(r=>r.id).join()].join('|')},now):(wayCams.clear(),null);
+  const t=!onRoute?'':!camList.length?'The camera list didn\'t load':camText(onRoute,cfg.unit,now,!full());
+  if($('wayc').textContent!==t)$('wayc').textContent=t;$('wayc').hidden=!t;
+  if(!$('route').hidden){const l=t&&camList.length?wayMore(onRoute):'';if($('rcam').textContent!==l)$('rcam').textContent=l;$('rcam').hidden=!l||$('rnow').hidden}
+}
+/* the whole story, on the route screen */
+function wayMore(r){
+  const s=r.streets,few=s.slice(0,8).join(', ')+(s.length>8?' and '+(s.length-8)+' more':'');
+  return 'Cameras: '+camText(r,cfg.unit,Date.now())+(s.length?': '+few+'. That\'s where a mobile camera may be used, not where one is now':'')+'. Checked at '+oclock(r.at)+(mob&&cfg.mob==='on'?' against the '+mob.list+' street list':'')+', and again every minute.';
+}
+/* while a route is on: is there a newer list? A tiny file says so, the lists themselves are only fetched when they changed */
+async function listTick(){
+  const now=Date.now();if(listing||!nav.line||!running||cfg.cams!=='on'||!visible()||now-listAt<RECHECK)return;listAt=now;listing=true;
+  try{
+    const j=await(await fetch('lists.json',{cache:'no-cache'})).json();
+    if(j.cameras&&camsId&&j.cameras!==camsId)await loadCams();
+    if(j.mobile&&mobId&&j.mobile!==mobId){mobState=0;await getMob()}
+  }catch(e){}
+  listing=false;
+}
+
+/* ---------- a camera someone in the group points out ---------- */
+let spotAt=null,spotOf=null,spotting=false;const repMarks=new Map(),repSites=new Map();
+const canSpot=()=>crewOn()&&inGroup()&&crew.list.length>0&&!ghostOn()&&running&&!demo;
+const REP='<svg viewBox="0 0 48 52"><path d="M4 3H44V37H30L24 49L18 37H4Z" fill="#fff" stroke="#0b0a09" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><path d="M10 12H28V28H10ZM19 15.500a4.500 4.500 0 1 0 .01 0ZM30 17.500L38 13V27L30 22.500Z" fill="#0b0a09" fill-rule="evenodd"/></svg>';
+function drawReps(){
+  $('camhere').hidden=!canSpot();
+  const now=Date.now(),l=crewOn()?crew.cameras:[],ids=new Set(l.map(r=>r.id));let moved=false;
+  for(const[k,f]of repMarks)if(!ids.has(k)||cfg.blips!=='on'){f.m.remove();repMarks.delete(k)}
+  for(const k of repSites.keys())if(!ids.has(k)){repSites.delete(k);moved=true}
+  for(const r of l){
+    /* your own doesn't warn you while you're still standing next to it */
+    if(!repSites.has(r.id)&&(!r.mine||now-r.t>600000)){repSites.set(r.id,[r.lat,r.lon,'g',[]]);moved=true}
+    if(!map||cfg.blips!=='on')continue;
+    let f=repMarks.get(r.id);
+    if(!f){
+      const e=el('button','rep',REP+'<b></b>');e.type='button';f={e,m:new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat([r.lon,r.lat]).addTo(map),t:''};repMarks.set(r.id,f);
+      e.onclick=x=>{if(x&&x.stopPropagation)x.stopPropagation();openSpot(r.id)};e.addEventListener('pointerdown',x=>x.stopPropagation());
+    }
+    const t='Camera, '+(agoText(now-r.t)||'just now'),o=(1-.55*Math.min(1,(now-r.t)/CAMLIFE)).toFixed(2);
+    if(t!==f.t){f.t=t;f.e.innerHTML=REP+'<b>'+t+'</b>';f.e.setAttribute('aria-label',t+', reported by '+r.by)}
+    if(f.e.style.opacity!==o)f.e.style.opacity=o;
+  }
+  if(moved)setCams();
+  if(!$('spot').hidden)spotText();
+}
+/* id = one that's on the map already, nothing = where you are right now. The spot is taken at the tap, so reading the question doesn't move it */
+function openSpot(id){
+  spotOf=id||null;const p=id?null:myPos();spotAt=p&&p.age<(trip.speed>2?6000:60000)&&p.acc<=100?p:null;$('spmsg').hidden=true;$('spot').hidden=false;spotText();
+}
+function spotText(){
+  const r=spotOf&&crewOn()?crew.cameras.find(r=>r.id===spotOf):null,now=Date.now(),me=myPos(),old=crewOn()?crew.older:[];
+  if(spotOf?!r:!canSpot()){$('spot').hidden=true;return}
+  const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t;$(id).hidden=!t},same=!r&&spotAt?crew.cameras.find(q=>metres(q,spotAt)<150):null;
+  set('spt',r?(r.mine?'You':r.by)+' reported a camera':'Camera here?');
+  set('spl',r?[(agoText(now-r.t)||'just now'),me?fmtDist(metres(me,r),cfg.unit)+' away':''].filter(Boolean).join(', ')+'. It disappears by itself at '+oclock(r.t+CAMLIFE)+'.':
+    !spotAt?'Your phone isn\'t sure where you are right now. Close this and try again in a moment.':
+    (group?group.name:'Your group')+' sees this spot, your name and the time for 2 hours, even if you turn on Ghost Mode after this.');
+  set('spw',r?'If it isn\'t there any more, take it off the map for everyone.':!spotAt?'':(same?(same.mine?'You':same.by)+' reported one here '+(agoText(now-same.t)||'just now')+'. ':'')+(trip.speed>2?'You\'re moving, so leave this to a passenger.':'For a passenger, or when you\'re parked.')+(old.length?' '+names(old)+' won\'t see it until they close the app and open it again.':''));
+  $('spgo').hidden=!!r||!spotAt;$('spgone').hidden=!r;
+}
+$('camhere').onclick=()=>openSpot();
+$('spgo').onclick=async()=>{
+  if(spotting||!spotAt||!canSpot())return;spotting=true;const s=spotAt;$('spot').hidden=true;spotAt=null;
+  const sent=await crew.point(s);spotting=false;notice={a:'Camera shared with '+group.name,b:sent?'It stays up for 2 hours. Tap it on the map when it\'s gone.':'No connection right now. It goes out when you\'re back online.',t:Date.now()};drawReps();bar();
+};
+$('spgone').onclick=async()=>{
+  const r=spotOf&&crewOn()&&crew.cameras.find(r=>r.id===spotOf);$('spot').hidden=true;spotOf=null;if(!r)return;
+  const sent=await crew.unpoint(r);notice={a:'Camera taken off the map',b:sent?'Everyone in the group sees that it\'s gone.':'No connection right now. The others see it when you\'re back online.',t:Date.now()};drawReps();bar();
+};
+/* someone else pointed one out just now */
+function reported(r){
+  const me=myPos(),d=me?fmtDist(metres(me,r),cfg.unit)+' away':'';wayTick();const on=onRoute&&onRoute.reps.some(x=>x.r.id===r.id);
+  const b=[agoText(Date.now()-r.t),d,on?'on your route':''].filter(Boolean).join(', ');notice={a:r.by+' reported a camera',b:b?b+'.':'',t:Date.now()};if(cfg.beep==='on'&&cfg.cams==='on')beep([660,880,1175]);
+}
+
 
 /* ---------- GPS ---------- */
 /* fixAt = when the spot was really measured. Phone and GPS clocks can differ, so ages count from the quickest answer so far */
@@ -2133,7 +2390,7 @@ let seen=0;
   if(cfg.view!=='map')needle(fresh&&trip.speed?trip.speed*U().k:0);
   if(cfg.view!=='speed'){cam(late);glide(late)}
 })(0);
-setInterval(()=>{gpsTick();ensureMap();navTick();camTick();trafTick();mapNote();refresh();shareTick()},1000);
+setInterval(()=>{gpsTick();ensureMap();navTick();camTick();trafTick();listTick();mapNote();refresh();shareTick()},1000);
 loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();takeInvite(location.hash);startText();if(group)startCrew();goLive();bar();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
