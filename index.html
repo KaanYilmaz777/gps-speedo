@@ -313,7 +313,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       <li>Open <b>Settings</b> &gt; <b>Privacy &amp; Security</b> &gt; <b>Location Services</b>. Turn it on. In the list below it, tap <b id="hwho">Safari Websites</b> and pick <b>While Using the App</b>, with <b>Precise Location</b> on.</li>
       <li id="hsaf">Open <b>Settings</b> &gt; <b>Apps</b> &gt; <b>Safari</b> &gt; <b>Location</b> and pick <b>Allow</b>.</li>
       <li id="hmenu">Back in Safari, tap the page menu icon left of the web address, then <b>Website Settings</b> &gt; <b>Location</b> &gt; <b>Allow</b>. It may be behind the <b>•••</b> in that menu.</li>
-      <li>Tap <b>Reload the page</b> here, then the big button.</li>
+      <li>Tap <b>Reload the page</b> here, then the big button if it's still there.</li>
     </ol></div>
     <div id="handroid"><h2>On an Android phone, in this order</h2><ol>
       <li>Open the phone's <b>Settings</b> &gt; <b>Location</b>. Turn on <b>Use location</b>, then under <b>App location permissions</b> allow <b>Chrome</b>.</li>
@@ -1776,7 +1776,7 @@ function friends(){
     $('fnone').hidden=!s.host||!!l.length;$('fmore').hidden=!s.host||!l.length;$('finv').className=l.length?'':'first';
   }
   for(const d of $('flist').children){
-    const p=d.p,t=p.mine==='ask'?'Wants to join. They\'d see you live, your direction and your waypoint, and you\'d see theirs.':friendText(p,myPos(),now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'').replace(WAITS,gh?'Connected. You don\'t see each other in Ghost Mode':WAITS);
+    const p=d.p,t=p.mine==='ask'?'Wants to join. They\'d see you live, your direction and your waypoint, and you\'d see theirs.':(friendText(p,myPos(),now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'')).replace(WAITS,gh?'Connected. You don\'t see each other in Ghost Mode':WAITS);
     if(d.x.textContent!==t)d.x.textContent=t;
   }
   $('finv').hidden=!s.host;if(s.host)$('flink').textContent=inviteLink().replace(/^https:\/\//,'');
@@ -2017,7 +2017,7 @@ function groupPanel(){
       return r;
     }));
   }
-  for(const r of $('glist').children)if(r.m){const p=on&&crew.peers.get(r.m),t=!on||!crew.online?'No connection':!p||!crew.sure?'Checking…':mateText(p,me,now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'').replace(WAITS,ghostOn()?'Has the app open. You don\'t see each other in Ghost Mode':WAITS);if(r.x.textContent!==t)r.x.textContent=t}
+  for(const r of $('glist').children)if(r.m){const p=on&&crew.peers.get(r.m),t=!on||!crew.online?'No connection':!p||!crew.sure?'Checking…':(mateText(p,me,now,cfg.unit)+(p.theirs&&p.way?'. Waypoint: '+(p.way.name||'a pin on the map'):'')).replace(WAITS,ghostOn()?'Has the app open. You don\'t see each other in Ghost Mode':WAITS);if(r.x.textContent!==t)r.x.textContent=t}
   $('ginv').hidden=!own;$('grenew').hidden=!own;if(own)set('glink',groupLink().replace(/^https:\/\//,''));$('ginv').className=all.length||w.length?'':'first';
   set('gnote',ask?'':own?'You let people in and you can remove them. If someone\'s phone forgets the group, they tap the same link again and you say yes once more.':g.boss+' made this group, lets people in and can remove them.');
 }
