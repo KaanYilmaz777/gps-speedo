@@ -132,7 +132,11 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 .startpin{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #22073a;pointer-events:none}
 .credit{position:absolute;right:0;bottom:0;font-size:11px;line-height:1.3;padding:2px 6px;background:rgba(11,10,9,.78);color:#e6dccd;white-space:nowrap}
 .credit a{color:inherit;text-decoration:none}
-.bubble{position:absolute;left:10px;top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px 8px;font-family:var(--dial);display:none;align-items:baseline;gap:6px;pointer-events:none}
+.corner{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;pointer-events:none}
+.shops{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.shops span{display:flex;align-items:center;gap:7px;height:32px;padding:0 9px 0 4px;border-radius:10px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.shops canvas{display:block;width:26px;height:26px}.shops b{font:700 19px/1 var(--dial);font-variant-numeric:tabular-nums}.shops .no{font-size:15px;font-weight:600}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px 8px;font-family:var(--dial);display:none;align-items:baseline;gap:6px}
 .bubble b{font-size:50px;line-height:1;font-variant-numeric:tabular-nums}
 .bubble span{color:var(--amber);font-size:18px;font-weight:600}
 .over .bubble{background:var(--ink);color:#14110e}.over .bubble span{color:#14110e}
@@ -142,7 +146,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
 [data-view=map] .bubble{display:flex}
 [data-view=both] .map{margin:3px 14px 12px;border-radius:20px;box-shadow:0 0 0 3px #050404,0 0 0 5px #6b6e72}
 [data-view=both] .mbtn.full{display:none}
-[data-view=both] .btns{right:8px;top:8px}
+[data-view=both] .btns{right:8px;top:8px}[data-view=both] .corner{left:8px;top:8px}
 [data-view=both] .foot{align-items:flex-start;bottom:22px;left:8px}
 [data-view=both] .way{padding:1px 0 1px 8px}
 [data-view=both] .way b{font-size:20px}
@@ -167,8 +171,14 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   .top{padding:4px 14px}
   [data-view=both] .map{margin:3px 14px 9px 0}
   .btns{grid-auto-flow:column}.btns>*,.btns #camhere,.btns #whole{grid-column:auto;grid-row:auto}
+  /* sideways: the distances go under the row of buttons on the small map, and the route card leaves them their column on the big one */
+  [data-view=both] .corner{top:59px}.shopson[data-view=map] .way{margin-left:150px;max-width:calc(100% - 150px)}.shopson[data-view=map] #wayp{font-size:13px}
   .stats div{display:flex;justify-content:center;align-items:baseline;gap:7px;padding:5px 4px}
   .stats b{font-size:21px}
+}
+@media (orientation:landscape) and (max-height:380px){
+  [data-view=both] .corner{top:56px}[data-view=both] .shops{gap:2px}[data-view=both] .shops span{height:24px;gap:5px;padding:0 7px 0 3px;border-radius:8px}
+  [data-view=both] .shops canvas{width:19px;height:19px}[data-view=both] .shops b{font-size:17px}[data-view=both] .shops .no{font-size:13px}
 }
 
 .sheet{position:fixed;inset:0;background:rgba(5,4,3,.66);display:grid;align-items:end;justify-items:center;z-index:5}
@@ -304,7 +314,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
       <div id="fedges"></div>
       <div class="nmark" id="nmark" hidden>N</div>
       <p class="mapmsg" id="mapmsg" role="status" hidden></p>
-      <div class="bubble"><b id="bspd">--</b><span id="bunit">km/h</span></div>
+      <div class="corner" id="corner"><div class="bubble"><b id="bspd">--</b><span id="bunit">km/h</span></div><div class="shops" id="shops" hidden><span><i id="picseven" role="img" aria-label="Next 7-Eleven"></i><b id="nextseven"></b></span><span><i id="picmac" role="img" aria-label="Next McDonald's"></i><b id="nextmac"></b></span></div></div>
       <div class="btns">
         <button class="mbtn" id="zin" aria-label="Zoom in">+</button>
         <button class="mbtn" id="zout" aria-label="Zoom out">−</button>
@@ -384,6 +394,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
   <div class="row"><p>Units</p><div class="seg" data-set="unit"><button data-o="kmh">km/h</button><button data-o="mph">mph</button><button data-o="kn">knots</button></div></div>
   <div class="row"><p>Beeps (over the limit, camera ahead)</p><div class="seg" data-set="beep"><button data-o="on">On</button><button data-o="off">Off</button></div></div>
   <div class="row"><p>Camera warnings</p><div class="seg" data-set="cams"><button data-o="on">On</button><button data-o="off">Off</button></div></div>
+  <div class="row"><p>Distance to the next 7-Eleven and McDonald's</p><div class="seg" data-set="shops"><button data-o="on">On</button><button data-o="off">Off</button></div><p class="note">With a route: the next one along it, by road, up to 300 m off your way. Without one: the nearest one ahead of you, in a straight line, so it says "about".</p></div>
   <div class="row"><p>Routes</p><div class="seg" data-set="aim"><button type="button" data-o="fast">Fastest</button><button type="button" data-o="fuel">Least fuel</button></div><div class="seg" data-set="toll"><button type="button" data-o="on">Tolls OK</button><button type="button" data-o="off">No tolls</button></div></div>
   <div class="row"><p>Your car, for the fuel estimate</p><div class="pair"><label class="field"><input id="burn" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="8"><span>L per 100 km</span></label><label class="field"><input id="price" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="Optional"><span>$ per litre</span></label></div><p class="note" id="burnnote"></p></div>
   <div class="row"><p>Map colours</p><div class="seg" data-set="theme"><button data-o="night">Dark</button><button data-o="day">Light</button></div></div>
@@ -542,7 +553,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radi
     <div class="legend"><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="13"/><path d="M1 7H43" stroke="#d3122a" stroke-width="9"/></svg>Heavy</div><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="11"/><path d="M3 7H43" stroke="#ffb62e" stroke-width="6" stroke-dasharray="7 7"/></svg>Slow</div><div><svg class="tkey" viewBox="0 0 44 14"><path d="M1 7H43" stroke="#0b0a09" stroke-width="11"/><path d="M4 7H43" stroke="#fff" stroke-width="6" stroke-dasharray="3 9"/></svg>Closed</div></div>
     <p class="note" id="trafnote"></p>
   </div>
-  <p class="note">Restaurants and parking only show when you zoom in on the full map. Places come from OpenStreetMap, so some will be missing or out of date. Hiding the icons doesn't stop camera warnings; that switch is in Settings.</p>
+  <p class="note">Restaurants and parking only show when you zoom in on the full map. Places come from OpenStreetMap, so some will be missing or out of date. <span id="shopnote"></span> The <a href="shops.json" target="_blank">store list</a> is free to reuse under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. This app has nothing to do with either company. Hiding the icons doesn't stop camera warnings; that switch is in Settings.</p>
 </section></div>
 
 <script>
@@ -610,7 +621,7 @@ function clock(ms){
   const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');
   return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;
 }
-/* ---------- places shown as blips: own drawings, 24x24 box. q=[path] is filled, q=[path,width] is a stroked line ---------- */
+/* ---------- places shown as blips: own drawings, 24x24 box. q=[path] is filled, q=[path,width] is a stroked line, q=[path,width or 0,colour] has its own colour ---------- */
 const PLANET='https://tiles.openfreemap.org/planet';
 const sub=(...v)=>['match',['get','subclass'],v,true,false],cls=(...v)=>['match',['get','class'],v,true,false];
 const W1='#ffffff',FOOD='#ffd98a',SHOP='#bfe3ff';
@@ -619,6 +630,9 @@ const KINDS=[
   {id:'camlight',label:'Camera at traffic lights',c:'#ffb14d',cam:1,p:[['M3 1.5H12V17H3ZM7.5 3A1.5 1.5 0 1 1 7.49 3ZM7.5 7.75A1.5 1.5 0 1 1 7.49 7.75ZM7.5 12.5A1.5 1.5 0 1 1 7.49 12.5Z'],['M13.8 8L21.5 4.5V14.5L13.8 11Z'],['M5.8 18.4H9.2V22.5H5.8Z']]},
   {id:'mob',label:'Mobile cameras allowed',c:'#ffe3bd',cam:1,p:[['M1.5 17V12.5L4.3 8.2H14L18 12.5H22.5V17ZM5.6 10L4.3 12.4H8.4V10ZM10 10V12.4H15.2L13 10Z'],['M6.5 15.2A2.6 2.6 0 1 1 6.49 15.2Z'],['M17.2 15.2A2.6 2.6 0 1 1 17.19 15.2Z'],['M6 2H11.5V6.4H6Z'],['M12.3 4.2L16 2V6.4Z']]},
   {id:'rep',label:'Camera reported in your group',c:'#ffffff',cam:1,p:[['M2 2H22V17H15L12 22L9 17H2ZM5 6H14V13H5ZM15.200 8.400L19 6.200V12.800L15.200 10.600Z']]},
+  /* our own badges, not the companies' artwork. They come from our own list, see ui-shops.js */
+  {id:'seven',label:'7-Eleven',c:'#ffffff',shop:1,p:[['M4.5 0.5H19.5A4 4 0 0 1 23.5 4.5V19.5A4 4 0 0 1 19.5 23.5H4.5A4 4 0 0 1 0.5 19.5V4.5A4 4 0 0 1 4.5 0.5Z'],['M4.5 3.6H19.8V6.5H4.5Z',0,'#e8670a'],['M4.5 6.5H19.8V9.2L19.3 10H4.5Z',0,'#c8141d'],['M13.5 10H19.3L12.6 20.8H6.8Z',0,'#00603a']]},
+  {id:'mac',label:'McDonald\'s',c:'#ffffff',shop:1,p:[['M4.5 0.5H19.5A4 4 0 0 1 23.5 4.5V19.5A4 4 0 0 1 19.5 23.5H4.5A4 4 0 0 1 0.5 19.5V4.5A4 4 0 0 1 4.5 0.5Z'],['M4.8 2H19.2A2.8 2.8 0 0 1 22 4.8V19.2A2.8 2.8 0 0 1 19.2 22H4.8A2.8 2.8 0 0 1 2 19.2V4.8A2.8 2.8 0 0 1 4.8 2Z',0,'#b3101a'],['M5.2 18.8C5.2 10 6.4 5.6 8.5 5.6C10.6 5.6 12 9.5 12 16C12 9.5 13.4 5.6 15.5 5.6C17.6 5.6 18.8 10 18.8 18.8',3,'#ffd02b']]},
   {id:'police',label:'Police station',c:W1,t:cls('police'),p:[['M12 2L20 5V11.5C20 16.5 16.6 20.3 12 22C7.4 20.3 4 16.5 4 11.5V5ZM12 6.6L13.3 10.3L17.2 10.4L14.1 12.8L15.2 16.5L12 14.3L8.8 16.5L9.9 12.8L6.8 10.4L10.7 10.3Z']]},
   {id:'hospital',label:'Hospital',c:W1,t:sub('hospital'),p:[['M4.5 3H9.2V9.7H14.8V3H19.5V21H14.8V14H9.2V21H4.5Z']]},
   {id:'fuel',label:'Petrol',c:W1,t:sub('fuel'),p:[['M4 3H14V21H4ZM6.3 5.5H11.7V10H6.3Z'],['M14 12.5H16V17.2A1.9 1.9 0 0 0 19.8 17.2V8.5L16.8 5.3',2]]},
@@ -640,6 +654,11 @@ const PAL={
   day:{land:'#d7d6d2',wood:'#bccbb3',park:'#c3d4b8',sand:'#e6dcc0',build:'#c6c4bf',water:'#8fb2c8',rail:'#9a9893',edge:'#77787a',
     minor:'#f6f6f4',mid:'#ffffff',main:'#ffffff',big:'#ffffff',air:'#a9aaab',text:'#17181a',halo:'#ffffff',route:'#7a1fd1',routeEdge:'#ffffff',trail:'#0a63c2',mob:'#17181a',slow:'#ffb62e',jam:'#c00d24',shut:'#ffffff',trafEdge:'#0b0a09'}
 };
+/* the map's own icons for the two brands, hidden once our list is on the map. Compared in lower case */
+const BLIPS=KINDS.filter(k=>!k.low&&!k.air&&!k.cam&&!k.shop),NAME=['downcase',['coalesce',['get','name'],'']],named=(...l)=>['any',...l.map(s=>['in',s,NAME])];
+const BRANDS=['any',['all',sub('fast_food','food_court'),named('mcdonald\'s','mcdonald\u2019s','mcdonalds','mc donald\'s','mc donalds')],
+  ['all',sub('fuel','convenience'),['any',named('7-eleven','7 eleven','7eleven','7- eleven','seven eleven','seven-eleven'),['==',NAME,'7-11'],['==',['slice',NAME,0,5],'7-11 ']]]];
+const blipFilter=(kinds,own)=>{const f=['any',...kinds.map(k=>k.t)];return own?['all',f,['!',BRANDS]]:f};
 const ROADS=['motorway','trunk','primary','secondary','tertiary','minor','service','busway','raceway','track'];
 const LABELS=['road-names','suburbs','towns'];
 /* road width in px for each class at one zoom step */
@@ -652,7 +671,7 @@ function roadWidth(extra){return ['interpolate',['exponential',1.45],['zoom'],8,
 function blipLayer(id,kinds,padding,size,minzoom){
   const img=['case'],key=['case'];
   kinds.forEach((k,i)=>{img.push(k.t,'b-'+k.id);key.push(k.t,i*1000)});img.push('');key.push(99000);
-  return {id,type:'symbol',source:'omt','source-layer':'poi',minzoom,filter:['any',...kinds.map(k=>k.t)],
+  return {id,type:'symbol',source:'omt','source-layer':'poi',minzoom,filter:blipFilter(kinds),
     layout:{'icon-image':img,'icon-size':size,'icon-padding':padding,'symbol-sort-key':['+',key,['coalesce',['get','rank'],500]],visibility:'none'}};
 }
 function mapStyle(p){
@@ -665,9 +684,9 @@ function mapStyle(p){
   const txt=size=>({'text-font':['Noto Sans Bold'],'text-size':size,'text-field':['coalesce',['get','name'],''],visibility:'none'});
   const ink={'text-color':p.text,'text-halo-color':p.halo,'text-halo-width':2};
   const empty=()=>({type:'geojson',data:{type:'FeatureCollection',features:[]}});
-  const hi=KINDS.filter(k=>!k.low&&!k.air&&!k.cam),lo=KINDS.filter(k=>k.low);
+  const lo=KINDS.filter(k=>k.low);
   return {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
-    sources:{omt:{type:'vector',url:PLANET},trail:empty(),plan:empty(),route:empty(),cams:empty(),mob:empty(),traffic:empty()},
+    sources:{omt:{type:'vector',url:PLANET},trail:empty(),plan:empty(),route:empty(),cams:empty(),shops:empty(),mob:empty(),traffic:empty()},
     layers:[
       {id:'land',type:'background',paint:{'background-color':p.land}},
       V('wood','fill','landcover',['all',poly,cls('wood')],{'fill-color':p.wood}),
@@ -696,10 +715,12 @@ function mapStyle(p){
       V('suburbs','symbol','place',cls('suburb','quarter','village','hamlet'),ink,{minzoom:11,maxzoom:16,layout:txt(15)}),
       V('towns','symbol','place',cls('city','town'),ink,{maxzoom:14,layout:txt(18)}),
       blipLayer('blips-low',lo,12,.86,15.3),
-      blipLayer('blips-mini',hi,16,.92,13.5),
-      blipLayer('blips-full',hi,10,1,13.5),
+      blipLayer('blips-mini',BLIPS,16,.92,13.5),
+      blipLayer('blips-full',BLIPS,10,1,13.5),
       {id:'airports',type:'symbol',source:'omt','source-layer':'aerodrome_label',minzoom:8,filter:['has','iata'],layout:{'icon-image':'b-airport','icon-padding':10,visibility:'none'}},
       {id:'mob-icon',type:'symbol',source:'mob',minzoom:12.5,layout:{'symbol-placement':'line','symbol-spacing':300,'icon-image':'b-mob','icon-size':.8,'icon-rotation-alignment':'viewport','icon-pitch-alignment':'viewport','icon-padding':6,visibility:'none'}},
+      /* above the other places, so theirs make room. Zoomed out, badges that would cover each other are thinned out */
+      {id:'shops',type:'symbol',source:'shops',minzoom:11,layout:{'icon-image':['concat','b-',['get','k']],'icon-size':['interpolate',['linear'],['zoom'],11,.62,13.5,.95,15,1.2],'icon-allow-overlap':['step',['zoom'],false,13.5,true],'icon-padding':1,visibility:'none'}},
       {id:'cams',type:'symbol',source:'cams',minzoom:10,layout:{'icon-image':['match',['get','k'],'r','b-camlight','b-cam'],'icon-size':['interpolate',['linear'],['zoom'],10,.5,14,1.05],'icon-allow-overlap':true,'icon-padding':2,visibility:'none'}}
     ]};
 }
@@ -1508,21 +1529,26 @@ function mateText(p,me,now,unit){
 const squares=(cell,far)=>({cell,far,m:new Map(),id(x,y){return Math.floor(x/cell)*1e6+Math.floor(y/cell)}});
 class Way{
   constructor(L,C){
-    this.L=L;this.C=C;this.small=squares(.001,.0004);this.big=squares(.004,.0016);const far=.0016;this.box=[180,90,-180,-90];
+    this.L=L;this.C=C;const far=.0016;this.box=[180,90,-180,-90];
     for(let i=1;i<L.length;i++){
       const a=L[i-1],b=L[i];for(const p of[a,b])this.box=[Math.min(this.box[0],p[0]-far),Math.min(this.box[1],p[1]-far),Math.max(this.box[2],p[0]+far),Math.max(this.box[3],p[1]+far)];
-      for(const s of[this.small,this.big]){
-        const n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))/(s.cell/2))||1,seen=new Set();
+    }
+    this.small=this.fill(.001,.0004);this.big=this.fill(.004,.0016);this.wide=null;
+  }
+  fill(cell,far){
+    const L=this.L,s=squares(cell,far);
+    for(let i=1;i<L.length;i++){
+        const a=L[i-1],b=L[i],n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))/(s.cell/2))||1,seen=new Set();
         for(let k=0;k<=n;k++)for(const dx of[-s.far,s.far])for(const dy of[-s.far,s.far]){
           const c=s.id(a[0]+(b[0]-a[0])*k/n+dx,a[1]+(b[1]-a[1])*k/n+dy);if(seen.has(c))continue;seen.add(c);const l=s.m.get(c);l?l.push(i):s.m.set(c,[i]);
         }
-      }
     }
+    return s;
   }
   has(b){return b[0]<=this.box[2]&&b[2]>=this.box[0]&&b[1]<=this.box[3]&&b[3]>=this.box[1]}
   /* where the route comes within tol metres of a spot: [metres along, metres off] for each piece. h = only in that direction, give or take dh. both = or the opposite one */
   hits(x,y,tol,h,dh,both){
-    const s=tol<=30?this.small:this.big,near=s.m.get(s.id(x,y)),o=[];if(!near)return o;const kx=111195*Math.cos(rad(y)),ky=111195;
+    const s=tol<=30?this.small:tol<=120?this.big:this.wide||(this.wide=this.fill(.01,.0045)),near=s.m.get(s.id(x,y)),o=[];if(!near)return o;const kx=111195*Math.cos(rad(y)),ky=111195;
     for(const i of near){
       const a=this.L[i-1],b=this.L[i],ax=(a[0]-x)*kx,ay=(a[1]-y)*ky,dx=(b[0]-a[0])*kx,dy=(b[1]-a[1])*ky,q=dx*dx+dy*dy;if(!q)continue;
       const k=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)),off=Math.hypot(ax+k*dx,ay+k*dy);if(off>tol)continue;
@@ -1532,6 +1558,8 @@ class Way{
     return o;
   }
 }
+/* the route you're on, cut up once for everything that asks */
+const wayOf=(()=>{let l=null,w=null;return nav=>{if(nav.line!==l){l=nav.line;w=new Way(l,nav.cum)}return w}})();
 /* fixed cameras the route passes, in order: [{c, along}]. A camera with gates counts when the route goes through one of them the way the traffic does,
    so not on a parallel road or a bridge over it. Without gates it's plain distance */
 function camsOn(way,list,loose){
@@ -1568,7 +1596,7 @@ class WayCams{
   look(nav,src,now){
     if(!nav.line){if(this.line)this.clear();return null}
     if(nav.line!==this.line||src.key!==this.key||now-this.at>=RECHECK||now<this.at){
-      const fresh=nav.line!==this.line;if(fresh)this.way=new Way(nav.line,nav.cum);
+      const fresh=nav.line!==this.line;if(fresh)this.way=wayOf(nav);
       this.line=nav.line;this.key=src.key;this.at=now;this.runs++;this.loose=nav.loose;
       this.cams=camsOn(this.way,src.cams,nav.loose);this.reps=camsOn(this.way,src.reps.map(r=>Object.assign([r.lat,r.lon,'g',[]],{r})),nav.loose);
       /* the backup route server draws long routes too roughly to say which streets they take */
@@ -1591,6 +1619,59 @@ function camText(r,unit,now,short){
     r.zones.length?names2(r.zones)+' '+(r.zones.length>1?'have':'has')+' more, exact spots unknown':''].filter(Boolean).join('. ').replace(/(^|\. )the /g,'$1The ');
 }
 const names2=l=>l.length<3?l.join(' and '):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+
+/* ---------- the next 7-Eleven and McDonald's ---------- */
+/* On a route: stores within 300 m of it, measured along the road you'll drive. A store the route comes past twice counts twice, but only
+   when the second time is about as close. Uses the same route squares as the cameras */
+const SHOPOFF=300,SHOPMAX=100000,STILL=60000;
+function shopsOn(way,list){
+  const o=[],b=.0045;
+  for(const s of list){
+    if(!way.has([s[1]-b,s[0]-b,s[1]+b,s[0]+b]))continue;const runs=[];
+    for(const[along,off]of way.hits(s[1],s[0],SHOPOFF).sort((a,b)=>a[0]-b[0])){
+      const r=runs[runs.length-1];
+      if(!r||along-r.end>800)runs.push({s,along,off,end:along});else{r.end=along;if(off<r.off){r.off=off;r.along=along}}
+    }
+    const best=Math.min(...runs.map(r=>r.off));o.push(...runs.filter(r=>r.off<=best+100));
+  }
+  return o.sort((a,b)=>a.along-b.along);
+}
+/* one brand. look() gives {s, d: metres, about} or {none: 'route' | 'ahead' | 'near'} */
+class NextShop{
+  constructor(){this.runs=0;this.clear()}
+  clear(){this.line=this.list=this.held=null;this.on=[];this.a=0;this.lost=0}
+  look(list,nav,p,hdg,now){
+    if(nav.line&&!nav.from){
+      if(nav.line!==this.line||list!==this.list){this.line=nav.line;this.list=list;this.on=shopsOn(wayOf(nav),list);this.a=-1e12;this.runs++}
+      /* GPS that jumps back a few metres doesn't bring a store back that you've just passed */
+      const a=nav.along;if(a>this.a||a<this.a-60)this.a=a;
+      const n=this.on.find(o=>o.along>this.a);this.held=n?n.s:null;this.lost=0;
+      return n?{s:n.s,d:n.along-this.a}:{none:'route'};
+    }
+    this.line=null;
+    /* No route: the nearest one within 60 degrees of the way you're going. It stays the one until it's clearly behind you (80 degrees, for 3 seconds
+       unless you're right next to it) or another one is clearly nearer, so a bend doesn't make it jump. No direction: the nearest one all round */
+    const kx=111195*Math.cos(rad(p.lat));let best=null,held=null;
+    for(const s of list){
+      const y=(s[0]-p.lat)*111195;if(Math.abs(y)>SHOPMAX)continue;const x=(s[1]-p.lon)*kx,d=Math.hypot(x,y);if(d>SHOPMAX)continue;
+      const t=hdg==null?0:Math.abs(turn(hdg,deg(Math.atan2(x,y)))),o={s,d,t};if(s===this.held)held=o;if(t<=60&&(!best||d<best.d))best=o;
+    }
+    let pick=best;
+    if(held&&held.t<=80){this.lost=0;if(!best||best.d>held.d-(hdg==null?30:Math.max(100,held.d*.15)))pick=held}
+    else if(held&&held.d>150){this.lost=this.lost||now;if(now-this.lost<3000)pick=held}
+    if(!pick||pick!==held)this.lost=0;
+    this.held=pick?pick.s:null;return pick?{s:pick.s,d:metres(p,{lat:pick.s[0],lon:pick.s[1]}),about:true}:{none:hdg==null?'near':'ahead'};
+  }
+}
+/* both. A red light isn't standing still yet: the direction counts for another minute after you last moved */
+class ShopsAhead{
+  constructor(){this.seven=new NextShop();this.mac=new NextShop();this.moved=-1e12}
+  look(shops,nav,p,hdg,v,now){
+    if(v>=2)this.moved=now;const h=now-this.moved<STILL?hdg:null;
+    return {seven:this.seven.look(shops.seven,nav,p,h,now),mac:this.mac.look(shops.mac,nav,p,h,now)};
+  }
+}
+const shopText=(r,unit)=>r.none?{route:'none on route',ahead:'none ahead',near:'none near'}[r.none]:r.d<50?'right here':(r.about?'about ':'')+fmtDist(r.d,unit);
 
 /* ---------- drives: for the trip log and the parked car ---------- */
 /* Works out from the GPS when a drive starts and ends and where the car stopped. Distance comes from the trip counter, only gaps are filled in here.
@@ -1687,7 +1768,7 @@ const DEMO=[[-38.54214,143.9763],[-38.54221,143.97611],[-38.54205,143.976],[-38.
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('gs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('gs.'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',mob:'on',traffic:'on',toll:'on',aim:'fast',log:'on',park:'on',burn:null,price:null,hours:'1',name:'',used:false},store.get('cfg',{}));
+const cfg=Object.assign({unit:'kmh',beep:'on',theme:'night',view:'both',limit:{},near:15,mini:0,headUp:true,tilt:false,blips:'on',cams:'on',shops:'on',mob:'on',traffic:'on',toll:'on',aim:'fast',log:'on',park:'on',burn:null,price:null,hours:'1',name:'',used:false},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',cfg);
 let trip=new Trip(store.get('trip',null)), running=false, demo=null, watch=null, lastFix=0, fixAt=0, lock=null, audio=null, over=false, lastBeep=0;
 const U=()=>UNITS[cfg.unit];
@@ -1759,8 +1840,7 @@ function paintIcon(k,px){
   const c=document.createElement('canvas');c.width=c.height=px;
   const x=c.getContext('2d');x.scale(px/28,px/28);x.translate(2,2);x.lineJoin=x.lineCap='round';x.strokeStyle=x.fillStyle='#0b0a09';
   for(const q of k.p){const d=new Path2D(q[0]);x.lineWidth=(q[1]||0)+3.6;x.stroke(d);if(!q[1])q[0].split(/(?=M)/).forEach(s=>x.fill(new Path2D(s)))}
-  x.strokeStyle=x.fillStyle=k.c;
-  for(const q of k.p){const d=new Path2D(q[0]);if(q[1]){x.lineWidth=q[1];x.stroke(d)}else x.fill(d,'evenodd')}
+  for(const q of k.p){const d=new Path2D(q[0]);x.strokeStyle=x.fillStyle=q[2]||k.c;if(q[1]){x.lineWidth=q[1];x.stroke(d)}else x.fill(d,'evenodd')}
   return c;
 }
 const PIN='<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#22073a"/><circle cx="17" cy="17" r="12.5" fill="#b35cff"/><circle cx="17" cy="17" r="7.5" fill="#fff"/><circle cx="17" cy="17" r="3.6" fill="#22073a"/></svg>';
@@ -1779,7 +1859,7 @@ function ensureMap(){
   you=new maplibregl.Marker({element:el('div','you',YOU),rotationAlignment:'map',pitchAlignment:'map',subpixelPositioning:true}).setLngLat([p.lon,p.lat]).addTo(map);
   map.once('style.load',()=>{
     KINDS.forEach(k=>{if(!map.hasImage('b-'+k.id))map.addImage('b-'+k.id,paintIcon(k,84).getContext('2d').getImageData(0,0,84,84),{pixelRatio:3})});
-    ready=true;trailN=-1;applyView();drawTrail();drawPlan();drawRoute();drawCams();drawTraffic();
+    ready=true;trailN=-1;applyView();drawTrail();drawPlan();drawRoute();drawShops();drawCams();drawTraffic();
   });
   map.on('data',e=>{if(e.sourceId==='omt'&&e.tile)okAt=Date.now()});
   map.on('error',e=>{if(e.sourceId==='omt')badAt=Date.now()});
@@ -1798,7 +1878,7 @@ function gestures(){
 function applyView(){
   camKey='';if(!ready)return;
   const f=full(),on=cfg.blips==='on',vis=(id,v)=>map.setLayoutProperty(id,'visibility',v?'visible':'none');
-  vis('blips-mini',on&&!f);vis('blips-full',on&&f);vis('blips-low',on&&f);vis('airports',on);vis('cams',on);for(const l of['mob-line','mob-icon'])vis(l,on&&cfg.mob==='on');loadMob();TRAFFICLAYERS.forEach(l=>vis(l,TRAFFIC&&cfg.traffic==='on'));LABELS.forEach(l=>vis(l,f));
+  vis('blips-mini',on&&!f);vis('blips-full',on&&f);vis('blips-low',on&&f);vis('airports',on);vis('cams',on);vis('shops',on);for(const l of['mob-line','mob-icon'])vis(l,on&&cfg.mob==='on');loadMob();TRAFFICLAYERS.forEach(l=>vis(l,TRAFFIC&&cfg.traffic==='on'));LABELS.forEach(l=>vis(l,f));
   if(!f&&!follow)setFollow(true);
   gestures();overlays();
 }
@@ -1833,7 +1913,7 @@ function cam(n){
 function overlays(){
   if(!map||!w)return;
   const c=map.getCenter(),o=map.project(c),b=map.getBearing(),t=map.getPitch(),put=(id,q)=>{$(id).style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`};
-  put('nmark',edge(w,h,o.x,o.y,-b,t,17));$('nmark').hidden=false;$('comp').style.transform=`rotate(${-b}deg)`;
+  put('nmark',beside(edge(w,h,o.x,o.y,-b,t,17)));$('nmark').hidden=false;$('comp').style.transform=`rotate(${-b}deg)`;
   const out=nav.wp&&offMap(nav.next,19);if(out)put('wpedge',out);
   $('wpedge').hidden=!out;friendEdges();
 }
@@ -1841,7 +1921,7 @@ function overlays(){
 function offMap(p,inset){
   const c=map.getCenter(),o=map.project(c),me={lat:c.lat,lon:c.lng},q=map.project([p.lon,p.lat]),r=map.unproject(q);
   const real=metres({lat:r.lat,lon:r.lng},p)<Math.max(60,metres(me,p)*.03);
-  return real&&q.x>8&&q.x<w-8&&q.y>8&&q.y<h-8?null:edge(w,h,o.x,o.y,bearing(me,p)-map.getBearing(),map.getPitch(),inset);
+  return real&&q.x>8&&q.x<w-8&&q.y>8&&q.y<h-8?null:beside(edge(w,h,o.x,o.y,bearing(me,p)-map.getBearing(),map.getPitch(),inset));
 }
 function drawTrail(){
   if(!ready||trip.trail.length===trailN)return;trailN=trip.trail.length;
@@ -2084,7 +2164,7 @@ function navTick(){
   $('rskip').hidden=!showNow||!left||!!nav.from||!running;if(left)$('rskip').textContent='Skip '+stopName(nav.stops[0]);
   $('whereto').hidden=!running||!!nav.wp||there;
   const wz=nav.wp&&!demoRoute;$('waze').hidden=!wz;if(wz){$('waze').href=wazeUrl(nav.next,cfg.toll);const t=left?'Stop '+nav.stops[0].n+' in<br>Waze':'Open in<br>Waze';if($('waze').innerHTML!==t)$('waze').innerHTML=t}
-  $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);wayTick();lift=full()||$('way').hidden?0:$('way').offsetHeight||0;
+  $('tip').hidden=!(full()&&ready&&!nav.wp&&!cfg.used);wayTick();shopTick();lift=full()||$('way').hidden?0:$('way').offsetHeight||0;
 }
 /* the fuel story on the route screen */
 function fuelMore(plan){
@@ -2754,6 +2834,39 @@ function reported(r){
   const b=[agoText(Date.now()-r.t),d,on?'on your route':''].filter(Boolean).join(', ');notice={a:r.by+' reported a camera',b:b?b+'.':'',t:Date.now()};if(cfg.beep==='on'&&cfg.cams==='on')beep([660,880,1175]);
 }
 
+/* ---------- 7-Eleven and McDonald's ---------- */
+/* shops = {seven, mac}: [lat, lon] of every store, from our own list. The badges on the map and the distances both use it, so they always agree.
+   All worked out on the phone, your position goes nowhere for this */
+let shops=null,shopsAsked=false,shopBox=null;const shopsAhead=new ShopsAhead();
+async function loadShops(){
+  if(shops||shopsAsked)return;shopsAsked=true;
+  try{
+    const j=await(await fetch('shops.json')).json();if(!j.seven.length||!j.mac.length)throw new Error('empty');shops={seven:j.seven,mac:j.mac};
+    $('shopnote').textContent=j.seven.length+' 7-Eleven and '+j.mac.length.toLocaleString('en-AU')+' McDonald\'s stores in Australia, as mapped on '+new Date(j.date+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})+'. New or closed ones can be wrong.';
+    drawShops();shopTick();
+  }catch(e){$('shopnote').textContent='The 7-Eleven and McDonald\'s list didn\'t load. Check your connection and open the app again.'}
+  shopsAsked=false;
+}
+/* once our list is on the map, the map's own petrol, shop and burger icons for these stores go. Without the list they stay */
+function drawShops(){
+  if(!ready||!shops)return;
+  map.getSource('shops').setData({type:'FeatureCollection',features:['seven','mac'].flatMap(k=>shops[k].map(s=>({type:'Feature',properties:{k},geometry:{type:'Point',coordinates:[s[1],s[0]]}})))});
+  for(const l of['blips-mini','blips-full'])map.setFilter(l,blipFilter(BLIPS,true));
+}
+function shopTick(){
+  const now=Date.now(),on=cfg.shops==='on'&&!!shops&&running&&!!trip.last&&now-lastFix<30000;
+  if(on){
+    const r=shopsAhead.look(shops,nav,trip.last,trip.heading,trip.speed||0,now);
+    for(const k of['seven','mac']){const e=$('next'+k),t=shopText(r[k],cfg.unit);if(e.textContent!==t)e.textContent=t;e.classList.toggle('no',!!r[k].none)}
+  }
+  $('shops').hidden=!on;$('app').classList.toggle('shopson',on);
+  const b=$('corner');shopBox=on&&b.offsetWidth?[b.offsetLeft+b.offsetWidth+19,b.offsetTop+b.offsetHeight+19,b.offsetTop-19]:null;
+}
+/* the N marker and the waypoint and friends on the edge stay beside the distances, not on top of them */
+function beside(q){const b=shopBox;return !b||q[0]>=b[0]||q[1]>=b[1]||q[1]<=b[2]?q:b[0]-q[0]<b[1]-q[1]?[b[0],q[1]]:[q[0],b[1]]}
+for(const k of['seven','mac'])$('pic'+k).append(paintIcon(KINDS.find(q=>q.id===k),84));
+window.addEventListener('online',loadShops);
+
 /* ---------- windscreen mode ---------- */
 /* Only the speed, mirrored, for a phone lying flat on the dash. Seen in the glass, the far edge of the phone is at the bottom, so with its top towards the windscreen
    it has to be upside down mirrored (scaleY). Flip is for the phone lying the other way round (scaleX). Not remembered over a reload: that always comes back to the normal screen */
@@ -3006,7 +3119,7 @@ let seen=0;
   if(cfg.view!=='speed'){cam(late);glide(late)}
 })(0);
 setInterval(()=>{gpsTick();ensureMap();navTick();camTick();trafTick();listTick();mapNote();logTick();carTick();refresh();shareTick()},1000);
-loadCams();marks();theme();view(cfg.view);drawFace();segs();refresh();takeInvite(location.hash);startText();if(group)startCrew();goLive();bar();
+loadCams();loadShops();marks();theme();view(cfg.view);drawFace();segs();refresh();takeInvite(location.hash);startText();if(group)startCrew();goLive();bar();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
